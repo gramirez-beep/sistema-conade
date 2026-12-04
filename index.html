@@ -129,7 +129,7 @@
     <!-- ==================== CONTENEDOR DE NOTIFICACIONES FLOTANTES ==================== -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-md w-full pointer-events-none px-4 no-print"></div>
 
-    <!-- ==================== LANDING PAGE: SOLO RECUADRO DE INICIO DE SESIÓN ==================== -->
+    <!-- ==================== LANDING PAGE: INICIO DE SESIÓN INSTITUCIONAL ==================== -->
     <div id="loginView" class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-conade-bg">
         <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-gray-200 border-t-4 border-t-conade-gold p-6 sm:p-8">
             <div class="flex flex-col items-center text-center pb-6 mb-6 border-b border-gray-200">
@@ -146,8 +146,7 @@
                         </p>
                     </div>
                 </div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-conade-lightGreen text-conade-green text-[11px] font-bold tracking-wide mt-1">
-                    <i class="fa-solid fa-shield-halved text-conade-gold"></i>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-conade-lightGold text-conade-darkGold text-[11px] font-bold tracking-wide mt-1">
                     Sistema Integral de Apoyos y Logística Internacional
                 </span>
             </div>
@@ -155,7 +154,7 @@
             <div class="flex items-center justify-between mb-5">
                 <div>
                     <h2 class="text-xl font-bold text-gray-900">Iniciar Sesión</h2>
-                    <p class="text-xs text-gray-500 mt-0.5">Autenticación Oficial Firebase Auth (Sin acceso anónimo)</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Ingrese sus credenciales institucionales asignadas</p>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-conade-lightGold flex items-center justify-center text-conade-darkGold text-base shadow-inner">
                     <i class="fa-solid fa-lock"></i>
@@ -177,7 +176,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                        Contraseña de Seguridad
+                        Contraseña
                     </label>
                     <div class="relative">
                         <i class="fa-solid fa-key absolute left-3.5 top-3 text-gray-400 text-sm"></i>
@@ -188,17 +187,6 @@
                             <i class="fa-regular fa-eye text-sm"></i>
                         </button>
                     </div>
-                </div>
-
-                <div class="p-3 rounded-xl bg-conade-lightGreen/70 border border-conade-green/20 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-user-lock text-conade-green text-base"></i>
-                        <div>
-                            <div class="text-[10px] uppercase font-bold text-conade-green tracking-wider">Acceso Anónimo Bloqueado</div>
-                            <div class="text-[11px] font-medium text-gray-700">Base de datos cerrada hasta validar credenciales</div>
-                        </div>
-                    </div>
-                    <span id="loginDbBadge" class="text-[10px] font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 text-emerald-700 font-bold">Cerrado • Auth</span>
                 </div>
 
                 <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
@@ -214,7 +202,7 @@
             </form>
 
             <div class="mt-6 pt-4 border-t border-gray-100 text-center text-[11px] text-gray-400">
-                <i class="fa-solid fa-lock text-conade-gold mr-1"></i> Uso exclusivo para Federaciones Deportivas Nacionales y personal autorizado de CONADE.
+                Uso exclusivo para Federaciones Deportivas Nacionales y personal autorizado de CONADE.
             </div>
         </div>
     </div>
@@ -266,15 +254,14 @@
             <div class="bg-conade-darkGreen text-white text-xs py-1.5 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
-                        <span id="cloudSyncStatusBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            Firebase Auth Oficial • Sin Contraseñas en Base de Datos • AES-256-GCM
+                        <span class="text-white/90 font-medium">
+                            Portal Oficial de Gestión de Apoyos Internacionales
                         </span>
                         <span class="hidden sm:inline text-white/40">|</span>
                         <span id="currentUserIdDisplay" class="hidden sm:inline font-mono text-[11px] text-white/80"></span>
                     </div>
                     <div class="text-conade-gold font-semibold text-[11px]">
-                        <i class="fa-solid fa-shield-halved mr-1"></i> Firma Electrónica SHA-256 &amp; Bóveda Cifrada
+                        Comisión Nacional de Cultura Física y Deporte
                     </div>
                 </div>
             </div>
@@ -291,7 +278,7 @@
                     <span>• Comisión Nacional de Cultura Física y Deporte • Sistema Oficial de Apoyos Internacionales</span>
                 </div>
                 <div>
-                    <i class="fa-solid fa-lock text-conade-gold mr-1"></i> Información Sensible Cifrada de Extremo a Extremo
+                    Uso Institucional Autorizado
                 </div>
             </div>
         </footer>
@@ -305,7 +292,7 @@
                     <i class="fa-solid fa-key text-conade-gold text-xl"></i>
                     <div>
                         <h3 id="sigModalTitle" class="font-bold text-base">Autorización con Firma Digital</h3>
-                        <p id="sigModalSubtitle" class="text-xs text-white/80">Reingrese su contraseña de Firebase Auth para estampar su sello</p>
+                        <p id="sigModalSubtitle" class="text-xs text-white/80">Reingrese su contraseña para confirmar su autorización</p>
                     </div>
                 </div>
                 <button id="closeSigModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -331,7 +318,7 @@
                         <i class="fa-solid fa-lock text-conade-green mr-1"></i> Reingrese su Contraseña para Autorizar *
                     </label>
                     <div class="relative">
-                        <i class="fa-solid fa-shield-halved absolute left-3.5 top-3 text-gray-400 text-sm"></i>
+                        <i class="fa-solid fa-key absolute left-3.5 top-3 text-gray-400 text-sm"></i>
                         <input type="password" id="signerPasswordInput"
                             class="w-full pl-10 pr-10 py-2.5 bg-white border-2 border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-conade-green focus:border-conade-green outline-none transition"
                             placeholder="Ingrese su contraseña actual">
@@ -343,11 +330,6 @@
                         <i class="fa-solid fa-circle-exclamation"></i>
                         <span>Contraseña incorrecta. Verifique e intente de nuevo.</span>
                     </p>
-                </div>
-
-                <div class="p-3 rounded-lg bg-gray-100 text-[11px] text-gray-600 flex items-start gap-2">
-                    <i class="fa-solid fa-scale-balanced text-conade-green mt-0.5"></i>
-                    <span>Su contraseña se reautentica directamente contra Google Firebase Auth y genera un sello criptográfico SHA-256 en el expediente.</span>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-2">
@@ -492,7 +474,7 @@
                 <div class="p-5 rounded-2xl institutional-gradient text-white flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div>
                         <div class="text-xs uppercase tracking-wider text-conade-gold font-bold">Presupuesto Total Integrado de la Propuesta</div>
-                        <p class="text-[11px] text-white/80 mt-0.5">Al guardar se enviará aviso a la Federación para autorizar rutas y propuesta con su contraseña.</p>
+                        <p class="text-[11px] text-white/80 mt-0.5">Al guardar se enviará aviso a la Federación para autorizar rutas y propuesta.</p>
                     </div>
                     <div class="text-right">
                         <div id="qGrandTotalDisplay" class="text-2xl sm:text-3xl font-extrabold font-display">$0.00 MXN</div>
@@ -519,8 +501,8 @@
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-id-badge text-conade-gold text-xl"></i>
                     <div>
-                        <h3 class="font-bold text-base">Mi Perfil y Seguridad de Cuenta</h3>
-                        <p class="text-xs text-white/80">Actualización inmediata en Firebase Auth y Firestore</p>
+                        <h3 class="font-bold text-base">Mi Perfil de Cuenta</h3>
+                        <p class="text-xs text-white/80">Actualización inmediata de datos y contraseña</p>
                     </div>
                 </div>
                 <button id="closeProfileModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -534,9 +516,6 @@
                         <span id="profRoleBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-conade-lightGreen text-conade-green uppercase">Rol</span>
                         <div id="profUsernameDisplay" class="text-xs font-mono font-bold text-gray-800 mt-1"></div>
                     </div>
-                    <span class="text-[10px] font-mono px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <i class="fa-solid fa-shield-halved mr-1"></i>Firebase Auth
-                    </span>
                 </div>
 
                 <div>
@@ -545,7 +524,7 @@
                     </label>
                     <input type="text" id="profFederationInput" required
                         class="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-conade-green outline-none">
-                    <p class="text-[11px] text-gray-500 mt-1">Si modifica el nombre de su Federación, se actualizará de inmediato en la base de datos y en sus solicitudes.</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Si modifica el nombre de su Federación, se actualizará de inmediato en sus solicitudes.</p>
                 </div>
 
                 <div>
@@ -587,14 +566,14 @@
                     </button>
                     <button type="submit" class="px-5 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow-md hover:opacity-95 flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>Guardar Cambios en Línea</span>
+                        <span>Guardar Cambios</span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL: ADMINISTRACIÓN Y CREACIÓN DE USUARIOS (SIN GUARDAR CLAVES EN BD) ==================== -->
+    <!-- ==================== MODAL: ADMINISTRACIÓN Y CREACIÓN DE USUARIOS ==================== -->
     <div id="userMgmtModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto no-print">
         <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-gray-200 overflow-hidden my-8">
             <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
@@ -602,7 +581,7 @@
                     <i class="fa-solid fa-users-gear text-conade-gold text-xl"></i>
                     <div>
                         <h3 id="userMgmtTitle" class="font-bold text-base">Administración de Usuarios Oficiales</h3>
-                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta directa en Firebase Auth (Cero contraseñas almacenadas en Firestore)</p>
+                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta y gestión de cuentas institucionales autorizadas</p>
                     </div>
                 </div>
                 <button id="closeUserMgmtBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -613,8 +592,17 @@
             <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
                 <form id="createUserForm" class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-4">
                     <h4 class="font-bold text-sm text-conade-green border-b border-gray-200 pb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-user-plus"></i> Registrar Nueva Cuenta en Firebase Auth
+                        <i class="fa-solid fa-user-plus"></i> Registrar Nueva Cuenta
                     </h4>
+
+                    <!-- Banner de Confirmación Inmediata al Crear Usuario -->
+                    <div id="createUserSuccessBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-conade-gold text-gray-900 text-xs space-y-1">
+                        <div class="font-bold text-conade-green flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-conade-gold"></i>
+                            <span>¡Usuario creado y registrado correctamente!</span>
+                        </div>
+                        <p id="createUserSuccessText" class="text-[11px] text-gray-700"></p>
+                    </div>
 
                     <div id="newUserRoleWrapper">
                         <label class="block text-xs font-bold text-gray-700 mb-1">Nivel / Rol en el Sistema *</label>
@@ -628,7 +616,7 @@
                     </div>
 
                     <div>
-                        <label id="newUserFedLabel" class="block text-xs font-bold text-gray-700 mb-1">Nombre Oficial de la Federación Deportiva *</label>
+                        <label id="newUserFedLabel" class="block text-xs font-bold text-gray-700 mb-1">Nombre de Federación o Área Institucional *</label>
                         <input type="text" id="newUserFederation" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs" placeholder="Ej. Federación Mexicana de Atletismo, A.C.">
                     </div>
 
@@ -650,12 +638,11 @@
                             </button>
                         </div>
                         <input type="text" id="newUserPassword" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-mono" placeholder="Mínimo 8 caracteres">
-                        <p class="text-[10px] text-gray-500 mt-1">La contraseña se registra directamente en el servidor de <strong>Google Firebase Authentication</strong> y nunca se guarda en Firestore.</p>
                     </div>
 
                     <button type="submit" id="createUserSubmitBtn" class="w-full py-2.5 px-4 institutional-gradient text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <span>Crear Cuenta Oficial en Firebase Auth</span>
+                        <i class="fa-solid fa-user-check"></i>
+                        <span>Crear Cuenta Oficial</span>
                     </button>
                 </form>
 
@@ -664,9 +651,40 @@
                         <h4 class="font-bold text-sm text-gray-800 flex items-center gap-2">
                             <i class="fa-solid fa-address-book text-conade-gold"></i> Padrón Activo en Base de Datos
                         </h4>
-                        <span id="userDirectoryCount" class="px-2.5 py-0.5 rounded-full bg-conade-lightGreen text-conade-green text-xs font-bold">0 cuentas</span>
+                        <span id="userDirectoryCount" class="px-2.5 py-0.5 rounded-full bg-conade-lightGold text-conade-darkGold text-xs font-bold">0 cuentas</span>
                     </div>
                     <div id="userDirectoryList" class="space-y-2.5 overflow-y-auto max-h-[60vh] pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRMACIÓN DE ELIMINACIÓN DE USUARIO ==================== -->
+    <div id="deleteUserModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="bg-red-700 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-xmark text-lg"></i>
+                    <div>
+                        <h3 class="font-bold text-base">Eliminar Usuario del Sistema</h3>
+                        <p class="text-xs text-white/80">Revocación permanente de acceso al portal</p>
+                    </div>
+                </div>
+                <button id="closeDeleteUserModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <div id="deleteUserSummaryBox" class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-900 space-y-1"></div>
+                <p class="text-gray-600">¿Confirma que desea dar de baja y eliminar este usuario del padrón activo?</p>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelDeleteUserBtn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="button" id="confirmDeleteUserBtn" class="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold shadow flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Sí, Eliminar Usuario</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -780,7 +798,7 @@
         </div>
     </div>
 
-    <!-- ==================== LÓGICA INTEGRAL CON FIREBASE AUTH REAL (SIN ACCESO ANÓNIMO) ==================== -->
+    <!-- ==================== LÓGICA INTEGRAL DEL SISTEMA ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
@@ -797,7 +815,6 @@
             collection,
             doc,
             getDoc,
-            getDocs,
             setDoc,
             deleteDoc,
             query,
@@ -805,7 +822,6 @@
             onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Configuración Oficial de Firebase (Proyecto: sistema-conade)
         const firebaseConfig = {
             apiKey: "AIzaSyA7M_IpTUFn9Hrol3zB6iVe4JNHfRFPOcA",
             authDomain: "sistema-conade.firebaseapp.com",
@@ -820,12 +836,9 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // App secundaria para que Calidad y Dirección General den de alta usuarios en Firebase Auth
-        // sin cerrar su propia sesión administrativa activa
         const secondaryApp = initializeApp(firebaseConfig, 'ConadeAdminProvisioningApp');
         const secondaryAuth = getAuth(secondaryApp);
 
-        // Mapeo inicial de perfiles institucionales base (al primer inicio de sesión crean su registro de perfil en Firestore)
         const INITIAL_PROFILES_BY_EMAIL = {
             'rommel.pacheco@conade.gob.mx': {
                 role: 'DIRECCION_GENERAL',
@@ -859,7 +872,7 @@
             }
         };
 
-        // Estado Global de la Aplicación
+        // Estado Global
         let currentSessionUser = null;
         let usersDirectory = [];
         let requestsList = [];
@@ -875,6 +888,7 @@
         let activeNewReqRoutes = [{ origin: '', destination: '' }];
         let activeLegalRepTargetUserId = null;
         let pendingDeleteRequestId = null;
+        let pendingDeleteUserId = null;
 
         const ROLE_LABELS = {
             FEDERACION: {
@@ -937,7 +951,7 @@
             }
         };
 
-        // ==================== UTILIDADES CRIPTOGRÁFICAS Y DE SEGURIDAD ====================
+        // ==================== UTILIDADES ====================
         function escapeHtml(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -991,13 +1005,13 @@
         function showToast(title, message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const colors = {
-                success: 'border-l-4 border-emerald-600 bg-white text-gray-800',
+                success: 'border-l-4 border-conade-green bg-white text-gray-800',
                 info: 'border-l-4 border-conade-green bg-white text-gray-800',
                 warning: 'border-l-4 border-conade-gold bg-white text-gray-800',
                 error: 'border-l-4 border-red-600 bg-white text-gray-800'
             };
             const icons = {
-                success: 'fa-circle-check text-emerald-600',
+                success: 'fa-circle-check text-conade-green',
                 info: 'fa-envelope-circle-check text-conade-green',
                 warning: 'fa-triangle-exclamation text-conade-darkGold',
                 error: 'fa-circle-xmark text-red-600'
@@ -1019,7 +1033,7 @@
             }, 5000);
         }
 
-        // ==================== AUTENTICACIÓN REAL CON FIREBASE AUTH (SIN ACCESO ANÓNIMO) ====================
+        // ==================== INICIO Y CIERRE DE SESIÓN ====================
         async function handleLoginSubmit(e) {
             e.preventDefault();
             const email = document.getElementById('loginUsername').value.trim().toLowerCase();
@@ -1033,20 +1047,17 @@
             submitBtn.classList.add('opacity-70');
 
             try {
-                // 1. Autenticación estricta contra Google Firebase Auth
                 const cred = await signInWithEmailAndPassword(auth, email, password);
                 const fbUser = cred.user;
 
-                // 2. Consultar exclusivamente el documento de perfil del usuario autenticado
                 const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', fbUser.uid);
                 let userSnap = await getDoc(userProfileRef);
 
                 if (!userSnap.exists()) {
-                    // Si es una cuenta oficial preautorizada que entra por primera vez, crear su documento de perfil (SIN contraseña)
                     const preset = INITIAL_PROFILES_BY_EMAIL[email];
                     if (!preset) {
                         await signOut(auth);
-                        errorText.textContent = 'La cuenta existe en Authentication pero no tiene rol institucional asignado en Firestore.';
+                        errorText.textContent = 'Su cuenta no cuenta con un perfil activo en el sistema.';
                         errorBox.classList.remove('hidden');
                         return;
                     }
@@ -1066,18 +1077,17 @@
                     currentSessionUser = { uid: fbUser.uid, ...userSnap.data() };
                 }
 
-                // 3. Abrir sesión y suscribir colecciones permitidas por rol
                 enterAuthenticatedApp();
                 showToast('Acceso Autorizado', `Bienvenido(a), ${currentSessionUser.legalRep}`);
             } catch (err) {
                 console.error('Error de autenticación:', err);
                 let msg = 'Correo o contraseña incorrectos.';
                 if (err.code === 'auth/too-many-requests') {
-                    msg = 'Demasiados intentos fallidos. Cuenta bloqueada temporalmente por seguridad.';
+                    msg = 'Demasiados intentos fallidos. Intente nuevamente más tarde.';
                 } else if (err.code === 'auth/network-request-failed') {
-                    msg = 'Error de red o dominio no autorizado en Firebase Authentication.';
+                    msg = 'Error de conexión. Verifique su acceso a internet.';
                 } else if (err.code === 'permission-denied') {
-                    msg = 'Permiso denegado por las Reglas de Seguridad de Firestore. Verifique las reglas publicadas.';
+                    msg = 'No cuenta con permisos para acceder a este módulo.';
                 }
                 errorText.textContent = msg;
                 errorBox.classList.remove('hidden');
@@ -1116,7 +1126,7 @@
             document.getElementById('loginErrorBox').classList.add('hidden');
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('loginView').classList.remove('hidden');
-            showToast('Sesión Cerrada', 'La conexión con la base de datos ha sido cerrada.', 'info');
+            showToast('Sesión Cerrada', 'Su sesión institucional ha finalizado correctamente.', 'info');
         }
 
         function updateHeaderSessionInfo() {
@@ -1124,7 +1134,7 @@
             const roleMeta = ROLE_LABELS[currentSessionUser.role] || ROLE_LABELS.FEDERACION;
             document.getElementById('headerRoleBadge').textContent = roleMeta.badge;
             document.getElementById('headerUserSubtitle').textContent = `${currentSessionUser.federation} • ${currentSessionUser.legalRep}`;
-            document.getElementById('currentUserIdDisplay').textContent = `UID: ${currentSessionUser.uid.slice(0, 10)}... • ${currentSessionUser.email}`;
+            document.getElementById('currentUserIdDisplay').textContent = currentSessionUser.email;
         }
 
         // ==================== SUSCRIPCIÓN EN TIEMPO REAL SEGÚN NIVEL DE ACCESO ====================
@@ -1136,7 +1146,6 @@
             if (unsubscribeUsers) unsubscribeUsers();
 
             const reqColRef = collection(db, 'artifacts', appId, 'public', 'data', 'conade_requests');
-            // Aislamiento estricto: una Federación solo consulta SUS propias solicitudes
             const reqQuery = currentSessionUser.role === 'FEDERACION'
                 ? query(reqColRef, where('federationUid', '==', currentSessionUser.uid))
                 : reqColRef;
@@ -1147,10 +1156,8 @@
                 renderWorkspace();
             }, (err) => {
                 console.error('Error escuchando solicitudes:', err);
-                showToast('Aviso de Permisos', 'Verifique que las reglas de Firestore coincidan con su rol.', 'warning');
             });
 
-            // Bitácora de notificaciones
             const notifColRef = collection(db, 'artifacts', appId, 'public', 'data', 'conade_notifications');
             unsubscribeNotifications = onSnapshot(notifColRef, (snapshot) => {
                 const allNotifs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1160,11 +1167,12 @@
                 document.getElementById('notifCounterBadge').textContent = notificationsList.length;
             }, () => {});
 
-            // Padrón de usuarios: SOLO Calidad (1er Nivel) y Dirección General pueden listar usuarios
-            if (currentSessionUser.role === 'CALIDAD' || currentSessionUser.role === 'DIRECCION_GENERAL') {
+            // Padrón de usuarios: Calidad (1er Nivel), Dirección de Calidad y Dirección General
+            if (['CALIDAD', 'DIRECCION_CALIDAD', 'DIRECCION_GENERAL'].includes(currentSessionUser.role)) {
                 const usersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'conade_users');
                 unsubscribeUsers = onSnapshot(usersColRef, (snapshot) => {
                     usersDirectory = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    usersDirectory.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
                     if (!document.getElementById('userMgmtModal').classList.contains('hidden')) {
                         renderUserDirectoryList();
                     }
@@ -1177,7 +1185,7 @@
             }
         }
 
-        // ==================== NOTIFICACIONES OFICIALES EN BASE DE DATOS ====================
+        // ==================== NOTIFICACIONES OFICIALES ====================
         async function pushSystemNotification({ toRole, toLabel, subject, body, requestId, targetUid = null }) {
             const notifId = `NOTIF-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
             const payload = {
@@ -1212,14 +1220,14 @@
                 bindSharedCardActionEvents();
             } else if (role === 'DIRECCION_CALIDAD') {
                 container.innerHTML = renderDireccionCalidadWorkspace();
-                bindSharedCardActionEvents();
+                bindDireccionCalidadEvents();
             } else if (role === 'DIRECCION_GENERAL') {
                 container.innerHTML = renderDireccionGeneralWorkspace();
                 bindDireccionGeneralEvents();
             }
         }
 
-        // ==================== 1. MÓDULO FEDERACIÓN DEPORTIVA (AISLADO A SU PROPIA FEDERACIÓN) ====================
+        // ==================== 1. MÓDULO FEDERACIÓN DEPORTIVA ====================
         function renderFederationWorkspace() {
             const myRequests = requestsList.filter(r => r.federationUid === currentSessionUser.uid);
             const pendingMyAuth = myRequests.filter(r => r.status === 'PROPUESTA_AGENCIA').length;
@@ -1254,11 +1262,10 @@
 
             return `
                 <div class="space-y-8">
-                    <!-- Banner Exclusivo de la Federación -->
                     <div class="institutional-gradient rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                         <div>
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold mb-3">
-                                <i class="fa-solid fa-shield-halved"></i> Acceso Exclusivo de Federación • Datos Aislados
+                                <i class="fa-solid fa-flag"></i> Portal de Federación Deportiva Nacional
                             </span>
                             <h1 class="text-2xl sm:text-3xl font-bold font-display">${escapeHtml(currentSessionUser.federation)}</h1>
                             <p class="text-xs sm:text-sm text-white/80 mt-1">
@@ -1274,14 +1281,13 @@
                                 <div class="text-2xl font-extrabold text-amber-300">${pendingMyAuth}</div>
                                 <div class="text-[10px] uppercase tracking-wider text-amber-100">Por Autorizar</div>
                             </div>
-                            <div class="bg-emerald-500/20 backdrop-blur-sm px-4 py-3 rounded-xl border border-emerald-300/30">
-                                <div class="text-2xl font-extrabold text-emerald-300">${approvedCount}</div>
-                                <div class="text-[10px] uppercase tracking-wider text-emerald-100">Listas Imprimir</div>
+                            <div class="bg-white/10 backdrop-blur-sm px-4 py-3 rounded-xl border border-white/20">
+                                <div class="text-2xl font-extrabold text-conade-gold">${approvedCount}</div>
+                                <div class="text-[10px] uppercase tracking-wider text-white/80">Listas Imprimir</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Formulario de Nueva Solicitud de Apoyo Internacional -->
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                         <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
@@ -1333,7 +1339,6 @@
                                 </div>
                             </div>
 
-                            <!-- Rutas de Avión Dinámicas Origen - Destino con botón + -->
                             <div class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <label class="text-xs font-bold text-conade-green uppercase tracking-wider flex items-center gap-1.5">
@@ -1404,7 +1409,6 @@
                         </form>
                     </div>
 
-                    <!-- Listado de Solicitudes Exclusivas de esta Federación -->
                     <div class="space-y-4">
                         <div class="flex items-center justify-between">
                             <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
@@ -1504,7 +1508,7 @@
                         showToast('Solicitud Enviada', `Folio ${reqId} registrado y turnado a CONADE Calidad.`);
                     } catch (err) {
                         console.error('Error guardando solicitud:', err);
-                        showToast('Error al Guardar', 'Verifique las reglas de seguridad de Firestore.', 'error');
+                        showToast('Error al Guardar', 'No se pudo registrar la solicitud.', 'error');
                     }
                 });
             }
@@ -1539,7 +1543,6 @@
                         </div>
                     </div>
 
-                    <!-- Padrón de Federaciones con Facultad Exclusiva de Cambio de Representante Legal -->
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-200">
                             <div>
@@ -1575,7 +1578,6 @@
                         `}
                     </div>
 
-                    <!-- Solicitudes Pendientes de Revisión Normativa -->
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
                             <i class="fa-solid fa-inbox text-amber-600"></i>
@@ -1588,7 +1590,6 @@
                         ` : pendingNorma.map(req => renderRequestCardForRole(req, 'CALIDAD')).join('')}
                     </div>
 
-                    <!-- Historial en Seguimiento -->
                     ${others.length > 0 ? `
                         <div class="space-y-4">
                             <h2 class="text-base font-bold text-gray-700">Expedientes en Proceso o Aprobados (${others.length})</h2>
@@ -1666,21 +1667,30 @@
             `;
         }
 
-        // ==================== 4. MÓDULO DIRECCIÓN DE CALIDAD (2DO NIVEL) ====================
+        // ==================== 4. MÓDULO DIRECCIÓN DE CALIDAD (2DO NIVEL + CREAR/BORRAR USUARIOS) ====================
         function renderDireccionCalidadWorkspace() {
             const pendingApproval = requestsList.filter(r => r.status === 'PENDIENTE_DIR_CALIDAD');
             const approved = requestsList.filter(r => r.status === 'APROBADA_FINAL');
 
             return `
                 <div class="space-y-8">
-                    <div class="institutional-gradient rounded-2xl p-6 sm:p-8 text-white shadow-xl">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold mb-3">
-                            <i class="fa-solid fa-stamp"></i> CONADE • Dirección de Calidad (2do Nivel de Autorización)
-                        </span>
-                        <h1 class="text-2xl sm:text-3xl font-bold font-display">Aprobación Final de Cotizaciones Cerradas</h1>
-                        <p class="text-xs sm:text-sm text-white/80 mt-1">
-                            Al firmar digitalmente, se notifica a la Federación para que imprima el expediente oficial y lo entregue en físico a Calidad.
-                        </p>
+                    <div class="institutional-gradient rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold mb-3">
+                                <i class="fa-solid fa-stamp"></i> CONADE • Dirección de Calidad (2do Nivel de Autorización)
+                            </span>
+                            <h1 class="text-2xl sm:text-3xl font-bold font-display">Aprobación Final y Control de Usuarios</h1>
+                            <p class="text-xs sm:text-sm text-white/80 mt-1">
+                                Autorice cotizaciones cerradas para liberar la impresión física oficial y administre cuentas autorizadas.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" id="dirCalidadUserMgmtBtn"
+                                class="px-5 py-3 rounded-xl gold-gradient text-white text-xs font-bold shadow-lg hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-users-gear"></i>
+                                <span>Crear / Administrar Usuarios</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="space-y-4">
@@ -1697,13 +1707,21 @@
 
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            <i class="fa-solid fa-circle-check text-conade-green"></i>
                             <span>Expedientes Aprobados y Liberados (${approved.length})</span>
                         </h2>
                         ${approved.map(req => renderRequestCardForRole(req, 'DIRECCION_CALIDAD')).join('')}
                     </div>
                 </div>
             `;
+        }
+
+        function bindDireccionCalidadEvents() {
+            const btn = document.getElementById('dirCalidadUserMgmtBtn');
+            if (btn) {
+                btn.addEventListener('click', () => openUserMgmtModal('ALL'));
+            }
+            bindSharedCardActionEvents();
         }
 
         // ==================== 5. MÓDULO DIRECCIÓN GENERAL (TABLERO EJECUTIVO Y ADMINISTRACIÓN) ====================
@@ -1761,7 +1779,6 @@
                         </div>
                     </div>
 
-                    <!-- KPIs Principales -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                             <div class="text-xs font-bold text-gray-500 uppercase">Presupuesto Total Comprometido</div>
@@ -1771,7 +1788,7 @@
                         <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                             <div class="text-xs font-bold text-gray-500 uppercase">Solicitudes Totales</div>
                             <div class="text-2xl font-extrabold text-gray-900 mt-1">${requestsList.length}</div>
-                            <div class="text-[11px] text-emerald-600 font-semibold mt-1">${approvedReqs.length} con aprobación final</div>
+                            <div class="text-[11px] text-conade-green font-semibold mt-1">${approvedReqs.length} con aprobación final</div>
                         </div>
                         <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                             <div class="text-xs font-bold text-gray-500 uppercase">Atletas y Delegados Apoyados</div>
@@ -1787,7 +1804,6 @@
                         </div>
                     </div>
 
-                    <!-- Desglose Presupuestal por Rubro -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
                         <h2 class="font-bold text-base text-gray-900 mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-layer-group text-conade-gold"></i>
@@ -1802,8 +1818,8 @@
                                 <div class="text-[11px] font-bold text-amber-800 uppercase"><i class="fa-solid fa-hotel mr-1"></i> Hospedaje</div>
                                 <div class="text-base font-extrabold text-gray-900 mt-1">${formatMXN(totalHotel)}</div>
                             </div>
-                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                                <div class="text-[11px] font-bold text-emerald-800 uppercase"><i class="fa-solid fa-bus mr-1"></i> Transporte</div>
+                            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                                <div class="text-[11px] font-bold text-gray-700 uppercase"><i class="fa-solid fa-bus mr-1"></i> Transporte</div>
                                 <div class="text-base font-extrabold text-gray-900 mt-1">${formatMXN(totalTransport)}</div>
                             </div>
                             <div class="p-4 rounded-xl bg-purple-50 border border-purple-200">
@@ -1817,7 +1833,6 @@
                         </div>
                     </div>
 
-                    <!-- Tabla Ejecutiva por Federación -->
                     <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
                         <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
                             <h2 class="font-bold text-base text-gray-900">Resumen Ejecutivo por Federación Deportiva</h2>
@@ -1840,7 +1855,7 @@
                                         <tr class="hover:bg-gray-50">
                                             <td class="px-6 py-3.5 font-bold text-gray-900">${escapeHtml(fedName)}</td>
                                             <td class="px-4 py-3.5 text-center">${stats.count}</td>
-                                            <td class="px-4 py-3.5 text-center font-bold text-emerald-700">${stats.approved}</td>
+                                            <td class="px-4 py-3.5 text-center font-bold text-conade-green">${stats.approved}</td>
                                             <td class="px-4 py-3.5 text-center">${stats.people}</td>
                                             <td class="px-6 py-3.5 text-right font-extrabold text-conade-green">${formatMXN(stats.total)}</td>
                                         </tr>
@@ -1850,7 +1865,6 @@
                         </div>
                     </div>
 
-                    <!-- Todos los Expedientes -->
                     <div class="space-y-4">
                         <h2 class="text-lg font-bold text-gray-900">Detalle de Todos los Expedientes (${requestsList.length})</h2>
                         ${requestsList.map(req => renderRequestCardForRole(req, 'DIRECCION_GENERAL')).join('')}
@@ -1888,7 +1902,7 @@
                                 </div>
                                 <div class="grid grid-cols-2 gap-3 text-xs">
                                     <div class="bg-white p-2.5 rounded-lg border border-gray-200">
-                                        <div class="text-[10px] font-bold uppercase text-emerald-700"><i class="fa-solid fa-plane-departure mr-1"></i> Salida (Despegue)</div>
+                                        <div class="text-[10px] font-bold uppercase text-conade-green"><i class="fa-solid fa-plane-departure mr-1"></i> Salida (Despegue)</div>
                                         <div class="font-bold text-gray-900 mt-0.5">${escapeHtml(leg.departureAirport)}</div>
                                         <div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(leg.departureDateTime)}</div>
                                     </div>
@@ -1965,8 +1979,8 @@
             if (req.status === 'APROBADA_FINAL') {
                 actionButtonsHTML += `
                     <button type="button" data-action="print-final" data-id="${escapeHtml(req.id)}"
-                        class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-print"></i>
+                        class="px-4 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print text-conade-gold"></i>
                         <span>Imprimir Propuesta Final para Entrega Física a Calidad</span>
                     </button>
                 `;
@@ -2066,12 +2080,11 @@
 
                     ${quoteSectionHTML}
 
-                    <!-- Sellos de Firma Digital Estampados -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 text-[11px]">
-                        ${sigs.calidad ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i> Calidad: ${escapeHtml(sigs.calidad.signerName)}</span>` : ''}
-                        ${sigs.federacion ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i> Federación: ${escapeHtml(sigs.federacion.signerName)}</span>` : ''}
-                        ${sigs.agencia ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i> Agencia: ${escapeHtml(sigs.agencia.signerName)}</span>` : ''}
-                        ${sigs.direccionCalidad ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i> Dir. Calidad: ${escapeHtml(sigs.direccionCalidad.signerName)}</span>` : ''}
+                        ${sigs.calidad ? `<span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800 border border-gray-300"><i class="fa-solid fa-check-circle text-conade-green mr-1"></i> Calidad: ${escapeHtml(sigs.calidad.signerName)}</span>` : ''}
+                        ${sigs.federacion ? `<span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800 border border-gray-300"><i class="fa-solid fa-check-circle text-conade-green mr-1"></i> Federación: ${escapeHtml(sigs.federacion.signerName)}</span>` : ''}
+                        ${sigs.agencia ? `<span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800 border border-gray-300"><i class="fa-solid fa-check-circle text-conade-green mr-1"></i> Agencia: ${escapeHtml(sigs.agencia.signerName)}</span>` : ''}
+                        ${sigs.direccionCalidad ? `<span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800 border border-gray-300"><i class="fa-solid fa-check-circle text-conade-green mr-1"></i> Dir. Calidad: ${escapeHtml(sigs.direccionCalidad.signerName)}</span>` : ''}
                     </div>
 
                     ${actionButtonsHTML ? `
@@ -2142,14 +2155,14 @@
                 showToast('Solicitud Eliminada', `El folio ${req.id} fue eliminado de su Federación.`);
             } catch (err) {
                 console.error('Error al eliminar solicitud:', err);
-                showToast('Permiso Denegado en Reglas', 'Asegúrese de permitir delete cuando resource.data.federationUid == request.auth.uid en las reglas de Firestore.', 'error');
+                showToast('Error al Eliminar', 'No se pudo eliminar la solicitud.', 'error');
             } finally {
                 btn.disabled = false;
                 btn.classList.remove('opacity-70');
             }
         }
 
-        // ==================== AUTORIZACIÓN ÁGIL REAUTENTICANDO CONTRASEÑA EN FIREBASE AUTH ====================
+        // ==================== AUTORIZACIÓN ÁGIL REAUTENTICANDO CONTRASEÑA ====================
         function openSignatureModal(reqId, stage) {
             const req = requestsList.find(r => r.id === reqId);
             if (!req || !currentSessionUser) return;
@@ -2201,7 +2214,6 @@
             confirmBtn.classList.add('opacity-70');
 
             try {
-                // Reautenticar contraseña real del usuario contra Google Firebase Auth
                 const credential = EmailAuthProvider.credential(auth.currentUser.email, pwd);
                 await reauthenticateWithCredential(auth.currentUser, credential);
 
@@ -2274,7 +2286,7 @@
                 });
 
                 closeSignatureModal();
-                showToast('Firma Digital Estampada', `Sello SHA-256 generado (${sha256Seal.slice(0, 14)}...) y notificación enviada.`);
+                showToast('Firma Digital Estampada', 'Su autorización quedó registrada y notificada.');
             } catch (err) {
                 console.error('Error en firma:', err);
                 errEl.classList.remove('hidden');
@@ -2284,7 +2296,7 @@
             }
         }
 
-        // ==================== MODAL DE AGENCIA DE VIAJES (CONSTRUCTOR CLARO DE VUELOS) ====================
+        // ==================== MODAL DE AGENCIA DE VIAJES ====================
         function openAgencyQuoteModal(reqId) {
             const req = requestsList.find(r => r.id === reqId);
             if (!req) return;
@@ -2377,7 +2389,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div class="p-3 rounded-lg bg-white border border-gray-200 space-y-2">
-                            <div class="font-bold text-emerald-700"><i class="fa-solid fa-plane-departure mr-1"></i> Datos de Salida (Despegue)</div>
+                            <div class="font-bold text-conade-green"><i class="fa-solid fa-plane-departure mr-1"></i> Datos de Salida (Despegue)</div>
                             <input type="text" data-leg-idx="${idx}" data-leg-field="departureAirport" value="${escapeHtml(leg.departureAirport)}" required
                                 class="agency-leg-input w-full px-2.5 py-1.5 border border-gray-300 rounded-lg" placeholder="Ciudad, Aeropuerto y Terminal (Ej. CDMX Terminal 2)">
                             <input type="text" data-leg-idx="${idx}" data-leg-field="departureDateTime" value="${escapeHtml(leg.departureDateTime)}" required
@@ -2487,7 +2499,7 @@
                 showToast('Propuesta Enviada', `Itinerario y presupuesto enviados a ${req.federationName}.`);
             } catch (err) {
                 console.error('Error guardando cotización:', err);
-                showToast('Error al Guardar', 'No se pudo guardar la cotización en Firestore.', 'error');
+                showToast('Error al Guardar', 'No se pudo guardar la cotización.', 'error');
             }
         }
 
@@ -2527,7 +2539,6 @@
             }
 
             try {
-                // 1. Si desea cambiar contraseña, actualizar directamente en Firebase Auth
                 if (newPwd || confirmPwd) {
                     if (!currentPwd) {
                         errBox.textContent = 'Ingrese su contraseña actual para autorizar el cambio de clave.';
@@ -2550,7 +2561,6 @@
                     await updatePassword(auth.currentUser, newPwd);
                 }
 
-                // 2. Actualizar nombre de Federación en Firestore y propagar a sus solicitudes
                 const oldFederationName = currentSessionUser.federation;
                 const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', currentSessionUser.uid);
                 const updatedProfile = {
@@ -2575,7 +2585,7 @@
                 const modal = document.getElementById('profileModal');
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
-                showToast('Perfil Actualizado', 'Los datos y credenciales se actualizaron de inmediato en Firebase.');
+                showToast('Perfil Actualizado', 'Los datos y credenciales se actualizaron de inmediato.');
             } catch (err) {
                 console.error('Error actualizando perfil:', err);
                 errBox.textContent = err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential'
@@ -2585,7 +2595,7 @@
             }
         }
 
-        // ==================== ADMINISTRACIÓN JERÁRQUICA DE USUARIOS (FIREBASE AUTH + FIRESTORE SIN CLAVES) ====================
+        // ==================== ADMINISTRACIÓN JERÁRQUICA DE USUARIOS (CREAR Y BORRAR) ====================
         function openUserMgmtModal(mode = 'ALL') {
             if (!currentSessionUser) return;
             const roleSelect = document.getElementById('newUserRoleSelect');
@@ -2598,14 +2608,15 @@
                 document.getElementById('userMgmtSubtitle').textContent = 'Cree cuentas oficiales exclusivas para cada Federación Deportiva';
             } else {
                 roleWrapper.classList.remove('hidden');
-                document.getElementById('userMgmtTitle').textContent = 'Administración Maestra de Usuarios • Dirección General';
-                document.getElementById('userMgmtSubtitle').textContent = 'Creación de cuentas de Dirección de Calidad, Agencia Oficial, Calidad y Federaciones';
+                document.getElementById('userMgmtTitle').textContent = 'Administración Maestra de Usuarios';
+                document.getElementById('userMgmtSubtitle').textContent = 'Alta y baja de cuentas de Dirección de Calidad, Agencia Oficial, Calidad y Federaciones';
             }
 
-            document.getElementById('newUserFederation').value = '';
-            document.getElementById('newUserLegalRep').value = '';
-            document.getElementById('newUserEmail').value = '';
-            document.getElementById('newUserPassword').value = '';
+            document.getElementById('createUserForm').reset();
+            if (mode === 'FEDERACION_ONLY' || currentSessionUser.role === 'CALIDAD') {
+                roleSelect.value = 'FEDERACION';
+            }
+            document.getElementById('createUserSuccessBox').classList.add('hidden');
 
             renderUserDirectoryList();
             const modal = document.getElementById('userMgmtModal');
@@ -2619,6 +2630,8 @@
                 ? usersDirectory.filter(u => u.role === 'FEDERACION')
                 : usersDirectory;
 
+            const canDeleteUsers = ['DIRECCION_GENERAL', 'DIRECCION_CALIDAD'].includes(currentSessionUser.role);
+
             document.getElementById('userDirectoryCount').textContent = `${visibleUsers.length} cuentas`;
 
             if (visibleUsers.length === 0) {
@@ -2626,21 +2639,89 @@
                 return;
             }
 
-            listEl.innerHTML = visibleUsers.map(u => `
-                <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <span class="inline-block px-2 py-0.5 rounded bg-conade-lightGreen text-conade-green text-[10px] font-bold">
-                            ${escapeHtml((ROLE_LABELS[u.role]?.badge) || u.role)}
-                        </span>
-                        <div class="font-bold text-xs text-gray-900 mt-1 truncate">${escapeHtml(u.federation)}</div>
-                        <div class="text-[11px] text-gray-600">Titular: <strong>${escapeHtml(u.legalRep)}</strong></div>
-                        <div class="text-[10px] font-mono text-gray-400 mt-0.5">${escapeHtml(u.email)}</div>
+            listEl.innerHTML = visibleUsers.map(u => {
+                const targetUid = u.uid || u.id;
+                const isSelf = targetUid === currentSessionUser.uid;
+                return `
+                    <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-block px-2 py-0.5 rounded bg-conade-lightGold text-conade-darkGold text-[10px] font-bold">
+                                    ${escapeHtml((ROLE_LABELS[u.role]?.badge) || u.role)}
+                                </span>
+                                <span class="text-[11px] font-mono text-gray-500">${escapeHtml(u.email)}</span>
+                            </div>
+                            <div class="font-bold text-xs text-gray-900 mt-1 truncate">${escapeHtml(u.federation)}</div>
+                            <div class="text-[11px] text-gray-600">Rep. Legal / Titular: <strong>${escapeHtml(u.legalRep)}</strong></div>
+                        </div>
+                        ${canDeleteUsers && !isSelf ? `
+                            <button type="button" data-delete-user="${escapeHtml(targetUid)}"
+                                class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-[11px] font-bold flex-shrink-0 transition flex items-center gap-1.5 cursor-pointer"
+                                title="Eliminar usuario">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Eliminar</span>
+                            </button>
+                        ` : isSelf ? `
+                            <span class="text-[10px] font-semibold px-2.5 py-1 rounded bg-gray-100 text-gray-500 flex-shrink-0">Sesión actual</span>
+                        ` : ''}
                     </div>
-                    <span class="text-[10px] font-mono px-2 py-1 rounded bg-gray-100 text-gray-600 flex-shrink-0">
-                        <i class="fa-solid fa-lock text-conade-gold mr-1"></i>Auth Protegido
-                    </span>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('[data-delete-user]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openDeleteUserModal(btn.dataset.deleteUser);
+                });
+            });
+        }
+
+        function openDeleteUserModal(targetUid) {
+            if (!currentSessionUser || !['DIRECCION_GENERAL', 'DIRECCION_CALIDAD'].includes(currentSessionUser.role)) return;
+            const userObj = usersDirectory.find(u => (u.uid || u.id) === targetUid);
+            if (!userObj || targetUid === currentSessionUser.uid) return;
+
+            pendingDeleteUserId = targetUid;
+            document.getElementById('deleteUserSummaryBox').innerHTML = `
+                <div><strong>Área / Federación:</strong> ${escapeHtml(userObj.federation)}</div>
+                <div><strong>Titular:</strong> ${escapeHtml(userObj.legalRep)}</div>
+                <div><strong>Correo:</strong> ${escapeHtml(userObj.email)}</div>
+            `;
+            const modal = document.getElementById('deleteUserModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeleteUserModal() {
+            const modal = document.getElementById('deleteUserModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingDeleteUserId = null;
+        }
+
+        async function confirmDeleteSystemUser() {
+            if (!pendingDeleteUserId || !currentSessionUser) return;
+            const btn = document.getElementById('confirmDeleteUserBtn');
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+
+            try {
+                const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', pendingDeleteUserId);
+                await deleteDoc(userRef);
+
+                // Actualizar estado local de inmediato además del snapshot en tiempo real
+                usersDirectory = usersDirectory.filter(u => (u.uid || u.id) !== pendingDeleteUserId);
+                renderUserDirectoryList();
+                renderWorkspace();
+
+                closeDeleteUserModal();
+                showToast('Usuario Eliminado', 'La cuenta fue eliminada del padrón activo.');
+            } catch (err) {
+                console.error('Error eliminando usuario:', err);
+                showToast('Error al Eliminar', 'No se pudo eliminar el usuario. Verifique los permisos publicados en Firestore.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+            }
         }
 
         async function handleCreateSystemUser(e) {
@@ -2656,6 +2737,10 @@
             const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
             const password = document.getElementById('newUserPassword').value;
             const submitBtn = document.getElementById('createUserSubmitBtn');
+            const successBox = document.getElementById('createUserSuccessBox');
+            const successText = document.getElementById('createUserSuccessText');
+
+            successBox.classList.add('hidden');
 
             if (password.length < 8) {
                 showToast('Contraseña Corta', 'La contraseña inicial debe tener al menos 8 caracteres.', 'warning');
@@ -2666,13 +2751,10 @@
             submitBtn.classList.add('opacity-70');
 
             try {
-                // 1. Crear usuario real en Firebase Authentication usando la instancia secundaria
-                // para mantener intacta la sesión actual de Calidad / Dirección General
                 const newCred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
                 const newUid = newCred.user.uid;
                 await signOut(secondaryAuth);
 
-                // 2. Guardar perfil institucional en Firestore (SIN contraseña)
                 const profileDoc = {
                     uid: newUid,
                     email,
@@ -2687,13 +2769,31 @@
                 const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', newUid);
                 await setDoc(userRef, profileDoc);
 
-                document.getElementById('createUserForm').reset();
-                showToast('Cuenta Creada en Firebase Auth', `Usuario ${email} listo para iniciar sesión en el portal.`);
+                // 1. Limpiar todas las casillas del formulario de inmediato
+                document.getElementById('newUserFederation').value = '';
+                document.getElementById('newUserLegalRep').value = '';
+                document.getElementById('newUserEmail').value = '';
+                document.getElementById('newUserPassword').value = '';
+                if (currentSessionUser.role !== 'CALIDAD') {
+                    document.getElementById('newUserRoleSelect').value = 'FEDERACION';
+                }
+
+                // 2. Mostrar confirmación clara dentro del panel
+                successText.innerHTML = `Se dio de alta <strong>${escapeHtml(federation)}</strong> (${escapeHtml(email)}). Ya aparece en el padrón de la derecha.`;
+                successBox.classList.remove('hidden');
+
+                // 3. Actualizar listado derecho en automático inmediatamente
+                if (!usersDirectory.some(u => (u.uid || u.id) === newUid)) {
+                    usersDirectory.unshift({ id: newUid, ...profileDoc });
+                }
+                renderUserDirectoryList();
+
+                showToast('Usuario Creado', `La cuenta ${email} fue registrada y ya está lista para usarse.`);
             } catch (err) {
                 console.error('Error creando usuario:', err);
                 const msg = err.code === 'auth/email-already-in-use'
-                    ? 'Ese correo electrónico ya está registrado en Firebase Authentication.'
-                    : 'No se pudo crear la cuenta. Verifique el formato de correo y las reglas de Firestore.';
+                    ? 'Ese correo electrónico ya se encuentra registrado en el sistema.'
+                    : 'No se pudo crear la cuenta. Verifique el formato de correo e intente de nuevo.';
                 showToast('Error al Crear Cuenta', msg, 'error');
             } finally {
                 submitBtn.disabled = false;
@@ -2754,7 +2854,7 @@
                 const modal = document.getElementById('legalRepModal');
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
-                showToast('Representante Legal Actualizado', `Se certificó a ${newRep} en la base de datos.`);
+                showToast('Representante Legal Actualizado', `Se certificó a ${newRep} en el padrón oficial.`);
             } catch (err) {
                 console.error('Error certificando representante:', err);
                 errBox.textContent = 'Contraseña de Calidad incorrecta o permiso denegado.';
@@ -2865,27 +2965,27 @@
                     </div>
 
                     <div>
-                        <h4 class="font-bold text-conade-green uppercase mb-2">Certificación de Firmas Digitales Electrónicas (SHA-256)</h4>
+                        <h4 class="font-bold text-conade-green uppercase mb-2">Certificación de Firmas Digitales Electrónicas</h4>
                         <div class="grid grid-cols-2 gap-3 text-[10px]">
                             <div class="p-3 border border-gray-300 rounded-lg">
                                 <div class="font-bold">1. Revisión Normativa • CONADE Calidad</div>
                                 <div>${escapeHtml(s.calidad?.signerName || 'N/D')} • ${formatDateTime(s.calidad?.signedAt)}</div>
-                                <div class="font-mono text-gray-500 break-all mt-1">SHA256: ${escapeHtml(s.calidad?.sha256Seal || '')}</div>
+                                <div class="font-mono text-gray-500 break-all mt-1">Folio Firma: ${escapeHtml(s.calidad?.sha256Seal || '')}</div>
                             </div>
                             <div class="p-3 border border-gray-300 rounded-lg">
                                 <div class="font-bold">2. Conformidad • Federación Deportiva</div>
                                 <div>${escapeHtml(s.federacion?.signerName || 'N/D')} • ${formatDateTime(s.federacion?.signedAt)}</div>
-                                <div class="font-mono text-gray-500 break-all mt-1">SHA256: ${escapeHtml(s.federacion?.sha256Seal || '')}</div>
+                                <div class="font-mono text-gray-500 break-all mt-1">Folio Firma: ${escapeHtml(s.federacion?.sha256Seal || '')}</div>
                             </div>
                             <div class="p-3 border border-gray-300 rounded-lg">
                                 <div class="font-bold">3. Cierre • Agencia Oficial de Viajes</div>
                                 <div>${escapeHtml(s.agencia?.signerName || 'N/D')} • ${formatDateTime(s.agencia?.signedAt)}</div>
-                                <div class="font-mono text-gray-500 break-all mt-1">SHA256: ${escapeHtml(s.agencia?.sha256Seal || '')}</div>
+                                <div class="font-mono text-gray-500 break-all mt-1">Folio Firma: ${escapeHtml(s.agencia?.sha256Seal || '')}</div>
                             </div>
-                            <div class="p-3 border border-gray-300 rounded-lg bg-emerald-50/60">
-                                <div class="font-bold text-emerald-900">4. Aprobación Final • Dirección de Calidad</div>
+                            <div class="p-3 border border-gray-300 rounded-lg bg-gray-50">
+                                <div class="font-bold text-conade-green">4. Aprobación Final • Dirección de Calidad</div>
                                 <div>${escapeHtml(s.direccionCalidad?.signerName || 'N/D')} • ${formatDateTime(s.direccionCalidad?.signedAt)}</div>
-                                <div class="font-mono text-gray-600 break-all mt-1">SHA256: ${escapeHtml(s.direccionCalidad?.sha256Seal || '')}</div>
+                                <div class="font-mono text-gray-600 break-all mt-1">Folio Firma: ${escapeHtml(s.direccionCalidad?.sha256Seal || '')}</div>
                             </div>
                         </div>
                     </div>
@@ -2899,7 +2999,6 @@
 
         // ==================== INICIALIZACIÓN DE EVENTOS GLOBALES ====================
         document.addEventListener('DOMContentLoaded', () => {
-            // Login y toggle contraseña
             document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
             document.getElementById('togglePwdBtn').addEventListener('click', () => {
                 const pwdInp = document.getElementById('loginPassword');
@@ -2907,7 +3006,6 @@
             });
             document.getElementById('logoutBtn').addEventListener('click', handleLogout);
 
-            // Eventos Modal Firma Digital
             document.getElementById('closeSigModalBtn').addEventListener('click', closeSignatureModal);
             document.getElementById('cancelSigModalBtn').addEventListener('click', closeSignatureModal);
             document.getElementById('confirmSignatureBtn').addEventListener('click', executeDigitalSignatureWithPassword);
@@ -2922,7 +3020,6 @@
                 }
             });
 
-            // Eventos Modal Cotización Agencia
             document.getElementById('closeQuoteModalBtn').addEventListener('click', () => {
                 document.getElementById('agencyQuoteModal').classList.add('hidden');
                 document.getElementById('agencyQuoteModal').classList.remove('flex');
@@ -2951,7 +3048,6 @@
             });
             document.getElementById('agencyQuoteForm').addEventListener('submit', handleSaveAgencyQuote);
 
-            // Eventos Modal Mi Perfil
             document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
             document.getElementById('closeProfileModalBtn').addEventListener('click', () => {
                 document.getElementById('profileModal').classList.add('hidden');
@@ -2963,7 +3059,6 @@
             });
             document.getElementById('profileForm').addEventListener('submit', handleSaveProfile);
 
-            // Eventos Modal Administración de Usuarios
             document.getElementById('closeUserMgmtBtn').addEventListener('click', () => {
                 document.getElementById('userMgmtModal').classList.add('hidden');
                 document.getElementById('userMgmtModal').classList.remove('flex');
@@ -2978,7 +3073,11 @@
             });
             document.getElementById('createUserForm').addEventListener('submit', handleCreateSystemUser);
 
-            // Eventos Modal Representante Legal (Calidad 1er Nivel)
+            // Eventos Modal Eliminar Usuario
+            document.getElementById('closeDeleteUserModalBtn').addEventListener('click', closeDeleteUserModal);
+            document.getElementById('cancelDeleteUserBtn').addEventListener('click', closeDeleteUserModal);
+            document.getElementById('confirmDeleteUserBtn').addEventListener('click', confirmDeleteSystemUser);
+
             document.getElementById('closeLegalRepModalBtn').addEventListener('click', () => {
                 document.getElementById('legalRepModal').classList.add('hidden');
                 document.getElementById('legalRepModal').classList.remove('flex');
@@ -2989,14 +3088,12 @@
             });
             document.getElementById('legalRepForm').addEventListener('submit', handleUpdateLegalRep);
 
-            // Eventos Modal Notificaciones y Modal Impresión
             document.getElementById('openNotificationsBtn').addEventListener('click', openNotificationsModal);
             document.getElementById('closeNotificationsModalBtn').addEventListener('click', () => {
                 document.getElementById('notificationsModal').classList.add('hidden');
                 document.getElementById('notificationsModal').classList.remove('flex');
             });
 
-            // Eventos Modal Eliminar Solicitud Federación
             document.getElementById('closeDeleteReqModalBtn').addEventListener('click', closeDeleteRequestModal);
             document.getElementById('cancelDeleteReqBtn').addEventListener('click', closeDeleteRequestModal);
             document.getElementById('confirmDeleteReqBtn').addEventListener('click', confirmDeleteFederationRequest);
