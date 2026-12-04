@@ -928,8 +928,13 @@
             }, 5200);
         }
 
-        // Metadatos institucionales por defecto para las 5 cuentas base cuando se dan de alta en Firebase Auth
+        // Metadatos institucionales por defecto para las cuentas base creadas en Firebase Auth
         const INITIAL_PROFILES_BY_EMAIL = {
+            'rommel.pacheco@conade.gob.mx': {
+                role: 'DIRECCION_GENERAL',
+                federationName: 'CONADE • Dirección General Ejecutiva',
+                legalRep: 'Rommel Aghmed Pacheco Marrufo • Director General CONADE'
+            },
             'direccion.general@conade.gob.mx': {
                 role: 'DIRECCION_GENERAL',
                 federationName: 'CONADE • Dirección General Ejecutiva',
@@ -968,7 +973,7 @@
                 return snap.data();
             }
 
-            // Si es la primera vez que entra una de las 5 cuentas institucionales creadas en Firebase Authentication,
+            // Si es la primera vez que entra una de las cuentas institucionales creadas en Firebase Authentication,
             // se inicializa automáticamente su perfil vinculado a su UID real (sin guardar contraseñas)
             const preset = INITIAL_PROFILES_BY_EMAIL[email];
             if (preset) {
