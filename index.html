@@ -155,7 +155,7 @@
             <div class="flex items-center justify-between mb-5">
                 <div>
                     <h2 class="text-xl font-bold text-gray-900">Iniciar Sesión</h2>
-                    <p class="text-xs text-gray-500 mt-0.5">Ingrese su usuario y contraseña institucional</p>
+                    <p class="text-xs text-gray-500 mt-0.5">Autenticación Oficial Firebase Auth (Sin acceso anónimo)</p>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-conade-lightGold flex items-center justify-center text-conade-darkGold text-base shadow-inner">
                     <i class="fa-solid fa-lock"></i>
@@ -165,11 +165,11 @@
             <form id="loginForm" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
-                        Usuario / Correo Institucional
+                        Correo Institucional Autorizado
                     </label>
                     <div class="relative">
                         <i class="fa-solid fa-user-shield absolute left-3.5 top-3 text-gray-400 text-sm"></i>
-                        <input type="text" id="loginUsername" required autocomplete="username"
+                        <input type="email" id="loginUsername" required autocomplete="username"
                             class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-conade-green focus:border-conade-green outline-none transition"
                             placeholder="usuario@conade.gob.mx">
                     </div>
@@ -194,16 +194,16 @@
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-user-lock text-conade-green text-base"></i>
                         <div>
-                            <div class="text-[10px] uppercase font-bold text-conade-green tracking-wider">Blindaje Zero-Listing + PBKDF2</div>
-                            <div class="text-[11px] font-medium text-gray-700">Consulta puntual cifrada • Sin exposición de padrón</div>
+                            <div class="text-[10px] uppercase font-bold text-conade-green tracking-wider">Acceso Anónimo Bloqueado</div>
+                            <div class="text-[11px] font-medium text-gray-700">Base de datos cerrada hasta validar credenciales</div>
                         </div>
                     </div>
-                    <span id="loginDbBadge" class="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-gray-200 text-gray-600">Conectando...</span>
+                    <span id="loginDbBadge" class="text-[10px] font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 text-emerald-700 font-bold">Cerrado • Auth</span>
                 </div>
 
                 <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
                     <i class="fa-solid fa-circle-exclamation text-red-600 flex-shrink-0"></i>
-                    <span id="loginErrorText">Usuario o contraseña incorrectos.</span>
+                    <span id="loginErrorText">Correo o contraseña incorrectos.</span>
                 </div>
 
                 <button type="submit" id="loginSubmitBtn"
@@ -268,7 +268,7 @@
                     <div class="flex items-center gap-3">
                         <span id="cloudSyncStatusBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            Firebase Blindado • Zero-Listing + PBKDF2-SHA512 + AES-256-GCM
+                            Firebase Auth Oficial • Sin Contraseñas en Base de Datos • AES-256-GCM
                         </span>
                         <span class="hidden sm:inline text-white/40">|</span>
                         <span id="currentUserIdDisplay" class="hidden sm:inline font-mono text-[11px] text-white/80"></span>
@@ -305,7 +305,7 @@
                     <i class="fa-solid fa-key text-conade-gold text-xl"></i>
                     <div>
                         <h3 id="sigModalTitle" class="font-bold text-base">Autorización con Firma Digital</h3>
-                        <p id="sigModalSubtitle" class="text-xs text-white/80">Reingrese su contraseña para estampar su sello digital</p>
+                        <p id="sigModalSubtitle" class="text-xs text-white/80">Reingrese su contraseña de Firebase Auth para estampar su sello</p>
                     </div>
                 </div>
                 <button id="closeSigModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -347,7 +347,7 @@
 
                 <div class="p-3 rounded-lg bg-gray-100 text-[11px] text-gray-600 flex items-start gap-2">
                     <i class="fa-solid fa-scale-balanced text-conade-green mt-0.5"></i>
-                    <span>Al validar su contraseña personal se genera un sello criptográfico único SHA-256 con plena validez normativa en el expediente CONADE.</span>
+                    <span>Su contraseña se reautentica directamente contra Google Firebase Auth y genera un sello criptográfico SHA-256 en el expediente.</span>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-2">
@@ -520,7 +520,7 @@
                     <i class="fa-solid fa-id-badge text-conade-gold text-xl"></i>
                     <div>
                         <h3 class="font-bold text-base">Mi Perfil y Seguridad de Cuenta</h3>
-                        <p class="text-xs text-white/80">Actualización inmediata en base de datos cifrada en línea</p>
+                        <p class="text-xs text-white/80">Actualización inmediata en Firebase Auth y Firestore</p>
                     </div>
                 </div>
                 <button id="closeProfileModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -535,7 +535,7 @@
                         <div id="profUsernameDisplay" class="text-xs font-mono font-bold text-gray-800 mt-1"></div>
                     </div>
                     <span class="text-[10px] font-mono px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <i class="fa-solid fa-shield-halved mr-1"></i>PBKDF2 + AES
+                        <i class="fa-solid fa-shield-halved mr-1"></i>Firebase Auth
                     </span>
                 </div>
 
@@ -564,7 +564,7 @@
                         <i class="fa-solid fa-key"></i> Cambiar Contraseña (Opcional)
                     </h4>
                     <div>
-                        <label class="block text-11px font-semibold text-gray-600 mb-1">Contraseña Actual (requerida solo si desea cambiar clave)</label>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Contraseña Actual (requerida solo si desea cambiar clave)</label>
                         <input type="password" id="profCurrentPwd" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-xs" placeholder="Dejar en blanco si solo actualiza nombre">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -594,7 +594,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL: ADMINISTRACIÓN Y CREACIÓN DE USUARIOS ==================== -->
+    <!-- ==================== MODAL: ADMINISTRACIÓN Y CREACIÓN DE USUARIOS (SIN GUARDAR CLAVES EN BD) ==================== -->
     <div id="userMgmtModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto no-print">
         <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-gray-200 overflow-hidden my-8">
             <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
@@ -602,7 +602,7 @@
                     <i class="fa-solid fa-users-gear text-conade-gold text-xl"></i>
                     <div>
                         <h3 id="userMgmtTitle" class="font-bold text-base">Administración de Usuarios Oficiales</h3>
-                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta cifrada con PBKDF2-SHA512 en base de datos CONADE</p>
+                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta directa en Firebase Auth (Cero contraseñas almacenadas en Firestore)</p>
                     </div>
                 </div>
                 <button id="closeUserMgmtBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -613,7 +613,7 @@
             <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
                 <form id="createUserForm" class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-4">
                     <h4 class="font-bold text-sm text-conade-green border-b border-gray-200 pb-2 flex items-center gap-2">
-                        <i class="fa-solid fa-user-plus"></i> Registrar Nueva Cuenta
+                        <i class="fa-solid fa-user-plus"></i> Registrar Nueva Cuenta en Firebase Auth
                     </h4>
 
                     <div id="newUserRoleWrapper">
@@ -638,7 +638,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Correo / Usuario de Acceso *</label>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Correo Institucional de Acceso *</label>
                         <input type="email" id="newUserEmail" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs" placeholder="contacto@federacion.org.mx">
                     </div>
 
@@ -650,12 +650,12 @@
                             </button>
                         </div>
                         <input type="text" id="newUserPassword" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-mono" placeholder="Mínimo 8 caracteres">
-                        <p class="text-[10px] text-gray-500 mt-1">Comparta esta clave inicial con el titular; se almacena irreversiblemente cifrada con PBKDF2-SHA512 (120,000 iteraciones).</p>
+                        <p class="text-[10px] text-gray-500 mt-1">La contraseña se registra directamente en el servidor de <strong>Google Firebase Authentication</strong> y nunca se guarda en Firestore.</p>
                     </div>
 
-                    <button type="submit" class="w-full py-2.5 px-4 institutional-gradient text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="submit" id="createUserSubmitBtn" class="w-full py-2.5 px-4 institutional-gradient text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span>Crear Usuario Cifrado en Base de Datos</span>
+                        <span>Crear Cuenta Oficial en Firebase Auth</span>
                     </button>
                 </form>
 
@@ -749,14 +749,32 @@
         </div>
     </div>
 
-    <!-- ==================== LÓGICA INTEGRAL FIREBASE ZERO-LISTING + PBKDF2-SHA512 + AES-256-GCM ==================== -->
+    <!-- ==================== LÓGICA INTEGRAL CON FIREBASE AUTH REAL (SIN ACCESO ANÓNIMO) ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, getDoc, getDocs, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            updatePassword,
+            reauthenticateWithCredential,
+            EmailAuthProvider,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDoc,
+            getDocs,
+            setDoc,
+            query,
+            where,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Credenciales de Producción del Proyecto sistema-conade
-        const PRODUCTION_FIREBASE_CONFIG = {
+        // Configuración oficial del proyecto sistema-conade
+        const firebaseConfig = {
             apiKey: "AIzaSyA7M_IpTUFn9Hrol3zB6iVe4JNHfRFPOcA",
             authDomain: "sistema-conade.firebaseapp.com",
             projectId: "sistema-conade",
@@ -765,26 +783,24 @@
             appId: "1:614039852984:web:72ed2f56855661f72c614d"
         };
 
-        const isSandboxPreview = typeof __firebase_config !== 'undefined' && __firebase_config;
-        const firebaseConfig = isSandboxPreview ? JSON.parse(__firebase_config) : PRODUCTION_FIREBASE_CONFIG;
-        const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'conade-apoyos-oficial';
+        const appId = 'conade-apoyos-oficial';
 
-        let app = null;
-        let auth = null;
-        let db = null;
-        let firebaseConnected = false;
+        // Instancia primaria de Auth y Firestore (CERO acceso anónimo: sin iniciar sesión no hay acceso a Firestore)
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-        // Estado en Memoria Sincronizado con Firestore (ZERO-LISTING: usersList solo se carga tras autenticar)
+        // Instancia secundaria de Auth para que Calidad o Dirección General den de alta nuevos usuarios sin cerrar su propia sesión
+        const provisioningApp = initializeApp(firebaseConfig, 'ConadeUserProvisioningApp');
+        const provisioningAuth = getAuth(provisioningApp);
+
+        // Estado en Memoria Sincronizado con Firestore tras autenticación real
         let usersList = [];
         let requestsList = [];
         let notificationsList = [];
         let currentSessionUser = null;
         let unsubscribeRequests = null;
         let unsubscribeNotifications = null;
-
-        // Control anti fuerza bruta en el navegador
-        let failedLoginAttempts = 0;
-        let loginLockoutUntil = 0;
 
         // Estado Temporal para Modales
         let pendingSignatureContext = null;
@@ -810,7 +826,7 @@
             APROBADA_FINAL: { label: '6. Aprobada Final • Lista para Impresión Física', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', step: 6 }
         };
 
-        // ==================== CAPA CRIPTOGRÁFICA DE ALTA SEGURIDAD (PBKDF2-SHA512 + AES-256-GCM) ====================
+        // ==================== CAPA CRIPTOGRÁFICA (SHA-256 PARA SELLOS + AES-256-GCM PARA SOBRE SENSIBLE) ====================
         function bufferToHex(buffer) {
             return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
@@ -822,63 +838,10 @@
             return btoa(binary);
         }
 
-        function generateRandomSalt(length = 16) {
-            const arr = new Uint8Array(length);
-            crypto.getRandomValues(arr);
-            return bufferToHex(arr);
-        }
-
         async function sha256Hex(text) {
             const data = new TextEncoder().encode(text);
             const hashBuffer = await crypto.subtle.digest('SHA-256', data);
             return bufferToHex(hashBuffer);
-        }
-
-        // Genera un ID de documento determinístico y opaco a partir del correo para lookup puntual (getDoc) sin listar la colección
-        async function computeAccountLookupId(email) {
-            const normalized = (email || '').trim().toLowerCase();
-            const digest = await sha256Hex(`CONADE-ACCT-LOOKUP-V2::${normalized}`);
-            return `ACCT_${digest.slice(0, 32)}`;
-        }
-
-        // Derivación PBKDF2-SHA512 con 120,000 iteraciones (resistente a ataques de diccionario y GPU)
-        async function derivePbkdf2Hash(password, salt) {
-            const enc = new TextEncoder();
-            const keyMaterial = await crypto.subtle.importKey(
-                'raw',
-                enc.encode(`${password}::CONADE-PEPPER-V2`),
-                { name: 'PBKDF2' },
-                false,
-                ['deriveBits']
-            );
-            const derivedBits = await crypto.subtle.deriveBits(
-                {
-                    name: 'PBKDF2',
-                    salt: enc.encode(salt),
-                    iterations: 120000,
-                    hash: 'SHA-512'
-                },
-                keyMaterial,
-                256
-            );
-            return bufferToHex(derivedBits);
-        }
-
-        async function legacySha256Hash(password, salt) {
-            return await sha256Hex(`${salt}::CONADE-SEC-PEPPER-2026::${password}`);
-        }
-
-        async function verifyUserPassword(userRecord, plainPassword) {
-            if (!userRecord || !plainPassword) return false;
-            if (userRecord.kdf === 'PBKDF2-SHA512' && userRecord.passwordSalt && userRecord.passwordHash) {
-                const computed = await derivePbkdf2Hash(plainPassword, userRecord.passwordSalt);
-                return computed === userRecord.passwordHash;
-            }
-            if (userRecord.passwordSalt && userRecord.passwordHash) {
-                const legacyComputed = await legacySha256Hash(plainPassword, userRecord.passwordSalt);
-                return legacyComputed === userRecord.passwordHash;
-            }
-            return false;
         }
 
         async function deriveVaultKey() {
@@ -899,8 +862,20 @@
                     ciphertext: bufferToBase64(cipherBuffer),
                     sealedAt: new Date().toISOString()
                 };
-            } catch (e) {
+            } catch {
                 return { alg: 'SHA-256-SEAL', sealedAt: new Date().toISOString() };
+            }
+        }
+
+        // Reautenticación real en el servidor de Firebase Auth (nunca valida contraseñas en cliente)
+        async function reauthenticateCurrentUser(plainPassword) {
+            if (!auth.currentUser || !auth.currentUser.email || !plainPassword) return false;
+            try {
+                const credential = EmailAuthProvider.credential(auth.currentUser.email, plainPassword);
+                await reauthenticateWithCredential(auth.currentUser, credential);
+                return true;
+            } catch {
+                return false;
             }
         }
 
@@ -953,149 +928,125 @@
             }, 5200);
         }
 
-        // ==================== SEMILLA INICIAL SEGURA CON LOOKUP ID OPACO (SIN EXPONER PADRÓN) ====================
-        async function buildInitialUsersSeed() {
-            const defaultPwd = 'CONADE-2026-SEC';
-            const rawAccounts = [
-                {
-                    username: 'direccion.general@conade.gob.mx',
-                    role: 'DIRECCION_GENERAL',
-                    federationName: 'CONADE • Dirección General Ejecutiva',
-                    legalRep: 'Titular de la Dirección General CONADE',
-                    createdBy: 'SISTEMA-INICIAL'
-                },
-                {
-                    username: 'calidad.normativa@conade.gob.mx',
-                    role: 'CALIDAD',
-                    federationName: 'CONADE • Subdirección de Calidad para el Deporte',
-                    legalRep: 'Responsable de Revisión Normativa (1er Nivel)',
-                    createdBy: 'SYSTEM-BOOT'
-                },
-                {
-                    username: 'direccion.calidad@conade.gob.mx',
-                    role: 'DIRECCION_CALIDAD',
-                    federationName: 'CONADE • Dirección de Calidad para el Deporte',
-                    legalRep: 'Director(a) de Calidad para el Deporte',
-                    createdBy: 'SYSTEM-BOOT'
-                },
-                {
-                    username: 'operaciones.conade@agenciaviajesoficial.mx',
-                    role: 'AGENCIA',
-                    federationName: 'Agencia Oficial de Viajes y Logística Deportiva',
-                    legalRep: 'Coordinación Ejecutiva de Vuelos y Logística CONADE',
-                    createdBy: 'SYSTEM-BOOT'
-                },
-                {
-                    username: 'federacion.natacion@deporte.org.mx',
-                    role: 'FEDERACION',
-                    federationName: 'Federación Mexicana de Deportes Acuáticos, A.C.',
-                    legalRep: 'Presidencia y Representación Legal Acreditada',
-                    createdBy: 'SYSTEM-BOOT'
-                }
-            ];
+        // Metadatos institucionales por defecto para las 5 cuentas base cuando se dan de alta en Firebase Auth
+        const INITIAL_PROFILES_BY_EMAIL = {
+            'direccion.general@conade.gob.mx': {
+                role: 'DIRECCION_GENERAL',
+                federationName: 'CONADE • Dirección General Ejecutiva',
+                legalRep: 'Titular de la Dirección General CONADE'
+            },
+            'calidad.normativa@conade.gob.mx': {
+                role: 'CALIDAD',
+                federationName: 'CONADE • Subdirección de Calidad para el Deporte',
+                legalRep: 'Responsable de Revisión Normativa (1er Nivel)'
+            },
+            'direccion.calidad@conade.gob.mx': {
+                role: 'DIRECCION_CALIDAD',
+                federationName: 'CONADE • Dirección de Calidad para el Deporte',
+                legalRep: 'Director(a) de Calidad para el Deporte'
+            },
+            'operaciones.conade@agenciaviajesoficial.mx': {
+                role: 'AGENCIA',
+                federationName: 'Agencia Oficial de Viajes y Logística Deportiva',
+                legalRep: 'Coordinación Ejecutiva de Vuelos y Logística CONADE'
+            },
+            'federacion.natacion@deporte.org.mx': {
+                role: 'FEDERACION',
+                federationName: 'Federación Mexicana de Deportes Acuáticos, A.C.',
+                legalRep: 'Presidencia y Representación Legal Acreditada'
+            }
+        };
 
-            const seeded = [];
-            for (const acc of rawAccounts) {
-                const lookupId = await computeAccountLookupId(acc.username);
-                const salt = generateRandomSalt();
-                const passwordHash = await derivePbkdf2Hash(defaultPwd, salt);
-                const envelope = await createEncryptedEnvelope({ username: acc.username, legalRep: acc.legalRep, role: acc.role });
-                seeded.push({
-                    id: lookupId,
-                    ...acc,
-                    kdf: 'PBKDF2-SHA512',
-                    passwordSalt: salt,
-                    passwordHash,
+        // Carga ÚNICAMENTE el documento del usuario autenticado (indexado por su UID real de Firebase Auth)
+        async function fetchAuthenticatedUserProfile(firebaseUser) {
+            const uid = firebaseUser.uid;
+            const email = (firebaseUser.email || '').toLowerCase();
+            const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', uid);
+            const snap = await getDoc(userRef);
+
+            if (snap.exists()) {
+                return snap.data();
+            }
+
+            // Si es la primera vez que entra una de las 5 cuentas institucionales creadas en Firebase Authentication,
+            // se inicializa automáticamente su perfil vinculado a su UID real (sin guardar contraseñas)
+            const preset = INITIAL_PROFILES_BY_EMAIL[email];
+            if (preset) {
+                const envelope = await createEncryptedEnvelope({ uid, email, role: preset.role, legalRep: preset.legalRep });
+                const newProfile = {
+                    uid,
+                    username: email,
+                    role: preset.role,
+                    federationName: preset.federationName,
+                    legalRep: preset.legalRep,
                     encryptedSensitiveEnvelope: envelope,
                     createdAt: new Date().toISOString()
-                });
+                };
+                await setDoc(userRef, newProfile);
+                return newProfile;
             }
-            return seeded;
+
+            throw new Error('La cuenta existe en Authentication pero no tiene rol institucional asignado en Firestore.');
         }
 
-        // Busca únicamente el documento del usuario que intenta iniciar sesión (Zero-Listing: nunca descarga la tabla)
-        async function fetchSingleUserForLogin(email) {
-            const normalizedEmail = (email || '').trim().toLowerCase();
-            const lookupId = await computeAccountLookupId(normalizedEmail);
-
-            if (firebaseConnected && auth?.currentUser) {
-                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', lookupId);
-                const snap = await getDoc(userDocRef);
-                if (snap.exists()) {
-                    return snap.data();
-                }
-
-                // Si el documento puntual no existe aún (primer arranque del sistema), inicializa las cuentas base de forma idempotente
-                const initialSeed = await buildInitialUsersSeed();
-                const matchingSeed = initialSeed.find(u => u.id === lookupId);
-                if (matchingSeed) {
-                    for (const seedAcc of initialSeed) {
-                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', seedAcc.id);
-                        const existing = await getDoc(ref);
-                        if (!existing.exists()) {
-                            await setDoc(ref, seedAcc);
-                        }
-                    }
-                    const freshSnap = await getDoc(userDocRef);
-                    return freshSnap.exists() ? freshSnap.data() : matchingSeed;
-                }
-                return null;
-            } else {
-                if (usersList.length === 0) usersList = await buildInitialUsersSeed();
-                return usersList.find(u => (u.username || '').toLowerCase() === normalizedEmail) || null;
-            }
-        }
-
-        // Carga el directorio completo SOLO si el usuario autenticado es CALIDAD o DIRECCION_GENERAL
+        // Carga el padrón de usuarios SOLO si el rol autenticado es CALIDAD o DIRECCION_GENERAL
         async function loadAuthorizedUsersDirectory() {
             if (!currentSessionUser) return;
             if (currentSessionUser.role !== 'CALIDAD' && currentSessionUser.role !== 'DIRECCION_GENERAL') {
                 usersList = [currentSessionUser];
                 return;
             }
-            if (firebaseConnected && auth?.currentUser) {
-                const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_users');
-                const snap = await getDocs(usersCol);
-                usersList = snap.docs.map(d => d.data());
-            }
+            const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_users');
+            const snap = await getDocs(usersCol);
+            usersList = snap.docs.map(d => d.data());
         }
 
-        async function saveUserRecord(userObj) {
-            const envelope = await createEncryptedEnvelope({
+        // Guarda perfil de usuario SIN ningún campo de contraseña en Firestore
+        async function saveUserProfileRecord(userObj) {
+            const cleanObj = {
+                uid: userObj.uid,
                 username: userObj.username,
+                role: userObj.role,
                 federationName: userObj.federationName,
                 legalRep: userObj.legalRep,
-                role: userObj.role
+                createdByUid: userObj.createdByUid || '',
+                createdAt: userObj.createdAt || new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            cleanObj.encryptedSensitiveEnvelope = await createEncryptedEnvelope({
+                uid: cleanObj.uid,
+                username: cleanObj.username,
+                federationName: cleanObj.federationName,
+                legalRep: cleanObj.legalRep,
+                role: cleanObj.role
             });
-            const finalDoc = { ...userObj, encryptedSensitiveEnvelope: envelope, updatedAt: new Date().toISOString() };
-            if (firebaseConnected && auth?.currentUser) {
-                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', finalDoc.id);
-                await setDoc(ref, finalDoc);
+
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', cleanObj.uid);
+            await setDoc(ref, cleanObj);
+
+            const idx = usersList.findIndex(u => u.uid === cleanObj.uid);
+            if (idx >= 0) usersList[idx] = cleanObj;
+            else usersList.push(cleanObj);
+
+            if (currentSessionUser && currentSessionUser.uid === cleanObj.uid) {
+                currentSessionUser = cleanObj;
+                updateHeaderSessionInfo();
             }
-            const idx = usersList.findIndex(u => u.id === finalDoc.id);
-            if (idx >= 0) usersList[idx] = finalDoc;
-            else usersList.push(finalDoc);
-            refreshActiveSessionAndUI();
+            renderWorkspace();
         }
 
         async function saveRequestRecord(reqObj) {
             const envelope = await createEncryptedEnvelope({
                 folio: reqObj.id,
+                federationUid: reqObj.federationUid,
                 federationName: reqObj.federationName,
                 destination: reqObj.destination,
                 totalPeople: reqObj.totalPeople,
                 quote: reqObj.quote || null
             });
             const finalDoc = { ...reqObj, encryptedSensitiveEnvelope: envelope, updatedAt: new Date().toISOString() };
-            if (firebaseConnected && auth?.currentUser) {
-                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_requests', finalDoc.id);
-                await setDoc(ref, finalDoc);
-            } else {
-                const idx = requestsList.findIndex(r => r.id === finalDoc.id);
-                if (idx >= 0) requestsList[idx] = finalDoc;
-                else requestsList.unshift(finalDoc);
-                renderWorkspace();
-            }
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_requests', finalDoc.id);
+            await setDoc(ref, finalDoc);
         }
 
         async function logInstitutionalNotification({ toRole, toEmail, subject, body, folio }) {
@@ -1108,69 +1059,35 @@
                 folio: folio || '',
                 createdAt: new Date().toISOString()
             };
-            if (firebaseConnected && auth?.currentUser) {
-                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_notifications', notif.id);
-                await setDoc(ref, notif);
-            } else {
-                notificationsList.unshift(notif);
-                updateNotificationBadge();
-            }
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_notifications', notif.id);
+            await setDoc(ref, notif);
             showToast(`Notificación Enviada (${toEmail})`, subject, 'info');
         }
 
-        // ==================== CONEXIÓN ZERO-LISTING CON FIREBASE ====================
-        async function initFirebaseConnection() {
-            const loginBadge = document.getElementById('loginDbBadge');
-            try {
-                app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                if (!auth.currentUser) throw new Error('Sesión de transporte no establecida');
-                firebaseConnected = true;
-                if (loginBadge) {
-                    loginBadge.textContent = 'Blindado • TLS';
-                    loginBadge.className = 'text-[10px] font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 text-emerald-700 font-bold';
-                }
-            } catch (error) {
-                console.warn('Aviso de conexión Firebase:', error);
-                firebaseConnected = false;
-                usersList = await buildInitialUsersSeed();
-                if (loginBadge) {
-                    loginBadge.textContent = 'Modo Respaldo';
-                    loginBadge.className = 'text-[10px] font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-300 text-amber-700 font-bold';
-                }
-            }
-        }
-
-        // Inicia la escucha de solicitudes y avisos ÚNICAMENTE después de autenticarse con éxito
+        // Inicia suscripciones en tiempo real SOLO después de iniciar sesión con Firebase Auth
+        // Si es FEDERACION, consulta con filtro where('federationUid', '==', uid) acorde a las reglas de Firestore
         function startAuthenticatedDataStreams() {
-            if (!firebaseConnected || !auth?.currentUser || !currentSessionUser) return;
+            if (!auth.currentUser || !currentSessionUser) return;
+
+            stopAuthenticatedDataStreams();
 
             const reqsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_requests');
-            const notifsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_notifications');
+            const reqQuery = currentSessionUser.role === 'FEDERACION'
+                ? query(reqsCol, where('federationUid', '==', currentSessionUser.uid))
+                : reqsCol;
 
-            if (unsubscribeRequests) unsubscribeRequests();
-            if (unsubscribeNotifications) unsubscribeNotifications();
-
-            unsubscribeRequests = onSnapshot(reqsCol, (snap) => {
+            unsubscribeRequests = onSnapshot(reqQuery, (snap) => {
                 requestsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
                 if (currentSessionUser) renderWorkspace();
             }, (err) => {
-                console.error('Error en suscripción de solicitudes:', err);
+                console.error('Error en consulta segura de solicitudes:', err);
+                showToast('Aviso de Seguridad Firestore', 'Verifique las reglas de seguridad publicadas en Firebase.', 'error');
             });
 
+            const notifsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_notifications');
             unsubscribeNotifications = onSnapshot(notifsCol, (snap) => {
                 notificationsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
                 updateNotificationBadge();
-            }, (err) => {
-                console.error('Error en suscripción de notificaciones:', err);
             });
         }
 
@@ -1186,19 +1103,6 @@
             usersList = [];
             requestsList = [];
             notificationsList = [];
-        }
-
-        function refreshActiveSessionAndUI() {
-            if (!currentSessionUser) return;
-            const updated = usersList.find(u => u.id === currentSessionUser.id);
-            if (updated) {
-                currentSessionUser = updated;
-                updateHeaderSessionInfo();
-                renderWorkspace();
-                if (!document.getElementById('userMgmtModal').classList.contains('hidden')) {
-                    renderUserDirectoryList();
-                }
-            }
         }
 
         function updateHeaderSessionInfo() {
@@ -1507,10 +1411,7 @@
 
         // 1. VISTA FEDERACIÓN (SOLO VE SU PROPIA FEDERACIÓN + FORMULARIO CON RUTAS +)
         function renderFederationWorkspace(container) {
-            const myRequests = requestsList.filter(r =>
-                r.federationUserId === currentSessionUser.id ||
-                r.federationName === currentSessionUser.federationName
-            );
+            const myRequests = requestsList.filter(r => r.federationUid === currentSessionUser.uid);
 
             container.innerHTML = `
                 <div class="space-y-8">
@@ -1933,7 +1834,7 @@
 
                     const newReq = {
                         id: folio,
-                        federationUserId: currentSessionUser.id,
+                        federationUid: currentSessionUser.uid,
                         federationName: currentSessionUser.federationName,
                         federationEmail: currentSessionUser.username,
                         legalRep: currentSessionUser.legalRep,
@@ -1995,7 +1896,7 @@
             });
         }
 
-        // ==================== AUTORIZACIÓN ÁGIL CON REINGRESO DE CONTRASEÑA ====================
+        // ==================== AUTORIZACIÓN ÁGIL REAUTENTICANDO CONTRASEÑA EN FIREBASE AUTH ====================
         function openSignatureModal(reqId, stage) {
             const req = requestsList.find(r => r.id === reqId);
             if (!req || !currentSessionUser) return;
@@ -2048,83 +1949,92 @@
             if (!pendingSignatureContext || !currentSessionUser) return;
             const pwdInput = document.getElementById('signerPasswordInput');
             const errEl = document.getElementById('sigPasswordError');
+            const btn = document.getElementById('confirmSignatureBtn');
             const pwd = pwdInput.value;
 
-            const isValid = await verifyUserPassword(currentSessionUser, pwd);
-            if (!isValid) {
-                errEl.classList.remove('hidden');
-                return;
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+
+            try {
+                const isValid = await reauthenticateCurrentUser(pwd);
+                if (!isValid) {
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                errEl.classList.add('hidden');
+
+                const req = requestsList.find(r => r.id === pendingSignatureContext.reqId);
+                if (!req) return;
+
+                const signedAt = new Date().toISOString();
+                const sealHash = await sha256Hex(`${req.id}|${pendingSignatureContext.stage}|${currentSessionUser.uid}|${currentSessionUser.username}|${signedAt}`);
+
+                const signatureRecord = {
+                    signerUid: currentSessionUser.uid,
+                    signerName: currentSessionUser.legalRep,
+                    signerEntity: currentSessionUser.federationName,
+                    signerEmail: currentSessionUser.username,
+                    signedAt,
+                    sealHash
+                };
+
+                const updatedSignatures = { ...(req.signatures || {}) };
+                let nextStatus = req.status;
+
+                if (pendingSignatureContext.stage === 'CALIDAD') {
+                    updatedSignatures.calidad = signatureRecord;
+                    nextStatus = 'VALIDADA_CALIDAD';
+                    await logInstitutionalNotification({
+                        toRole: 'AGENCIA',
+                        toEmail: 'operaciones.conade@agenciaviajesoficial.mx',
+                        subject: `[NUEVA SOLICITUD VALIDADA] Folio ${req.id} lista para cotizar`,
+                        body: `CONADE Calidad (1er Nivel) autorizó dentro de norma el folio ${req.id} de ${req.federationName} (${req.destination}). Favor de capturar rutas aéreas detalladas y presupuesto por rubro.`,
+                        folio: req.id
+                    });
+                } else if (pendingSignatureContext.stage === 'FEDERACION_RUTA') {
+                    updatedSignatures.federacionRuta = signatureRecord;
+                    nextStatus = 'AUTORIZADA_FEDERACION';
+                    await logInstitutionalNotification({
+                        toRole: 'AGENCIA',
+                        toEmail: 'operaciones.conade@agenciaviajesoficial.mx',
+                        subject: `[RUTA AUTORIZADA POR FEDERACIÓN] Folio ${req.id}`,
+                        body: `${req.federationName} firmó digitalmente de conformidad las rutas aéreas, hotel y rubros del folio ${req.id}. Favor de emitir firma digital final de Agencia.`,
+                        folio: req.id
+                    });
+                } else if (pendingSignatureContext.stage === 'AGENCIA_FINAL') {
+                    updatedSignatures.agenciaFinal = signatureRecord;
+                    nextStatus = 'AUTORIZADA_AGENCIA';
+                    await logInstitutionalNotification({
+                        toRole: 'DIRECCION_CALIDAD',
+                        toEmail: 'direccion.calidad@conade.gob.mx',
+                        subject: `[LISTA PARA APROBACIÓN FINAL] Cotización Folio ${req.id}`,
+                        body: `La Agencia Oficial de Viajes y ${req.federationName} han firmado la versión final por ${formatCurrency(req.quote?.totalAmount || 0)}. Lista para firma de Dirección de Calidad.`,
+                        folio: req.id
+                    });
+                } else if (pendingSignatureContext.stage === 'DIRECCION_CALIDAD') {
+                    updatedSignatures.direccionCalidad = signatureRecord;
+                    nextStatus = 'APROBADA_FINAL';
+                    await logInstitutionalNotification({
+                        toRole: 'FEDERACION',
+                        toEmail: req.federationEmail || 'federacion@deporte.org.mx',
+                        subject: `[TODO APROBADO - IMPRIMIR FORMATO FÍSICO] Folio ${req.id}`,
+                        body: `La Dirección de Calidad de CONADE aprobó con firma digital la versión final del folio ${req.id}. Ya puede imprimir la propuesta oficial desde su módulo para presentarla en físico ante Calidad.`,
+                        folio: req.id
+                    });
+                }
+
+                await saveRequestRecord({
+                    ...req,
+                    status: nextStatus,
+                    signatures: updatedSignatures
+                });
+
+                closeSignatureModal();
+                showToast('Firma Digital Estampada', `Sello SHA-256 registrado: ${sealHash.slice(0, 16)}...`);
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
             }
-            errEl.classList.add('hidden');
-
-            const req = requestsList.find(r => r.id === pendingSignatureContext.reqId);
-            if (!req) return;
-
-            const signedAt = new Date().toISOString();
-            const sealHash = await sha256Hex(`${req.id}|${pendingSignatureContext.stage}|${currentSessionUser.id}|${currentSessionUser.username}|${signedAt}`);
-
-            const signatureRecord = {
-                signerUserId: currentSessionUser.id,
-                signerName: currentSessionUser.legalRep,
-                signerEntity: currentSessionUser.federationName,
-                signerEmail: currentSessionUser.username,
-                signedAt,
-                sealHash
-            };
-
-            const updatedSignatures = { ...(req.signatures || {}) };
-            let nextStatus = req.status;
-
-            if (pendingSignatureContext.stage === 'CALIDAD') {
-                updatedSignatures.calidad = signatureRecord;
-                nextStatus = 'VALIDADA_CALIDAD';
-                await logInstitutionalNotification({
-                    toRole: 'AGENCIA',
-                    toEmail: 'operaciones.conade@agenciaviajesoficial.mx',
-                    subject: `[NUEVA SOLICITUD VALIDADA] Folio ${req.id} lista para cotizar`,
-                    body: `CONADE Calidad (1er Nivel) autorizó dentro de norma el folio ${req.id} de ${req.federationName} (${req.destination}). Favor de capturar rutas aéreas detalladas y presupuesto por rubro.`,
-                    folio: req.id
-                });
-            } else if (pendingSignatureContext.stage === 'FEDERACION_RUTA') {
-                updatedSignatures.federacionRuta = signatureRecord;
-                nextStatus = 'AUTORIZADA_FEDERACION';
-                await logInstitutionalNotification({
-                    toRole: 'AGENCIA',
-                    toEmail: 'operaciones.conade@agenciaviajesoficial.mx',
-                    subject: `[RUTA AUTORIZADA POR FEDERACIÓN] Folio ${req.id}`,
-                    body: `${req.federationName} firmó digitalmente de conformidad las rutas aéreas, hotel y rubros del folio ${req.id}. Favor de emitir firma digital final de Agencia.`,
-                    folio: req.id
-                });
-            } else if (pendingSignatureContext.stage === 'AGENCIA_FINAL') {
-                updatedSignatures.agenciaFinal = signatureRecord;
-                nextStatus = 'AUTORIZADA_AGENCIA';
-                await logInstitutionalNotification({
-                    toRole: 'DIRECCION_CALIDAD',
-                    toEmail: 'direccion.calidad@conade.gob.mx',
-                    subject: `[LISTA PARA APROBACIÓN FINAL] Cotización Folio ${req.id}`,
-                    body: `La Agencia Oficial de Viajes y ${req.federationName} han firmado la versión final por ${formatCurrency(req.quote?.totalAmount || 0)}. Lista para firma de Dirección de Calidad.`,
-                    folio: req.id
-                });
-            } else if (pendingSignatureContext.stage === 'DIRECCION_CALIDAD') {
-                updatedSignatures.direccionCalidad = signatureRecord;
-                nextStatus = 'APROBADA_FINAL';
-                await logInstitutionalNotification({
-                    toRole: 'FEDERACION',
-                    toEmail: req.federationEmail || 'federacion@deporte.org.mx',
-                    subject: `[TODO APROBADO - IMPRIMIR FORMATO FÍSICO] Folio ${req.id}`,
-                    body: `La Dirección de Calidad de CONADE aprobó con firma digital la versión final del folio ${req.id}. Ya puede imprimir la propuesta oficial desde su módulo para presentarla en físico ante Calidad.`,
-                    folio: req.id
-                });
-            }
-
-            await saveRequestRecord({
-                ...req,
-                status: nextStatus,
-                signatures: updatedSignatures
-            });
-
-            closeSignatureModal();
-            showToast('Firma Digital Estampada', `Sello SHA-256 registrado: ${sealHash.slice(0, 16)}...`);
         }
 
         // ==================== CONSTRUCTOR CLARO DE VUELOS Y RUBROS (AGENCIA) ====================
@@ -2355,7 +2265,7 @@
 
             if (mode === 'FED_ONLY') {
                 document.getElementById('userMgmtTitle').textContent = 'CONADE Calidad (1er Nivel) • Padrón y Creación de Federaciones';
-                document.getElementById('userMgmtSubtitle').textContent = 'Cree cuentas exclusivas de Federaciones Deportivas y certifique cambios de Representante Legal';
+                document.getElementById('userMgmtSubtitle').textContent = 'Cree cuentas exclusivas de Federaciones en Firebase Auth y certifique Representante Legal';
                 roleSelect.value = 'FEDERACION';
                 roleWrapper.classList.add('hidden');
                 fedLabel.textContent = 'Nombre Oficial de la Federación Deportiva *';
@@ -2398,11 +2308,11 @@
                             <strong>Rep. Legal / Titular:</strong> ${escapeHtml(u.legalRep)}
                         </div>
                         <div class="text-[10px] text-emerald-700 font-mono">
-                            <i class="fa-solid fa-lock mr-1"></i>Clave irreversible (${escapeHtml(u.kdf || 'SHA-256')}: ${escapeHtml((u.passwordHash || '').slice(0, 14))}...)
+                            <i class="fa-solid fa-shield-halved mr-1"></i>Credenciales resguardadas en Google Firebase Auth (UID: ${escapeHtml((u.uid || '').slice(0, 12))}...)
                         </div>
                     </div>
                     ${(isCalidadFirstLevel && u.role === 'FEDERACION') ? `
-                        <button type="button" data-edit-legalrep="${escapeHtml(u.id)}"
+                        <button type="button" data-edit-legalrep="${escapeHtml(u.uid)}"
                             class="px-3 py-2 rounded-xl bg-conade-lightGold hover:bg-conade-gold hover:text-white text-conade-darkGreen border border-conade-gold/40 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer flex-shrink-0">
                             <i class="fa-solid fa-scale-balanced"></i>
                             <span>Representante Legal</span>
@@ -2418,12 +2328,12 @@
             });
         }
 
-        function openLegalRepModal(targetUserId) {
+        function openLegalRepModal(targetUid) {
             if (!currentSessionUser || currentSessionUser.role !== 'CALIDAD') return;
-            const target = usersList.find(u => u.id === targetUserId);
+            const target = usersList.find(u => u.uid === targetUid);
             if (!target) return;
 
-            activeLegalRepTargetUserId = targetUserId;
+            activeLegalRepTargetUserId = targetUid;
             document.getElementById('lrFedNameDisplay').textContent = target.federationName;
             document.getElementById('lrCurrentRepDisplay').textContent = target.legalRep;
             document.getElementById('lrNewRepInput').value = '';
@@ -2608,9 +2518,7 @@
         }
 
         // ==================== INICIALIZACIÓN GENERAL DE EVENTOS FIJOS ====================
-        window.addEventListener('DOMContentLoaded', async () => {
-            await initFirebaseConnection();
-
+        window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('togglePwdBtn').addEventListener('click', () => {
                 const inp = document.getElementById('loginPassword');
                 inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -2621,59 +2529,28 @@
                 inp.type = inp.type === 'password' ? 'text' : 'password';
             });
 
-            // Inicio de Sesión Zero-Listing con Protección Anti Fuerza Bruta
+            // Inicio de Sesión REAL contra Firebase Authentication (sin acceso anónimo)
             document.getElementById('loginForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const now = Date.now();
                 const errBox = document.getElementById('loginErrorBox');
                 const errText = document.getElementById('loginErrorText');
                 const submitBtn = document.getElementById('loginSubmitBtn');
 
-                if (now < loginLockoutUntil) {
-                    const secs = Math.ceil((loginLockoutUntil - now) / 1000);
-                    errText.textContent = `Demasiados intentos fallidos. Espere ${secs} segundos por seguridad.`;
-                    errBox.classList.remove('hidden');
-                    return;
-                }
-
-                const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+                const email = document.getElementById('loginUsername').value.trim().toLowerCase();
                 const password = document.getElementById('loginPassword').value;
 
                 submitBtn.disabled = true;
                 submitBtn.classList.add('opacity-75');
+                errBox.classList.add('hidden');
 
                 try {
-                    const foundUser = await fetchSingleUserForLogin(username);
-                    const validPwd = foundUser ? await verifyUserPassword(foundUser, password) : false;
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    const profile = await fetchAuthenticatedUserProfile(cred.user);
 
-                    if (!foundUser || !validPwd) {
-                        failedLoginAttempts += 1;
-                        if (failedLoginAttempts >= 5) {
-                            loginLockoutUntil = Date.now() + 30000;
-                            failedLoginAttempts = 0;
-                        }
-                        // Mensaje genérico para no revelar si un correo existe o no en el sistema
-                        errText.textContent = 'Credenciales inválidas. Verifique usuario y contraseña.';
-                        errBox.classList.remove('hidden');
-                        return;
-                    }
+                    currentSessionUser = profile;
+                    usersList = [profile];
 
-                    // Si el usuario aún tenía hash antiguo, migrar automáticamente a PBKDF2-SHA512
-                    if (foundUser.kdf !== 'PBKDF2-SHA512') {
-                        const newSalt = generateRandomSalt();
-                        const newPbkdf2 = await derivePbkdf2Hash(password, newSalt);
-                        foundUser.kdf = 'PBKDF2-SHA512';
-                        foundUser.passwordSalt = newSalt;
-                        foundUser.passwordHash = newPbkdf2;
-                        await saveUserRecord(foundUser);
-                    }
-
-                    failedLoginAttempts = 0;
-                    errBox.classList.add('hidden');
-                    currentSessionUser = foundUser;
-                    usersList = [foundUser];
-
-                    if (foundUser.role === 'CALIDAD' || foundUser.role === 'DIRECCION_GENERAL') {
+                    if (profile.role === 'CALIDAD' || profile.role === 'DIRECCION_GENERAL') {
                         await loadAuthorizedUsersDirectory();
                     }
 
@@ -2684,17 +2561,29 @@
 
                     updateHeaderSessionInfo();
                     renderWorkspace();
-                    showToast('Sesión Segura Iniciada', `Bienvenido(a): ${foundUser.federationName}`);
+                    showToast('Autenticación Oficial Exitosa', `Bienvenido(a): ${profile.federationName}`);
+                } catch (err) {
+                    console.error('Error de inicio de sesión:', err);
+                    await signOut(auth).catch(() => {});
+                    if (err.code === 'auth/too-many-requests') {
+                        errText.textContent = 'Demasiados intentos fallidos. Firebase bloqueó temporalmente el acceso por seguridad.';
+                    } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+                        errText.textContent = 'Correo o contraseña incorrectos en Firebase Authentication.';
+                    } else {
+                        errText.textContent = err.message || 'No se pudo autenticar. Verifique su cuenta en Firebase Authentication.';
+                    }
+                    errBox.classList.remove('hidden');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('opacity-75');
                 }
             });
 
-            // Cerrar Sesión limpiando streams y memoria
-            document.getElementById('logoutBtn').addEventListener('click', () => {
+            // Cerrar Sesión real en Firebase Auth y limpiar toda la memoria
+            document.getElementById('logoutBtn').addEventListener('click', async () => {
                 stopAuthenticatedDataStreams();
                 currentSessionUser = null;
+                await signOut(auth).catch(() => {});
                 document.getElementById('appShell').classList.add('hidden');
                 document.getElementById('loginView').classList.remove('hidden');
                 document.getElementById('loginUsername').value = '';
@@ -2780,7 +2669,7 @@
 
             document.getElementById('profileForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                if (!currentSessionUser) return;
+                if (!currentSessionUser || !auth.currentUser) return;
                 const errBox = document.getElementById('profErrorBox');
                 errBox.classList.add('hidden');
 
@@ -2795,58 +2684,51 @@
                     return;
                 }
 
-                let updatedSalt = currentSessionUser.passwordSalt;
-                let updatedHash = currentSessionUser.passwordHash;
-                let updatedKdf = currentSessionUser.kdf || 'PBKDF2-SHA512';
+                try {
+                    if (newPwd || confirmPwd || currentPwd) {
+                        const validCurrent = await reauthenticateCurrentUser(currentPwd);
+                        if (!validCurrent) {
+                            errBox.textContent = 'Su contraseña actual no es correcta.';
+                            errBox.classList.remove('hidden');
+                            return;
+                        }
+                        if (newPwd.length < 8) {
+                            errBox.textContent = 'La nueva contraseña debe tener al menos 8 caracteres.';
+                            errBox.classList.remove('hidden');
+                            return;
+                        }
+                        if (newPwd !== confirmPwd) {
+                            errBox.textContent = 'La nueva contraseña y su confirmación no coinciden.';
+                            errBox.classList.remove('hidden');
+                            return;
+                        }
+                        await updatePassword(auth.currentUser, newPwd);
+                    }
 
-                if (newPwd || confirmPwd || currentPwd) {
-                    const validCurrent = await verifyUserPassword(currentSessionUser, currentPwd);
-                    if (!validCurrent) {
-                        errBox.textContent = 'Su contraseña actual no es correcta.';
-                        errBox.classList.remove('hidden');
-                        return;
+                    const oldFedName = currentSessionUser.federationName;
+                    const updatedUser = {
+                        ...currentSessionUser,
+                        federationName: newFedName
+                    };
+
+                    await saveUserProfileRecord(updatedUser);
+
+                    if (currentSessionUser.role === 'FEDERACION' && oldFedName !== newFedName) {
+                        const myReqs = requestsList.filter(r => r.federationUid === currentSessionUser.uid);
+                        for (const r of myReqs) {
+                            await saveRequestRecord({ ...r, federationName: newFedName });
+                        }
                     }
-                    if (newPwd.length < 8) {
-                        errBox.textContent = 'La nueva contraseña debe tener al menos 8 caracteres.';
-                        errBox.classList.remove('hidden');
-                        return;
-                    }
-                    if (newPwd !== confirmPwd) {
-                        errBox.textContent = 'La nueva contraseña y su confirmación no coinciden.';
-                        errBox.classList.remove('hidden');
-                        return;
-                    }
-                    updatedSalt = generateRandomSalt();
-                    updatedHash = await derivePbkdf2Hash(newPwd, updatedSalt);
-                    updatedKdf = 'PBKDF2-SHA512';
+
+                    closeProfileModal();
+                    showToast('Perfil Actualizado en Línea', 'Cambios guardados en Firebase Auth y Firestore.');
+                } catch (err) {
+                    errBox.textContent = err.message || 'No se pudo actualizar el perfil.';
+                    errBox.classList.remove('hidden');
                 }
-
-                const oldFedName = currentSessionUser.federationName;
-                const updatedUser = {
-                    ...currentSessionUser,
-                    federationName: newFedName,
-                    kdf: updatedKdf,
-                    passwordSalt: updatedSalt,
-                    passwordHash: updatedHash
-                };
-
-                await saveUserRecord(updatedUser);
-                currentSessionUser = updatedUser;
-
-                if (currentSessionUser.role === 'FEDERACION' && oldFedName !== newFedName) {
-                    const myReqs = requestsList.filter(r => r.federationUserId === currentSessionUser.id);
-                    for (const r of myReqs) {
-                        await saveRequestRecord({ ...r, federationName: newFedName });
-                    }
-                }
-
-                updateHeaderSessionInfo();
-                renderWorkspace();
-                closeProfileModal();
-                showToast('Perfil Actualizado en Línea', 'Los cambios quedaron cifrados con PBKDF2-SHA512 en Firebase.');
             });
 
-            // Eventos Modal Creación de Usuarios
+            // Eventos Modal Creación de Usuarios en Firebase Auth (usando app secundaria para mantener sesión actual)
             document.getElementById('closeUserMgmtBtn').addEventListener('click', () => {
                 document.getElementById('userMgmtModal').classList.add('hidden');
                 document.getElementById('userMgmtModal').classList.remove('flex');
@@ -2873,41 +2755,47 @@
                 const legalRep = document.getElementById('newUserLegalRep').value.trim();
                 const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
                 const plainPwd = document.getElementById('newUserPassword').value;
+                const btn = document.getElementById('createUserSubmitBtn');
 
                 if (plainPwd.length < 8) {
                     showToast('Contraseña muy corta', 'Asigne una contraseña de al menos 8 caracteres.', 'error');
                     return;
                 }
 
-                const lookupId = await computeAccountLookupId(email);
-                if (usersList.some(u => u.id === lookupId || (u.username || '').toLowerCase() === email)) {
-                    showToast('Correo ya existente', 'Ya existe un usuario registrado con ese correo institucional.', 'error');
-                    return;
+                btn.disabled = true;
+                btn.classList.add('opacity-70');
+
+                try {
+                    const createdCred = await createUserWithEmailAndPassword(provisioningAuth, email, plainPwd);
+                    const newUid = createdCred.user.uid;
+                    await signOut(provisioningAuth).catch(() => {});
+
+                    const newUserObj = {
+                        uid: newUid,
+                        username: email,
+                        role: selectedRole,
+                        federationName,
+                        legalRep,
+                        createdByUid: currentSessionUser.uid,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    await saveUserProfileRecord(newUserObj);
+                    document.getElementById('createUserForm').reset();
+                    if (currentUserMgmtMode === 'FED_ONLY') {
+                        document.getElementById('newUserRoleSelect').value = 'FEDERACION';
+                    }
+                    renderUserDirectoryList();
+                    showToast('Cuenta Creada en Firebase Auth', `Usuario activo: ${email} (Sin contraseña en Firestore)`);
+                } catch (err) {
+                    const msg = err.code === 'auth/email-already-in-use'
+                        ? 'Ese correo ya está registrado en Firebase Authentication.'
+                        : (err.message || 'No se pudo crear la cuenta.');
+                    showToast('Error al crear usuario', msg, 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-70');
                 }
-
-                const salt = generateRandomSalt();
-                const passwordHash = await derivePbkdf2Hash(plainPwd, salt);
-
-                const newUserObj = {
-                    id: lookupId,
-                    username: email,
-                    role: selectedRole,
-                    federationName,
-                    legalRep,
-                    kdf: 'PBKDF2-SHA512',
-                    passwordSalt: salt,
-                    passwordHash,
-                    createdBy: currentSessionUser.id,
-                    createdAt: new Date().toISOString()
-                };
-
-                await saveUserRecord(newUserObj);
-                document.getElementById('createUserForm').reset();
-                if (currentUserMgmtMode === 'FED_ONLY') {
-                    document.getElementById('newUserRoleSelect').value = 'FEDERACION';
-                }
-                renderUserDirectoryList();
-                showToast('Usuario Creado en Base de Datos', `Cuenta cifrada activa para ${email}`);
             });
 
             // Eventos Modal Cambio Exclusivo de Representante Legal (Solo Calidad 1er Nivel)
@@ -2926,23 +2814,23 @@
                 }
 
                 const pwd = document.getElementById('lrCalidadPwdInput').value;
-                const isValid = await verifyUserPassword(currentSessionUser, pwd);
+                const isValid = await reauthenticateCurrentUser(pwd);
                 if (!isValid) {
                     errBox.textContent = 'Contraseña de Calidad incorrecta.';
                     errBox.classList.remove('hidden');
                     return;
                 }
 
-                const target = usersList.find(u => u.id === activeLegalRepTargetUserId);
+                const target = usersList.find(u => u.uid === activeLegalRepTargetUserId);
                 if (!target) return;
                 const newRep = document.getElementById('lrNewRepInput').value.trim();
 
-                await saveUserRecord({
+                await saveUserProfileRecord({
                     ...target,
                     legalRep: newRep
                 });
 
-                const fedReqs = requestsList.filter(r => r.federationUserId === target.id);
+                const fedReqs = requestsList.filter(r => r.federationUid === target.uid);
                 for (const r of fedReqs) {
                     await saveRequestRecord({ ...r, legalRep: newRep });
                 }
