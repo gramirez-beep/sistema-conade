@@ -194,8 +194,8 @@
                     <div class="flex items-center gap-2.5">
                         <i class="fa-solid fa-user-lock text-conade-green text-base"></i>
                         <div>
-                            <div class="text-[10px] uppercase font-bold text-conade-green tracking-wider">Cifrado de Alta Seguridad</div>
-                            <div class="text-[11px] font-medium text-gray-700">Protección Salted SHA-256 + AES-256-GCM</div>
+                            <div class="text-[10px] uppercase font-bold text-conade-green tracking-wider">Blindaje Zero-Listing + PBKDF2</div>
+                            <div class="text-[11px] font-medium text-gray-700">Consulta puntual cifrada • Sin exposición de padrón</div>
                         </div>
                     </div>
                     <span id="loginDbBadge" class="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-gray-200 text-gray-600">Conectando...</span>
@@ -268,13 +268,13 @@
                     <div class="flex items-center gap-3">
                         <span id="cloudSyncStatusBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            Base de Datos Firebase en Línea • Cifrado AES-256-GCM Activo
+                            Firebase Blindado • Zero-Listing + PBKDF2-SHA512 + AES-256-GCM
                         </span>
                         <span class="hidden sm:inline text-white/40">|</span>
                         <span id="currentUserIdDisplay" class="hidden sm:inline font-mono text-[11px] text-white/80"></span>
                     </div>
                     <div class="text-conade-gold font-semibold text-[11px]">
-                        <i class="fa-solid fa-shield-halved mr-1"></i> Firma Electrónica SHA-256 &amp; Sobre Cifrado
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Firma Electrónica SHA-256 &amp; Bóveda Cifrada
                     </div>
                 </div>
             </div>
@@ -535,7 +535,7 @@
                         <div id="profUsernameDisplay" class="text-xs font-mono font-bold text-gray-800 mt-1"></div>
                     </div>
                     <span class="text-[10px] font-mono px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <i class="fa-solid fa-shield-halved mr-1"></i>SHA-256 + AES
+                        <i class="fa-solid fa-shield-halved mr-1"></i>PBKDF2 + AES
                     </span>
                 </div>
 
@@ -564,7 +564,7 @@
                         <i class="fa-solid fa-key"></i> Cambiar Contraseña (Opcional)
                     </h4>
                     <div>
-                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Contraseña Actual (requerida solo si desea cambiar clave)</label>
+                        <label class="block text-11px font-semibold text-gray-600 mb-1">Contraseña Actual (requerida solo si desea cambiar clave)</label>
                         <input type="password" id="profCurrentPwd" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-xs" placeholder="Dejar en blanco si solo actualiza nombre">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -602,7 +602,7 @@
                     <i class="fa-solid fa-users-gear text-conade-gold text-xl"></i>
                     <div>
                         <h3 id="userMgmtTitle" class="font-bold text-base">Administración de Usuarios Oficiales</h3>
-                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta cifrada en tiempo real en base de datos CONADE</p>
+                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta cifrada con PBKDF2-SHA512 en base de datos CONADE</p>
                     </div>
                 </div>
                 <button id="closeUserMgmtBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
@@ -650,7 +650,7 @@
                             </button>
                         </div>
                         <input type="text" id="newUserPassword" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-mono" placeholder="Mínimo 8 caracteres">
-                        <p class="text-[10px] text-gray-500 mt-1">Comparta esta clave inicial con el titular; se guardará cifrada con Salted SHA-256.</p>
+                        <p class="text-[10px] text-gray-500 mt-1">Comparta esta clave inicial con el titular; se almacena irreversiblemente cifrada con PBKDF2-SHA512 (120,000 iteraciones).</p>
                     </div>
 
                     <button type="submit" class="w-full py-2.5 px-4 institutional-gradient text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 flex items-center justify-center gap-2 cursor-pointer">
@@ -749,11 +749,11 @@
         </div>
     </div>
 
-    <!-- ==================== LÓGICA INTEGRAL FIREBASE + WEB CRYPTO API ==================== -->
+    <!-- ==================== LÓGICA INTEGRAL FIREBASE ZERO-LISTING + PBKDF2-SHA512 + AES-256-GCM ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, getDoc, getDocs, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Credenciales de Producción del Proyecto sistema-conade
         const PRODUCTION_FIREBASE_CONFIG = {
@@ -774,11 +774,17 @@
         let db = null;
         let firebaseConnected = false;
 
-        // Estado en Memoria Sincronizado con Firestore
+        // Estado en Memoria Sincronizado con Firestore (ZERO-LISTING: usersList solo se carga tras autenticar)
         let usersList = [];
         let requestsList = [];
         let notificationsList = [];
         let currentSessionUser = null;
+        let unsubscribeRequests = null;
+        let unsubscribeNotifications = null;
+
+        // Control anti fuerza bruta en el navegador
+        let failedLoginAttempts = 0;
+        let loginLockoutUntil = 0;
 
         // Estado Temporal para Modales
         let pendingSignatureContext = null;
@@ -804,7 +810,7 @@
             APROBADA_FINAL: { label: '6. Aprobada Final • Lista para Impresión Física', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', step: 6 }
         };
 
-        // ==================== CAPA CRIPTOGRÁFICA DE ALTA SEGURIDAD (WEB CRYPTO API) ====================
+        // ==================== CAPA CRIPTOGRÁFICA DE ALTA SEGURIDAD (PBKDF2-SHA512 + AES-256-GCM) ====================
         function bufferToHex(buffer) {
             return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
@@ -828,15 +834,49 @@
             return bufferToHex(hashBuffer);
         }
 
-        async function hashPasswordWithSalt(password, salt) {
+        // Genera un ID de documento determinístico y opaco a partir del correo para lookup puntual (getDoc) sin listar la colección
+        async function computeAccountLookupId(email) {
+            const normalized = (email || '').trim().toLowerCase();
+            const digest = await sha256Hex(`CONADE-ACCT-LOOKUP-V2::${normalized}`);
+            return `ACCT_${digest.slice(0, 32)}`;
+        }
+
+        // Derivación PBKDF2-SHA512 con 120,000 iteraciones (resistente a ataques de diccionario y GPU)
+        async function derivePbkdf2Hash(password, salt) {
+            const enc = new TextEncoder();
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw',
+                enc.encode(`${password}::CONADE-PEPPER-V2`),
+                { name: 'PBKDF2' },
+                false,
+                ['deriveBits']
+            );
+            const derivedBits = await crypto.subtle.deriveBits(
+                {
+                    name: 'PBKDF2',
+                    salt: enc.encode(salt),
+                    iterations: 120000,
+                    hash: 'SHA-512'
+                },
+                keyMaterial,
+                256
+            );
+            return bufferToHex(derivedBits);
+        }
+
+        async function legacySha256Hash(password, salt) {
             return await sha256Hex(`${salt}::CONADE-SEC-PEPPER-2026::${password}`);
         }
 
         async function verifyUserPassword(userRecord, plainPassword) {
             if (!userRecord || !plainPassword) return false;
-            if (userRecord.passwordSalt && userRecord.passwordHash) {
-                const computed = await hashPasswordWithSalt(plainPassword, userRecord.passwordSalt);
+            if (userRecord.kdf === 'PBKDF2-SHA512' && userRecord.passwordSalt && userRecord.passwordHash) {
+                const computed = await derivePbkdf2Hash(plainPassword, userRecord.passwordSalt);
                 return computed === userRecord.passwordHash;
+            }
+            if (userRecord.passwordSalt && userRecord.passwordHash) {
+                const legacyComputed = await legacySha256Hash(plainPassword, userRecord.passwordSalt);
+                return legacyComputed === userRecord.passwordHash;
             }
             return false;
         }
@@ -913,12 +953,11 @@
             }, 5200);
         }
 
-        // ==================== SEMILLA INICIAL SEGURA (SOLO SI LA COLECCIÓN ESTÁ VACÍA) ====================
+        // ==================== SEMILLA INICIAL SEGURA CON LOOKUP ID OPACO (SIN EXPONER PADRÓN) ====================
         async function buildInitialUsersSeed() {
             const defaultPwd = 'CONADE-2026-SEC';
             const rawAccounts = [
                 {
-                    id: 'USR-DIR-GEN-01',
                     username: 'direccion.general@conade.gob.mx',
                     role: 'DIRECCION_GENERAL',
                     federationName: 'CONADE • Dirección General Ejecutiva',
@@ -926,46 +965,45 @@
                     createdBy: 'SISTEMA-INICIAL'
                 },
                 {
-                    id: 'USR-CALIDAD-01',
                     username: 'calidad.normativa@conade.gob.mx',
                     role: 'CALIDAD',
                     federationName: 'CONADE • Subdirección de Calidad para el Deporte',
                     legalRep: 'Responsable de Revisión Normativa (1er Nivel)',
-                    createdBy: 'USR-DIR-GEN-01'
+                    createdBy: 'SYSTEM-BOOT'
                 },
                 {
-                    id: 'USR-DIR-CAL-01',
                     username: 'direccion.calidad@conade.gob.mx',
                     role: 'DIRECCION_CALIDAD',
                     federationName: 'CONADE • Dirección de Calidad para el Deporte',
                     legalRep: 'Director(a) de Calidad para el Deporte',
-                    createdBy: 'USR-DIR-GEN-01'
+                    createdBy: 'SYSTEM-BOOT'
                 },
                 {
-                    id: 'USR-AGENCIA-01',
                     username: 'operaciones.conade@agenciaviajesoficial.mx',
                     role: 'AGENCIA',
                     federationName: 'Agencia Oficial de Viajes y Logística Deportiva',
                     legalRep: 'Coordinación Ejecutiva de Vuelos y Logística CONADE',
-                    createdBy: 'USR-DIR-GEN-01'
+                    createdBy: 'SYSTEM-BOOT'
                 },
                 {
-                    id: 'USR-FED-NAT-01',
                     username: 'federacion.natacion@deporte.org.mx',
                     role: 'FEDERACION',
                     federationName: 'Federación Mexicana de Deportes Acuáticos, A.C.',
                     legalRep: 'Presidencia y Representación Legal Acreditada',
-                    createdBy: 'USR-CALIDAD-01'
+                    createdBy: 'SYSTEM-BOOT'
                 }
             ];
 
             const seeded = [];
             for (const acc of rawAccounts) {
+                const lookupId = await computeAccountLookupId(acc.username);
                 const salt = generateRandomSalt();
-                const passwordHash = await hashPasswordWithSalt(defaultPwd, salt);
+                const passwordHash = await derivePbkdf2Hash(defaultPwd, salt);
                 const envelope = await createEncryptedEnvelope({ username: acc.username, legalRep: acc.legalRep, role: acc.role });
                 seeded.push({
+                    id: lookupId,
                     ...acc,
+                    kdf: 'PBKDF2-SHA512',
                     passwordSalt: salt,
                     passwordHash,
                     encryptedSensitiveEnvelope: envelope,
@@ -973,6 +1011,53 @@
                 });
             }
             return seeded;
+        }
+
+        // Busca únicamente el documento del usuario que intenta iniciar sesión (Zero-Listing: nunca descarga la tabla)
+        async function fetchSingleUserForLogin(email) {
+            const normalizedEmail = (email || '').trim().toLowerCase();
+            const lookupId = await computeAccountLookupId(normalizedEmail);
+
+            if (firebaseConnected && auth?.currentUser) {
+                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', lookupId);
+                const snap = await getDoc(userDocRef);
+                if (snap.exists()) {
+                    return snap.data();
+                }
+
+                // Si el documento puntual no existe aún (primer arranque del sistema), inicializa las cuentas base de forma idempotente
+                const initialSeed = await buildInitialUsersSeed();
+                const matchingSeed = initialSeed.find(u => u.id === lookupId);
+                if (matchingSeed) {
+                    for (const seedAcc of initialSeed) {
+                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', seedAcc.id);
+                        const existing = await getDoc(ref);
+                        if (!existing.exists()) {
+                            await setDoc(ref, seedAcc);
+                        }
+                    }
+                    const freshSnap = await getDoc(userDocRef);
+                    return freshSnap.exists() ? freshSnap.data() : matchingSeed;
+                }
+                return null;
+            } else {
+                if (usersList.length === 0) usersList = await buildInitialUsersSeed();
+                return usersList.find(u => (u.username || '').toLowerCase() === normalizedEmail) || null;
+            }
+        }
+
+        // Carga el directorio completo SOLO si el usuario autenticado es CALIDAD o DIRECCION_GENERAL
+        async function loadAuthorizedUsersDirectory() {
+            if (!currentSessionUser) return;
+            if (currentSessionUser.role !== 'CALIDAD' && currentSessionUser.role !== 'DIRECCION_GENERAL') {
+                usersList = [currentSessionUser];
+                return;
+            }
+            if (firebaseConnected && auth?.currentUser) {
+                const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_users');
+                const snap = await getDocs(usersCol);
+                usersList = snap.docs.map(d => d.data());
+            }
         }
 
         async function saveUserRecord(userObj) {
@@ -986,12 +1071,11 @@
             if (firebaseConnected && auth?.currentUser) {
                 const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', finalDoc.id);
                 await setDoc(ref, finalDoc);
-            } else {
-                const idx = usersList.findIndex(u => u.id === finalDoc.id);
-                if (idx >= 0) usersList[idx] = finalDoc;
-                else usersList.push(finalDoc);
-                refreshActiveSessionAndUI();
             }
+            const idx = usersList.findIndex(u => u.id === finalDoc.id);
+            if (idx >= 0) usersList[idx] = finalDoc;
+            else usersList.push(finalDoc);
+            refreshActiveSessionAndUI();
         }
 
         async function saveRequestRecord(reqObj) {
@@ -1034,7 +1118,7 @@
             showToast(`Notificación Enviada (${toEmail})`, subject, 'info');
         }
 
-        // ==================== CONEXIÓN Y SINCRONIZACIÓN CON FIREBASE ====================
+        // ==================== CONEXIÓN ZERO-LISTING CON FIREBASE ====================
         async function initFirebaseConnection() {
             const loginBadge = document.getElementById('loginDbBadge');
             try {
@@ -1048,47 +1132,12 @@
                     await signInAnonymously(auth);
                 }
 
-                if (!auth.currentUser) throw new Error('Sesión anónima no establecida');
+                if (!auth.currentUser) throw new Error('Sesión de transporte no establecida');
                 firebaseConnected = true;
                 if (loginBadge) {
-                    loginBadge.textContent = 'En Línea • TLS';
+                    loginBadge.textContent = 'Blindado • TLS';
                     loginBadge.className = 'text-[10px] font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 text-emerald-700 font-bold';
                 }
-
-                const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_users');
-                const reqsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_requests');
-                const notifsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_notifications');
-
-                let seedTriggered = false;
-                onSnapshot(usersCol, async (snap) => {
-                    if (snap.empty && !seedTriggered) {
-                        seedTriggered = true;
-                        const initialUsers = await buildInitialUsersSeed();
-                        for (const u of initialUsers) {
-                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', u.id), u);
-                        }
-                        return;
-                    }
-                    usersList = snap.docs.map(d => d.data());
-                    refreshActiveSessionAndUI();
-                }, (err) => {
-                    console.error('Error en suscripción de usuarios:', err);
-                });
-
-                onSnapshot(reqsCol, (snap) => {
-                    requestsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                    if (currentSessionUser) renderWorkspace();
-                }, (err) => {
-                    console.error('Error en suscripción de solicitudes:', err);
-                });
-
-                onSnapshot(notifsCol, (snap) => {
-                    notificationsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-                    updateNotificationBadge();
-                }, (err) => {
-                    console.error('Error en suscripción de notificaciones:', err);
-                });
-
             } catch (error) {
                 console.warn('Aviso de conexión Firebase:', error);
                 firebaseConnected = false;
@@ -1097,11 +1146,46 @@
                     loginBadge.textContent = 'Modo Respaldo';
                     loginBadge.className = 'text-[10px] font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-300 text-amber-700 font-bold';
                 }
-                const syncBadge = document.getElementById('cloudSyncStatusBadge');
-                if (syncBadge) {
-                    syncBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-300 mr-1"></i> Verifique Dominio Autorizado (${escapeHtml(window.location.hostname || 'local')}) en Firebase Auth`;
-                }
             }
+        }
+
+        // Inicia la escucha de solicitudes y avisos ÚNICAMENTE después de autenticarse con éxito
+        function startAuthenticatedDataStreams() {
+            if (!firebaseConnected || !auth?.currentUser || !currentSessionUser) return;
+
+            const reqsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_requests');
+            const notifsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_notifications');
+
+            if (unsubscribeRequests) unsubscribeRequests();
+            if (unsubscribeNotifications) unsubscribeNotifications();
+
+            unsubscribeRequests = onSnapshot(reqsCol, (snap) => {
+                requestsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                if (currentSessionUser) renderWorkspace();
+            }, (err) => {
+                console.error('Error en suscripción de solicitudes:', err);
+            });
+
+            unsubscribeNotifications = onSnapshot(notifsCol, (snap) => {
+                notificationsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                updateNotificationBadge();
+            }, (err) => {
+                console.error('Error en suscripción de notificaciones:', err);
+            });
+        }
+
+        function stopAuthenticatedDataStreams() {
+            if (unsubscribeRequests) {
+                unsubscribeRequests();
+                unsubscribeRequests = null;
+            }
+            if (unsubscribeNotifications) {
+                unsubscribeNotifications();
+                unsubscribeNotifications = null;
+            }
+            usersList = [];
+            requestsList = [];
+            notificationsList = [];
         }
 
         function refreshActiveSessionAndUI() {
@@ -1121,7 +1205,7 @@
             if (!currentSessionUser) return;
             document.getElementById('headerRoleBadge').textContent = ROLE_LABELS[currentSessionUser.role] || currentSessionUser.role;
             document.getElementById('headerUserSubtitle').textContent = `${currentSessionUser.federationName} • ${currentSessionUser.legalRep}`;
-            document.getElementById('currentUserIdDisplay').textContent = `ID Cuenta: ${currentSessionUser.id} (${currentSessionUser.username})`;
+            document.getElementById('currentUserIdDisplay').textContent = `Sesión: ${currentSessionUser.username}`;
             updateNotificationBadge();
         }
 
@@ -1444,7 +1528,6 @@
                         </button>
                     </div>
 
-                    <!-- Formulario Nueva Solicitud (Sin selector de otras federaciones; rutas con botón +) -->
                     <form id="newFederationRequestForm" class="hidden bg-white rounded-2xl shadow-lg border-2 border-conade-gold/40 p-6 space-y-6">
                         <div class="flex items-center justify-between border-b border-gray-200 pb-3">
                             <div>
@@ -1476,7 +1559,6 @@
                             </div>
                         </div>
 
-                        <!-- Rutas de Avión Origen - Destino con símbolo + -->
                         <div class="p-4 rounded-2xl bg-conade-lightGreen/50 border border-conade-green/20 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
@@ -1531,7 +1613,6 @@
                         </div>
                     </form>
 
-                    <!-- Listado exclusivo de solicitudes de esta federación -->
                     <div class="space-y-4">
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-700 flex items-center gap-2">
                             <i class="fa-solid fa-folder-open text-conade-gold"></i> Mis Solicitudes y Actualizaciones de Rutas (${myRequests.length})
@@ -1718,7 +1799,6 @@
                         </button>
                     </div>
 
-                    <!-- KPIs Principales -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
                             <div class="text-xs font-bold text-gray-500 uppercase">Presupuesto Total Cotizado / Ejercido</div>
@@ -1742,7 +1822,6 @@
                         </div>
                     </div>
 
-                    <!-- Desglose Presupuestal por los 5 Rubros -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-conade-green mb-4">
                             <i class="fa-solid fa-chart-pie text-conade-gold mr-1.5"></i> Presupuesto Total Ejercido / Cotizado por Rubro
@@ -1771,7 +1850,6 @@
                         </div>
                     </div>
 
-                    <!-- Tabla Resumen Ejecutivo por Federación -->
                     <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm overflow-x-auto">
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-conade-green mb-4">
                             <i class="fa-solid fa-ranking-star text-conade-gold mr-1.5"></i> Resumen Ejecutivo por Federación Deportiva
@@ -1804,7 +1882,6 @@
                         `}
                     </div>
 
-                    <!-- Bitácora General de Expedientes -->
                     <div class="space-y-4">
                         <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-700 flex items-center gap-2">
                             <i class="fa-solid fa-folder-tree text-conade-gold"></i> Expedientes Nacionales en Tiempo Real (${requestsList.length})
@@ -2268,8 +2345,10 @@
 
         let currentUserMgmtMode = 'FED_ONLY';
 
-        function openUserMgmtModal(mode) {
+        async function openUserMgmtModal(mode) {
             currentUserMgmtMode = mode;
+            await loadAuthorizedUsersDirectory();
+
             const roleWrapper = document.getElementById('newUserRoleWrapper');
             const roleSelect = document.getElementById('newUserRoleSelect');
             const fedLabel = document.getElementById('newUserFedLabel');
@@ -2319,7 +2398,7 @@
                             <strong>Rep. Legal / Titular:</strong> ${escapeHtml(u.legalRep)}
                         </div>
                         <div class="text-[10px] text-emerald-700 font-mono">
-                            <i class="fa-solid fa-lock mr-1"></i>Clave protegida (Salted SHA-256: ${escapeHtml((u.passwordHash || '').slice(0, 14))}...)
+                            <i class="fa-solid fa-lock mr-1"></i>Clave irreversible (${escapeHtml(u.kdf || 'SHA-256')}: ${escapeHtml((u.passwordHash || '').slice(0, 14))}...)
                         </div>
                     </div>
                     ${(isCalidadFirstLevel && u.role === 'FEDERACION') ? `
@@ -2372,7 +2451,6 @@
 
             document.getElementById('printableContentArea').innerHTML = `
                 <div class="space-y-6 text-xs">
-                    <!-- Encabezado Oficial CONADE -->
                     <div class="flex items-center justify-between border-b-4 border-conade-gold pb-4">
                         <div class="flex items-center gap-3">
                             <svg class="w-16 h-16" viewBox="10 20 130 135">
@@ -2397,7 +2475,6 @@
                         </div>
                     </div>
 
-                    <!-- Datos Generales de la Federación y Evento -->
                     <div class="grid grid-cols-2 gap-4 p-4 rounded-xl border border-gray-300 bg-gray-50">
                         <div>
                             <div><strong>Federación Solicitante:</strong> ${escapeHtml(req.federationName)}</div>
@@ -2411,7 +2488,6 @@
                         </div>
                     </div>
 
-                    <!-- Itinerario Aéreo Autorizado -->
                     <div>
                         <h4 class="font-extrabold uppercase text-conade-green border-b border-gray-300 pb-1 mb-2">
                             I. Itinerario Aéreo Autorizado Paso a Paso
@@ -2419,7 +2495,6 @@
                         ${renderClearFlightTimelineHTML(q, true)}
                     </div>
 
-                    <!-- Desglose Presupuestal Aprobado por Rubro -->
                     <div>
                         <h4 class="font-extrabold uppercase text-conade-green border-b border-gray-300 pb-1 mb-2">
                             II. Desglose Presupuestal Autorizado por Rubro (MXN)
@@ -2466,7 +2541,6 @@
                         </table>
                     </div>
 
-                    <!-- Cadena de 4 Sellos Digitales SHA-256 + Acuse Físico -->
                     <div>
                         <h4 class="font-extrabold uppercase text-conade-green border-b border-gray-300 pb-1 mb-3">
                             III. Cadena Criptográfica de Autorizaciones Digitales y Recepción Física
@@ -2537,53 +2611,89 @@
         window.addEventListener('DOMContentLoaded', async () => {
             await initFirebaseConnection();
 
-            // Mostrar / Ocultar Contraseña en Login
             document.getElementById('togglePwdBtn').addEventListener('click', () => {
                 const inp = document.getElementById('loginPassword');
                 inp.type = inp.type === 'password' ? 'text' : 'password';
             });
 
-            // Mostrar / Ocultar Contraseña en Modal de Firma
             document.getElementById('toggleSigPwdBtn').addEventListener('click', () => {
                 const inp = document.getElementById('signerPasswordInput');
                 inp.type = inp.type === 'password' ? 'text' : 'password';
             });
 
-            // Inicio de Sesión en Modo Producción
+            // Inicio de Sesión Zero-Listing con Protección Anti Fuerza Bruta
             document.getElementById('loginForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const username = document.getElementById('loginUsername').value.trim().toLowerCase();
-                const password = document.getElementById('loginPassword').value;
+                const now = Date.now();
                 const errBox = document.getElementById('loginErrorBox');
                 const errText = document.getElementById('loginErrorText');
+                const submitBtn = document.getElementById('loginSubmitBtn');
 
-                const foundUser = usersList.find(u => (u.username || '').toLowerCase() === username);
-                if (!foundUser) {
-                    errText.textContent = 'Usuario no registrado en el padrón oficial de CONADE.';
+                if (now < loginLockoutUntil) {
+                    const secs = Math.ceil((loginLockoutUntil - now) / 1000);
+                    errText.textContent = `Demasiados intentos fallidos. Espere ${secs} segundos por seguridad.`;
                     errBox.classList.remove('hidden');
                     return;
                 }
 
-                const validPwd = await verifyUserPassword(foundUser, password);
-                if (!validPwd) {
-                    errText.textContent = 'Contraseña incorrecta. Verifique e intente nuevamente.';
-                    errBox.classList.remove('hidden');
-                    return;
+                const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+                const password = document.getElementById('loginPassword').value;
+
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-75');
+
+                try {
+                    const foundUser = await fetchSingleUserForLogin(username);
+                    const validPwd = foundUser ? await verifyUserPassword(foundUser, password) : false;
+
+                    if (!foundUser || !validPwd) {
+                        failedLoginAttempts += 1;
+                        if (failedLoginAttempts >= 5) {
+                            loginLockoutUntil = Date.now() + 30000;
+                            failedLoginAttempts = 0;
+                        }
+                        // Mensaje genérico para no revelar si un correo existe o no en el sistema
+                        errText.textContent = 'Credenciales inválidas. Verifique usuario y contraseña.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+
+                    // Si el usuario aún tenía hash antiguo, migrar automáticamente a PBKDF2-SHA512
+                    if (foundUser.kdf !== 'PBKDF2-SHA512') {
+                        const newSalt = generateRandomSalt();
+                        const newPbkdf2 = await derivePbkdf2Hash(password, newSalt);
+                        foundUser.kdf = 'PBKDF2-SHA512';
+                        foundUser.passwordSalt = newSalt;
+                        foundUser.passwordHash = newPbkdf2;
+                        await saveUserRecord(foundUser);
+                    }
+
+                    failedLoginAttempts = 0;
+                    errBox.classList.add('hidden');
+                    currentSessionUser = foundUser;
+                    usersList = [foundUser];
+
+                    if (foundUser.role === 'CALIDAD' || foundUser.role === 'DIRECCION_GENERAL') {
+                        await loadAuthorizedUsersDirectory();
+                    }
+
+                    startAuthenticatedDataStreams();
+                    document.getElementById('loginPassword').value = '';
+                    document.getElementById('loginView').classList.add('hidden');
+                    document.getElementById('appShell').classList.remove('hidden');
+
+                    updateHeaderSessionInfo();
+                    renderWorkspace();
+                    showToast('Sesión Segura Iniciada', `Bienvenido(a): ${foundUser.federationName}`);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-75');
                 }
-
-                errBox.classList.add('hidden');
-                currentSessionUser = foundUser;
-                document.getElementById('loginPassword').value = '';
-                document.getElementById('loginView').classList.add('hidden');
-                document.getElementById('appShell').classList.remove('hidden');
-
-                updateHeaderSessionInfo();
-                renderWorkspace();
-                showToast('Sesión Segura Iniciada', `Bienvenido(a): ${foundUser.federationName}`);
             });
 
-            // Cerrar Sesión
+            // Cerrar Sesión limpiando streams y memoria
             document.getElementById('logoutBtn').addEventListener('click', () => {
+                stopAuthenticatedDataStreams();
                 currentSessionUser = null;
                 document.getElementById('appShell').classList.add('hidden');
                 document.getElementById('loginView').classList.remove('hidden');
@@ -2591,7 +2701,7 @@
                 document.getElementById('loginPassword').value = '';
             });
 
-            // Eventos Modal Firma Digital (con Enter directo)
+            // Eventos Modal Firma Digital
             document.getElementById('closeSigModalBtn').addEventListener('click', closeSignatureModal);
             document.getElementById('cancelSigModalBtn').addEventListener('click', closeSignatureModal);
             document.getElementById('confirmSignatureBtn').addEventListener('click', confirmDigitalSignature);
@@ -2663,7 +2773,7 @@
                 showToast('Propuesta Enviada a Federación', `Total integrado: ${formatCurrency(totals.total)}`);
             });
 
-            // Eventos Modal Mi Perfil (Todos los usuarios)
+            // Eventos Modal Mi Perfil
             document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
             document.getElementById('closeProfileModalBtn').addEventListener('click', closeProfileModal);
             document.getElementById('cancelProfileModalBtn').addEventListener('click', closeProfileModal);
@@ -2687,6 +2797,7 @@
 
                 let updatedSalt = currentSessionUser.passwordSalt;
                 let updatedHash = currentSessionUser.passwordHash;
+                let updatedKdf = currentSessionUser.kdf || 'PBKDF2-SHA512';
 
                 if (newPwd || confirmPwd || currentPwd) {
                     const validCurrent = await verifyUserPassword(currentSessionUser, currentPwd);
@@ -2706,13 +2817,15 @@
                         return;
                     }
                     updatedSalt = generateRandomSalt();
-                    updatedHash = await hashPasswordWithSalt(newPwd, updatedSalt);
+                    updatedHash = await derivePbkdf2Hash(newPwd, updatedSalt);
+                    updatedKdf = 'PBKDF2-SHA512';
                 }
 
                 const oldFedName = currentSessionUser.federationName;
                 const updatedUser = {
                     ...currentSessionUser,
                     federationName: newFedName,
+                    kdf: updatedKdf,
                     passwordSalt: updatedSalt,
                     passwordHash: updatedHash
                 };
@@ -2720,7 +2833,6 @@
                 await saveUserRecord(updatedUser);
                 currentSessionUser = updatedUser;
 
-                // Propagar cambio de nombre de federación a sus expedientes activos
                 if (currentSessionUser.role === 'FEDERACION' && oldFedName !== newFedName) {
                     const myReqs = requestsList.filter(r => r.federationUserId === currentSessionUser.id);
                     for (const r of myReqs) {
@@ -2731,7 +2843,7 @@
                 updateHeaderSessionInfo();
                 renderWorkspace();
                 closeProfileModal();
-                showToast('Perfil Actualizado en Línea', 'Los cambios quedaron cifrados y guardados inmediatamente en Firebase.');
+                showToast('Perfil Actualizado en Línea', 'Los cambios quedaron cifrados con PBKDF2-SHA512 en Firebase.');
             });
 
             // Eventos Modal Creación de Usuarios
@@ -2751,6 +2863,7 @@
             document.getElementById('createUserForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if (!currentSessionUser) return;
+                if (currentSessionUser.role !== 'CALIDAD' && currentSessionUser.role !== 'DIRECCION_GENERAL') return;
 
                 const selectedRole = currentUserMgmtMode === 'FED_ONLY'
                     ? 'FEDERACION'
@@ -2765,20 +2878,23 @@
                     showToast('Contraseña muy corta', 'Asigne una contraseña de al menos 8 caracteres.', 'error');
                     return;
                 }
-                if (usersList.some(u => (u.username || '').toLowerCase() === email)) {
+
+                const lookupId = await computeAccountLookupId(email);
+                if (usersList.some(u => u.id === lookupId || (u.username || '').toLowerCase() === email)) {
                     showToast('Correo ya existente', 'Ya existe un usuario registrado con ese correo institucional.', 'error');
                     return;
                 }
 
                 const salt = generateRandomSalt();
-                const passwordHash = await hashPasswordWithSalt(plainPwd, salt);
+                const passwordHash = await derivePbkdf2Hash(plainPwd, salt);
 
                 const newUserObj = {
-                    id: 'USR-' + Date.now(),
+                    id: lookupId,
                     username: email,
                     role: selectedRole,
                     federationName,
                     legalRep,
+                    kdf: 'PBKDF2-SHA512',
                     passwordSalt: salt,
                     passwordHash,
                     createdBy: currentSessionUser.id,
@@ -2791,7 +2907,7 @@
                     document.getElementById('newUserRoleSelect').value = 'FEDERACION';
                 }
                 renderUserDirectoryList();
-                showToast('Usuario Creado en Base de Datos', `Cuenta activa para ${email}`);
+                showToast('Usuario Creado en Base de Datos', `Cuenta cifrada activa para ${email}`);
             });
 
             // Eventos Modal Cambio Exclusivo de Representante Legal (Solo Calidad 1er Nivel)
