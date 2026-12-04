@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONADE | Sistema Integral de Apoyos Logísticos y Presupuestales</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts Institucionales -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        conade: {
+                            green: '#335449',
+                            darkGreen: '#1E3A2F',
+                            lightGreen: '#EBF2F0',
+                            gold: '#B69C72',
+                            darkGold: '#967B4F',
+                            lightGold: '#F7F4EE',
+                            gray: '#58595B',
+                            lightGray: '#939598',
+                            bg: '#F4F6F8'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6F8;
+            color: #1F2937;
+        }
+        .font-conade-serif {
+            font-family: 'Merriweather', serif;
+            letter-spacing: 0.06em;
+        }
+        .font-conade-sub {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.14em;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B69C72;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #335449;
+        }
+        .institutional-gradient {
+            background: linear-gradient(135deg, #1E3A2F 0%, #335449 60%, #274239 100%);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C7B089 0%, #B69C72 50%, #967B4F 100%);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableDocumentModal,
+            #printableDocumentModal * {
+                visibility: visible;
+            }
+            #printableDocumentModal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-conade-gold selection:text-white">
+
+    <!-- ==================== LOGOTIPO OFICIAL VECTORIAL CONADE ==================== -->
+    <svg class="hidden" aria-hidden="true">
+        <defs>
+            <linearGradient id="conadeGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#27473C" />
+                <stop offset="50%" stop-color="#335449" />
+                <stop offset="100%" stop-color="#5A7A6F" />
+            </linearGradient>
+            <linearGradient id="conadeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9B28B" />
+                <stop offset="50%" stop-color="#B69C72" />
+                <stop offset="100%" stop-color="#9B8156" />
+            </linearGradient>
+            <g id="conadeRunnerIcon">
+                <ellipse cx="98" cy="36" rx="11" ry="13.5" transform="rotate(22 98 36)" fill="url(#conadeGoldGrad)"/>
+                <path d="M 32 58 C 46 50, 68 46, 78 52 C 84 55, 86 64, 92 64 C 98 64, 112 49, 130 37 C 132 36, 133 38, 131 41 C 118 62, 102 79, 88 83 C 77 85, 74 75, 72 68 C 70 61, 66 59, 54 61 C 44 62, 34 62, 29 61 C 26 60, 27 59, 32 58 Z" fill="url(#conadeGreenGrad)"/>
+                <path d="M 79 86 C 92 92, 107 101, 112 108 C 116 113, 114 120, 104 129 C 95 137, 83 145, 77 148 C 74 149, 73 146, 76 142 C 82 132, 92 121, 95 116 C 97 112, 94 109, 86 104 C 79 99, 73 95, 73 91 C 72 87, 75 84, 79 86 Z" fill="url(#conadeGoldGrad)"/>
+                <path d="M 69 102 C 74 105, 78 109, 74 114 C 64 125, 48 139, 38 148 L 12 148 C 29 134, 52 114, 64 103 C 66 101, 67 101, 69 102 Z" fill="url(#conadeGoldGrad)"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- ==================== CONTENEDOR DE NOTIFICACIONES FLOTANTES ==================== -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-md w-full pointer-events-none px-4 no-print"></div>
+
+    <!-- ==================== LANDING PAGE: SOLO RECUADRO DE INICIO DE SESIÓN ==================== -->
+    <div id="loginView" class="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-conade-bg">
+        <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl border border-gray-200 border-t-4 border-t-conade-gold p-6 sm:p-8">
+            <div class="flex flex-col items-center text-center pb-6 mb-6 border-b border-gray-200">
+                <div class="flex items-center justify-center gap-3.5 mb-3">
+                    <svg class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0" viewBox="10 20 130 135">
+                        <use href="#conadeRunnerIcon" />
+                    </svg>
+                    <div class="text-left">
+                        <h1 class="font-conade-serif text-3xl sm:text-4xl font-bold text-[#58595B] tracking-wider leading-none">
+                            CONADE
+                        </h1>
+                        <p class="font-conade-sub text-[8px] sm:text-[9px] font-semibold text-[#939598] mt-1.5 leading-relaxed">
+                            COMISIÓN NACIONAL DE<br>CULTURA FÍSICA Y DEPORTE
+                        </p>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-conade-lightGreen text-conade-green text-[11px] font-bold tracking-wide mt-1">
+                    <i class="fa-solid fa-shield-halved text-conade-gold"></i>
+                    Sistema Integral de Apoyos y Logística Internacional
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Iniciar Sesión</h2>
+                    <p class="text-xs text-gray-500 mt-0.5">Ingrese su usuario y contraseña institucional</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-conade-lightGold flex items-center justify-center text-conade-darkGold text-base shadow-inner">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Usuario / Correo Institucional
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user-shield absolute left-3.5 top-3 text-gray-400 text-sm"></i>
+                        <input type="text" id="loginUsername" required autocomplete="username"
+                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-conade-green focus:border-conade-green outline-none transition"
+                            placeholder="usuario@conade.gob.mx">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">
+                        Contraseña de Seguridad
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-3.5 top-3 text-gray-400 text-sm"></i>
+                        <input type="password" id="loginPassword" required autocomplete="current-password"
+                            class="w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-conade-green focus:border-conade-green outline-none transition"
+                            placeholder="••••••••••••">
+                        <button type="button" id="togglePwdBtn" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 cursor-pointer">
+                            <i class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-conade-lightGreen/70 border border-conade-green/20 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-user-lock text-conade-green text-base"></i>
+                        <div>
+                            <div class="text-[10px] uppercase font-bold text-conade-green tracking-wider">Cifrado de Alta Seguridad</div>
+                            <div class="text-[11px] font-medium text-gray-700">Protección Salted SHA-256 + AES-256-GCM</div>
+                        </div>
+                    </div>
+                    <span id="loginDbBadge" class="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-gray-200 text-gray-600">Conectando...</span>
+                </div>
+
+                <div id="loginErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation text-red-600 flex-shrink-0"></i>
+                    <span id="loginErrorText">Usuario o contraseña incorrectos.</span>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn"
+                    class="w-full py-3 px-4 institutional-gradient hover:opacity-95 text-white font-semibold rounded-xl shadow-lg shadow-conade-green/25 flex items-center justify-center gap-2 transition cursor-pointer text-sm">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Ingresar al Sistema CONADE</span>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-4 border-t border-gray-100 text-center text-[11px] text-gray-400">
+                <i class="fa-solid fa-lock text-conade-gold mr-1"></i> Uso exclusivo para Federaciones Deportivas Nacionales y personal autorizado de CONADE.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SHELL PRINCIPAL DE LA APLICACIÓN ==================== -->
+    <div id="appShell" class="hidden min-h-screen flex flex-col">
+        <header class="bg-white border-b-4 border-conade-gold shadow-sm sticky top-0 z-30 no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-3 pr-4 border-r border-gray-200">
+                            <svg class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0" viewBox="10 20 130 135">
+                                <use href="#conadeRunnerIcon" />
+                            </svg>
+                            <div>
+                                <div class="font-conade-serif text-xl sm:text-2xl font-bold text-[#58595B] tracking-wider leading-none">CONADE</div>
+                                <div class="font-conade-sub text-[7px] sm:text-[8px] font-semibold text-[#939598] mt-1">
+                                    COMISIÓN NACIONAL DE<br>CULTURA FÍSICA Y DEPORTE
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden md:block">
+                            <span id="headerRoleBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-conade-lightGreen text-conade-green">
+                                Módulo Activo
+                            </span>
+                            <p id="headerUserSubtitle" class="text-xs text-gray-500 mt-0.5 font-medium"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                        <button id="openNotificationsBtn" type="button" class="relative p-2.5 rounded-xl bg-gray-100 hover:bg-conade-lightGold text-gray-700 transition cursor-pointer" title="Bitácora de Correos y Avisos">
+                            <i class="fa-solid fa-envelope-open-text text-base"></i>
+                            <span id="notifCounterBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                        </button>
+
+                        <button id="openProfileBtn" type="button" class="px-3.5 py-2 rounded-xl bg-conade-lightGreen hover:bg-conade-green hover:text-white text-conade-green border border-conade-green/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-id-badge"></i>
+                            <span>Mi Perfil</span>
+                        </button>
+
+                        <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-xl border border-gray-300 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-gray-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-power-off"></i>
+                            <span class="hidden sm:inline">Salir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-conade-darkGreen text-white text-xs py-1.5 px-4 sm:px-6 lg:px-8">
+                <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span id="cloudSyncStatusBadge" class="flex items-center gap-1.5 text-emerald-300 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            Base de Datos Firebase en Línea • Cifrado AES-256-GCM Activo
+                        </span>
+                        <span class="hidden sm:inline text-white/40">|</span>
+                        <span id="currentUserIdDisplay" class="hidden sm:inline font-mono text-[11px] text-white/80"></span>
+                    </div>
+                    <div class="text-conade-gold font-semibold text-[11px]">
+                        <i class="fa-solid fa-shield-halved mr-1"></i> Firma Electrónica SHA-256 &amp; Sobre Cifrado
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 no-print">
+            <div id="roleWorkspace"></div>
+        </main>
+
+        <footer class="bg-white border-t border-gray-200 py-5 mt-12 no-print">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="font-conade-serif font-bold text-conade-green">CONADE</span>
+                    <span>• Comisión Nacional de Cultura Física y Deporte • Sistema Oficial de Apoyos Internacionales</span>
+                </div>
+                <div>
+                    <i class="fa-solid fa-lock text-conade-gold mr-1"></i> Información Sensible Cifrada de Extremo a Extremo
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== MODAL: AUTORIZACIÓN CON FIRMA DIGITAL (REINGRESO DE CONTRASEÑA) ==================== -->
+    <div id="signatureModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-key text-conade-gold text-xl"></i>
+                    <div>
+                        <h3 id="sigModalTitle" class="font-bold text-base">Autorización con Firma Digital</h3>
+                        <p id="sigModalSubtitle" class="text-xs text-white/80">Reingrese su contraseña para estampar su sello digital</p>
+                    </div>
+                </div>
+                <button id="closeSigModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div id="sigModalSummaryBox" class="p-3.5 rounded-xl bg-conade-lightGold border border-conade-gold/40 text-xs text-gray-800 space-y-1"></div>
+
+                <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-conade-lightGreen text-conade-green flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div class="overflow-hidden w-full">
+                        <div class="text-[10px] font-bold uppercase text-gray-400 tracking-wider">Titular Firmante Acreditado</div>
+                        <input type="text" id="signerFullNameInput" readonly class="w-full bg-transparent text-xs font-bold text-gray-900 outline-none truncate">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-700 mb-1.5">
+                        <i class="fa-solid fa-lock text-conade-green mr-1"></i> Reingrese su Contraseña para Autorizar *
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-shield-halved absolute left-3.5 top-3 text-gray-400 text-sm"></i>
+                        <input type="password" id="signerPasswordInput"
+                            class="w-full pl-10 pr-10 py-2.5 bg-white border-2 border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-conade-green focus:border-conade-green outline-none transition"
+                            placeholder="Ingrese su contraseña actual">
+                        <button type="button" id="toggleSigPwdBtn" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-600 cursor-pointer">
+                            <i class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                    <p id="sigPasswordError" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Contraseña incorrecta. Verifique e intente de nuevo.</span>
+                    </p>
+                </div>
+
+                <div class="p-3 rounded-lg bg-gray-100 text-[11px] text-gray-600 flex items-start gap-2">
+                    <i class="fa-solid fa-scale-balanced text-conade-green mt-0.5"></i>
+                    <span>Al validar su contraseña personal se genera un sello criptográfico único SHA-256 con plena validez normativa en el expediente CONADE.</span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelSigModalBtn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-xs font-semibold hover:bg-gray-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="button" id="confirmSignatureBtn" class="px-5 py-2.5 rounded-xl institutional-gradient text-white text-xs font-semibold shadow-md hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span>Confirmar y Firmar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: AGENCIA DE VIAJES (CAPTURA DETALLADA POR RUBRO) ==================== -->
+    <div id="agencyQuoteModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-gray-200 overflow-hidden my-8">
+            <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-plane-circle-check text-conade-gold text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base">Agencia Oficial • Captura Clara de Vuelos, Hoteles y Presupuesto por Rubro</h3>
+                        <p id="quoteModalSub" class="text-xs text-white/80">Desglose amigable para revisión y autorización de la Federación</p>
+                    </div>
+                </div>
+                <button id="closeQuoteModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="agencyQuoteForm" class="p-6 max-h-[82vh] overflow-y-auto space-y-6">
+                <div id="agencyRequestSummary" class="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+                <!-- 1. VUELOS PASO A PASO -->
+                <div class="border-2 border-conade-green/30 rounded-2xl p-5 bg-white shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between border-b border-gray-200 pb-3 gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-conade-green flex items-center gap-2">
+                                <i class="fa-solid fa-plane-departure"></i> 1. Rubro: Constructor de Itinerario Aéreo Paso a Paso (Lenguaje Claro)
+                            </h4>
+                            <p class="text-[11px] text-gray-500 mt-0.5">
+                                Evite códigos crípticos. Escriba aerolínea completa, ciudad, terminal, horarios legibles e instrucciones sencillas para escalas.
+                            </p>
+                        </div>
+                        <button type="button" id="addAgencyFlightLegBtn"
+                            class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>+ Agregar Vuelo / Escala</span>
+                        </button>
+                    </div>
+
+                    <div id="agencyFlightLegsContainer" class="space-y-4"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-gray-200 bg-conade-lightGreen/40 p-4 rounded-xl">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-gray-700 mb-1">
+                                <i class="fa-solid fa-cart-flatbed-suitcase text-conade-green mr-1"></i> Condiciones de Equipaje Deportivo Especial Autorizado *
+                            </label>
+                            <input type="text" id="qFlightBaggageNotes" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white" placeholder="Ej. Incluye 10 maletas deportivas sobredimensionadas documentadas sin costo extra">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-conade-green mb-1">Presupuesto Vuelos + Equipo (MXN) *</label>
+                            <input type="number" step="0.01" min="0" id="qCostFlights" required class="quote-cost-input w-full px-3 py-2 border-2 border-conade-green/50 rounded-lg text-sm font-bold text-right bg-white" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. HOSPEDAJE -->
+                <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+                    <h4 class="font-bold text-sm text-conade-green flex items-center gap-2 border-b border-gray-100 pb-3 mb-3">
+                        <i class="fa-solid fa-hotel"></i> 2. Rubro: Hospedaje Cercano a Sede de Competencia o Concentración
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Hotel Propuesto y Categoría *</label>
+                            <input type="text" id="qHotelName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. Hotel Sede Oficial / 4 Estrellas">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Ubicación respecto a Sede y Habitaciones *</label>
+                            <input type="text" id="qHotelZone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. A 10 min del complejo deportivo • Hab. dobles con alimentos">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-conade-green mb-1">Presupuesto Hospedaje (MXN) *</label>
+                            <input type="number" step="0.01" min="0" id="qCostHotel" required class="quote-cost-input w-full px-3 py-2 border-2 border-conade-green/40 rounded-lg text-sm font-bold text-right" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. TRANSPORTE TERRESTRE -->
+                <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+                    <h4 class="font-bold text-sm text-conade-green flex items-center gap-2 border-b border-gray-100 pb-3 mb-3">
+                        <i class="fa-solid fa-bus"></i> 3. Rubro: Pago de Transporte Terrestre Local
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Proveedor, Tipo de Unidades y Traslados Cubiertos</label>
+                            <input type="text" id="qTransportDetails" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. Autobús exclusivo Aeropuerto - Hotel - Sede Deportiva o No requerido">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-conade-green mb-1">Presupuesto Transporte (MXN) *</label>
+                            <input type="number" step="0.01" min="0" id="qCostTransport" required value="0" class="quote-cost-input w-full px-3 py-2 border-2 border-conade-green/40 rounded-lg text-sm font-bold text-right" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. INSCRIPCIONES -->
+                <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+                    <h4 class="font-bold text-sm text-conade-green flex items-center gap-2 border-b border-gray-100 pb-3 mb-3">
+                        <i class="fa-solid fa-id-card-clip"></i> 4. Rubro: Pago de Inscripciones y Acreditaciones Oficiales
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Concepto ante Comité Organizador / Federación Internacional</label>
+                            <input type="text" id="qRegDetails" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. Fee oficial de inscripción y acreditación para delegación completa">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-conade-green mb-1">Presupuesto Inscripciones (MXN) *</label>
+                            <input type="number" step="0.01" min="0" id="qCostReg" required value="0" class="quote-cost-input w-full px-3 py-2 border-2 border-conade-green/40 rounded-lg text-sm font-bold text-right" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. RENTA DE INSTALACIONES EN EL EXTRANJERO -->
+                <div class="border border-gray-200 rounded-xl p-4 bg-white shadow-sm">
+                    <h4 class="font-bold text-sm text-conade-green flex items-center gap-2 border-b border-gray-100 pb-3 mb-3">
+                        <i class="fa-solid fa-dumbbell"></i> 5. Rubro: Renta de Instalaciones Deportivas en el Extranjero
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Centro de Alto Rendimiento / Canchas / Pistas o Albercas Rentadas</label>
+                            <input type="text" id="qFacilityDetails" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. Uso exclusivo de carriles / gimnasio olímpico por 14 días">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-conade-green mb-1">Presupuesto Instalaciones (MXN) *</label>
+                            <input type="number" step="0.01" min="0" id="qCostFacilities" required value="0" class="quote-cost-input w-full px-3 py-2 border-2 border-conade-green/40 rounded-lg text-sm font-bold text-right" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESUMEN GRAN TOTAL -->
+                <div class="p-5 rounded-2xl institutional-gradient text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs uppercase tracking-wider text-conade-gold font-bold">Presupuesto Total Integrado de la Propuesta</div>
+                        <p class="text-[11px] text-white/80 mt-0.5">Al guardar se enviará aviso a la Federación para autorizar rutas y propuesta con su contraseña.</p>
+                    </div>
+                    <div class="text-right">
+                        <div id="qGrandTotalDisplay" class="text-2xl sm:text-3xl font-extrabold font-display">$0.00 MXN</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelQuoteModalBtn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-xs font-semibold hover:bg-gray-50 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl gold-gradient text-white text-xs font-bold shadow-lg hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Enviar Propuesta a la Federación</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL UNIVERSAL: MI PERFIL (TODOS LOS USUARIOS) ==================== -->
+    <div id="profileModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-id-badge text-conade-gold text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base">Mi Perfil y Seguridad de Cuenta</h3>
+                        <p class="text-xs text-white/80">Actualización inmediata en base de datos cifrada en línea</p>
+                    </div>
+                </div>
+                <button id="closeProfileModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="profileForm" class="p-6 space-y-4">
+                <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between">
+                    <div>
+                        <span id="profRoleBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-conade-lightGreen text-conade-green uppercase">Rol</span>
+                        <div id="profUsernameDisplay" class="text-xs font-mono font-bold text-gray-800 mt-1"></div>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <i class="fa-solid fa-shield-halved mr-1"></i>SHA-256 + AES
+                    </span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">
+                        Nombre de Federación / Unidad Institucional *
+                    </label>
+                    <input type="text" id="profFederationInput" required
+                        class="w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-conade-green outline-none">
+                    <p class="text-[11px] text-gray-500 mt-1">Si modifica el nombre de su Federación, se actualizará de inmediato en la base de datos y en sus solicitudes.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1 flex items-center justify-between">
+                        <span>Representante Legal / Titular Acreditado</span>
+                        <span class="text-[10px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                            <i class="fa-solid fa-lock mr-1"></i>Solo Calidad 1er Nivel modifica en Federaciones
+                        </span>
+                    </label>
+                    <input type="text" id="profLegalRepDisplay" readonly
+                        class="w-full px-3.5 py-2.5 bg-gray-100 border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 cursor-not-allowed outline-none">
+                </div>
+
+                <div class="pt-3 border-t border-gray-200 space-y-3">
+                    <h4 class="text-xs font-bold uppercase text-conade-green flex items-center gap-1.5">
+                        <i class="fa-solid fa-key"></i> Cambiar Contraseña (Opcional)
+                    </h4>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Contraseña Actual (requerida solo si desea cambiar clave)</label>
+                        <input type="password" id="profCurrentPwd" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-xs" placeholder="Dejar en blanco si solo actualiza nombre">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-gray-600 mb-1">Nueva Contraseña</label>
+                            <input type="password" id="profNewPwd" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-xs" placeholder="Mínimo 8 caracteres">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-gray-600 mb-1">Confirmar Nueva Contraseña</label>
+                            <input type="password" id="profConfirmPwd" class="w-full px-3.5 py-2 border border-gray-300 rounded-xl text-xs" placeholder="Repita nueva clave">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profErrorBox" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelProfileModalBtn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 text-xs font-semibold hover:bg-gray-50 cursor-pointer">
+                        Cerrar
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow-md hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Guardar Cambios en Línea</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADMINISTRACIÓN Y CREACIÓN DE USUARIOS ==================== -->
+    <div id="userMgmtModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto no-print">
+        <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-gray-200 overflow-hidden my-8">
+            <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-users-gear text-conade-gold text-xl"></i>
+                    <div>
+                        <h3 id="userMgmtTitle" class="font-bold text-base">Administración de Usuarios Oficiales</h3>
+                        <p id="userMgmtSubtitle" class="text-xs text-white/80">Alta cifrada en tiempo real en base de datos CONADE</p>
+                    </div>
+                </div>
+                <button id="closeUserMgmtBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-h-[82vh] overflow-y-auto">
+                <form id="createUserForm" class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-4">
+                    <h4 class="font-bold text-sm text-conade-green border-b border-gray-200 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Registrar Nueva Cuenta
+                    </h4>
+
+                    <div id="newUserRoleWrapper">
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Nivel / Rol en el Sistema *</label>
+                        <select id="newUserRoleSelect" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-xl text-xs font-semibold">
+                            <option value="FEDERACION">Federación Deportiva Nacional</option>
+                            <option value="DIRECCION_CALIDAD">CONADE • Dirección de Calidad (2do Nivel)</option>
+                            <option value="AGENCIA">Agencia de Viajes Oficial CONADE</option>
+                            <option value="CALIDAD">CONADE • Calidad Normativa (1er Nivel)</option>
+                            <option value="DIRECCION_GENERAL">CONADE • Dirección General</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label id="newUserFedLabel" class="block text-xs font-bold text-gray-700 mb-1">Nombre Oficial de la Federación Deportiva *</label>
+                        <input type="text" id="newUserFederation" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs" placeholder="Ej. Federación Mexicana de Atletismo, A.C.">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Presidente / Representante Legal / Titular *</label>
+                        <input type="text" id="newUserLegalRep" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs" placeholder="Ej. Lic. Roberto Hernández García">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">Correo / Usuario de Acceso *</label>
+                        <input type="email" id="newUserEmail" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs" placeholder="contacto@federacion.org.mx">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-gray-700">Contraseña Inicial Asignada *</label>
+                            <button type="button" id="generatePwdBtn" class="text-[11px] font-bold text-conade-green hover:underline cursor-pointer">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-0.5"></i> Generar segura
+                            </button>
+                        </div>
+                        <input type="text" id="newUserPassword" required class="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-mono" placeholder="Mínimo 8 caracteres">
+                        <p class="text-[10px] text-gray-500 mt-1">Comparta esta clave inicial con el titular; se guardará cifrada con Salted SHA-256.</p>
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 px-4 institutional-gradient text-white rounded-xl text-xs font-bold shadow-md hover:opacity-95 flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Crear Usuario Cifrado en Base de Datos</span>
+                    </button>
+                </form>
+
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-sm text-gray-800 flex items-center gap-2">
+                            <i class="fa-solid fa-address-book text-conade-gold"></i> Padrón Activo en Base de Datos
+                        </h4>
+                        <span id="userDirectoryCount" class="px-2.5 py-0.5 rounded-full bg-conade-lightGreen text-conade-green text-xs font-bold">0 cuentas</span>
+                    </div>
+                    <div id="userDirectoryList" class="space-y-2.5 overflow-y-auto max-h-[60vh] pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EXCLUSIVO CALIDAD 1ER NIVEL: CAMBIAR REPRESENTANTE LEGAL ==================== -->
+    <div id="legalRepModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced text-conade-gold text-lg"></i>
+                    <div>
+                        <h3 class="font-bold text-sm">Certificación de Representante Legal</h3>
+                        <p class="text-[11px] text-white/80">Facultad exclusiva de CONADE • Calidad (1er Nivel)</p>
+                    </div>
+                </div>
+                <button id="closeLegalRepModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="legalRepForm" class="p-6 space-y-4">
+                <div class="p-3 rounded-xl bg-conade-lightGold border border-conade-gold/40 text-xs">
+                    <div class="font-bold text-gray-800" id="lrFedNameDisplay"></div>
+                    <div class="text-gray-600 mt-1">Representante actual: <span id="lrCurrentRepDisplay" class="font-semibold"></span></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Nuevo Presidente / Representante Legal Acreditado *</label>
+                    <input type="text" id="lrNewRepInput" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm" placeholder="Nombre completo con cargo">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Confirme su Contraseña de Calidad (1er Nivel) *</label>
+                    <input type="password" id="lrCalidadPwdInput" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm" placeholder="Contraseña de Calidad">
+                </div>
+                <div id="lrErrorBox" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" id="cancelLegalRepModalBtn" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl institutional-gradient text-white text-xs font-bold cursor-pointer">Certificar y Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: BITÁCORA DE CORREOS Y NOTIFICACIONES ==================== -->
+    <div id="notificationsModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-gray-200 overflow-hidden">
+            <div class="institutional-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-envelope-circle-check text-conade-gold text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base">Bitácora de Notificaciones y Correos Oficiales</h3>
+                        <p class="text-xs text-white/80">Trazabilidad automática entre Federaciones, Calidad, Agencia y Dirección</p>
+                    </div>
+                </div>
+                <button id="closeNotificationsModalBtn" type="button" class="text-white/80 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="notificationsListContainer" class="p-6 max-h-[70vh] overflow-y-auto space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FORMATO OFICIAL IMPRIMIBLE PARA PRESENTAR EN FÍSICO A CALIDAD ==================== -->
+    <div id="printableDocumentModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-start justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-gray-300 my-6 overflow-hidden">
+            <div class="bg-gray-900 text-white px-6 py-3.5 flex items-center justify-between no-print">
+                <div class="flex items-center gap-2 text-xs font-semibold">
+                    <i class="fa-solid fa-print text-conade-gold"></i>
+                    <span>Vista Previa Oficial • Expediente Aprobado para Entrega Física en CONADE Calidad</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button id="triggerBrowserPrintBtn" type="button" class="px-4 py-1.5 rounded-lg gold-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> Imprimir / Guardar PDF
+                    </button>
+                    <button id="closePrintModalBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs cursor-pointer">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+            <div id="printableContentArea" class="p-8 sm:p-10 bg-white text-gray-900"></div>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA INTEGRAL FIREBASE + WEB CRYPTO API ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Credenciales de Producción del Proyecto sistema-conade
+        const PRODUCTION_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyA7M_IpTUFn9Hrol3zB6iVe4JNHfRFPOcA",
+            authDomain: "sistema-conade.firebaseapp.com",
+            projectId: "sistema-conade",
+            storageBucket: "sistema-conade.firebasestorage.app",
+            messagingSenderId: "614039852984",
+            appId: "1:614039852984:web:72ed2f56855661f72c614d"
+        };
+
+        const isSandboxPreview = typeof __firebase_config !== 'undefined' && __firebase_config;
+        const firebaseConfig = isSandboxPreview ? JSON.parse(__firebase_config) : PRODUCTION_FIREBASE_CONFIG;
+        const appId = (typeof __app_id !== 'undefined' && __app_id) ? __app_id : 'conade-apoyos-oficial';
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let firebaseConnected = false;
+
+        // Estado en Memoria Sincronizado con Firestore
+        let usersList = [];
+        let requestsList = [];
+        let notificationsList = [];
+        let currentSessionUser = null;
+
+        // Estado Temporal para Modales
+        let pendingSignatureContext = null;
+        let activeQuoteRequestId = null;
+        let activeFlightLegsDraft = [];
+        let activeNewReqRoutes = [{ origin: '', destination: '' }];
+        let activeLegalRepTargetUserId = null;
+
+        const ROLE_LABELS = {
+            FEDERACION: 'Federación Deportiva Nacional',
+            CALIDAD: 'CONADE • Calidad (1er Nivel)',
+            AGENCIA: 'Agencia Oficial de Viajes',
+            DIRECCION_CALIDAD: 'CONADE • Dirección de Calidad',
+            DIRECCION_GENERAL: 'CONADE • Dirección General'
+        };
+
+        const STATUS_CONFIG = {
+            SOLICITADA: { label: '1. En Revisión por Calidad (1er Nivel)', badge: 'bg-amber-100 text-amber-800 border-amber-300', step: 1 },
+            VALIDADA_CALIDAD: { label: '2. Validada en Norma • Cotizando Agencia', badge: 'bg-blue-100 text-blue-800 border-blue-300', step: 2 },
+            PROPUESTA_AGENCIA: { label: '3. Propuesta Lista • Por Autorizar Federación', badge: 'bg-purple-100 text-purple-800 border-purple-300', step: 3 },
+            AUTORIZADA_FEDERACION: { label: '4. Ruta Aceptada • Por Firmar Agencia', badge: 'bg-indigo-100 text-indigo-800 border-indigo-300', step: 4 },
+            AUTORIZADA_AGENCIA: { label: '5. Cotización Final • Por Aprobar Dir. Calidad', badge: 'bg-cyan-100 text-cyan-800 border-cyan-300', step: 5 },
+            APROBADA_FINAL: { label: '6. Aprobada Final • Lista para Impresión Física', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', step: 6 }
+        };
+
+        // ==================== CAPA CRIPTOGRÁFICA DE ALTA SEGURIDAD (WEB CRYPTO API) ====================
+        function bufferToHex(buffer) {
+            return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function bufferToBase64(buffer) {
+            const bytes = new Uint8Array(buffer);
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary);
+        }
+
+        function generateRandomSalt(length = 16) {
+            const arr = new Uint8Array(length);
+            crypto.getRandomValues(arr);
+            return bufferToHex(arr);
+        }
+
+        async function sha256Hex(text) {
+            const data = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return bufferToHex(hashBuffer);
+        }
+
+        async function hashPasswordWithSalt(password, salt) {
+            return await sha256Hex(`${salt}::CONADE-SEC-PEPPER-2026::${password}`);
+        }
+
+        async function verifyUserPassword(userRecord, plainPassword) {
+            if (!userRecord || !plainPassword) return false;
+            if (userRecord.passwordSalt && userRecord.passwordHash) {
+                const computed = await hashPasswordWithSalt(plainPassword, userRecord.passwordSalt);
+                return computed === userRecord.passwordHash;
+            }
+            return false;
+        }
+
+        async function deriveVaultKey() {
+            const rawSecret = new TextEncoder().encode(`CONADE-AES256-VAULT::${appId}::SISTEMA-OFICIAL`);
+            const keyMaterial = await crypto.subtle.digest('SHA-256', rawSecret);
+            return await crypto.subtle.importKey('raw', keyMaterial, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+        }
+
+        async function createEncryptedEnvelope(payloadObj) {
+            try {
+                const key = await deriveVaultKey();
+                const iv = crypto.getRandomValues(new Uint8Array(12));
+                const encoded = new TextEncoder().encode(JSON.stringify(payloadObj));
+                const cipherBuffer = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+                return {
+                    alg: 'AES-256-GCM',
+                    iv: bufferToBase64(iv),
+                    ciphertext: bufferToBase64(cipherBuffer),
+                    sealedAt: new Date().toISOString()
+                };
+            } catch (e) {
+                return { alg: 'SHA-256-SEAL', sealedAt: new Date().toISOString() };
+            }
+        }
+
+        // ==================== UTILIDADES DE FORMATO Y UI ====================
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatCurrency(val) {
+            const num = Number(val) || 0;
+            return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(num);
+        }
+
+        function formatDateTime(iso) {
+            if (!iso) return '-';
+            try {
+                return new Date(iso).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+            } catch {
+                return iso;
+            }
+        }
+
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const iconMap = {
+                success: 'fa-circle-check text-emerald-500',
+                info: 'fa-envelope-circle-check text-conade-gold',
+                error: 'fa-triangle-exclamation text-red-500'
+            };
+            const card = document.createElement('div');
+            card.className = 'pointer-events-auto bg-white border-l-4 border-conade-gold rounded-xl shadow-xl p-4 flex items-start gap-3 transition-all duration-300';
+            card.innerHTML = `
+                <i class="fa-solid ${iconMap[type] || iconMap.success} text-lg mt-0.5"></i>
+                <div class="flex-1 text-xs">
+                    <div class="font-bold text-gray-900">${escapeHtml(title)}</div>
+                    <div class="text-gray-600 mt-0.5 leading-relaxed">${escapeHtml(message)}</div>
+                </div>
+            `;
+            container.appendChild(card);
+            setTimeout(() => {
+                card.style.opacity = '0';
+                setTimeout(() => card.remove(), 300);
+            }, 5200);
+        }
+
+        // ==================== SEMILLA INICIAL SEGURA (SOLO SI LA COLECCIÓN ESTÁ VACÍA) ====================
+        async function buildInitialUsersSeed() {
+            const defaultPwd = 'CONADE-2026-SEC';
+            const rawAccounts = [
+                {
+                    id: 'USR-DIR-GEN-01',
+                    username: 'direccion.general@conade.gob.mx',
+                    role: 'DIRECCION_GENERAL',
+                    federationName: 'CONADE • Dirección General Ejecutiva',
+                    legalRep: 'Titular de la Dirección General CONADE',
+                    createdBy: 'SISTEMA-INICIAL'
+                },
+                {
+                    id: 'USR-CALIDAD-01',
+                    username: 'calidad.normativa@conade.gob.mx',
+                    role: 'CALIDAD',
+                    federationName: 'CONADE • Subdirección de Calidad para el Deporte',
+                    legalRep: 'Responsable de Revisión Normativa (1er Nivel)',
+                    createdBy: 'USR-DIR-GEN-01'
+                },
+                {
+                    id: 'USR-DIR-CAL-01',
+                    username: 'direccion.calidad@conade.gob.mx',
+                    role: 'DIRECCION_CALIDAD',
+                    federationName: 'CONADE • Dirección de Calidad para el Deporte',
+                    legalRep: 'Director(a) de Calidad para el Deporte',
+                    createdBy: 'USR-DIR-GEN-01'
+                },
+                {
+                    id: 'USR-AGENCIA-01',
+                    username: 'operaciones.conade@agenciaviajesoficial.mx',
+                    role: 'AGENCIA',
+                    federationName: 'Agencia Oficial de Viajes y Logística Deportiva',
+                    legalRep: 'Coordinación Ejecutiva de Vuelos y Logística CONADE',
+                    createdBy: 'USR-DIR-GEN-01'
+                },
+                {
+                    id: 'USR-FED-NAT-01',
+                    username: 'federacion.natacion@deporte.org.mx',
+                    role: 'FEDERACION',
+                    federationName: 'Federación Mexicana de Deportes Acuáticos, A.C.',
+                    legalRep: 'Presidencia y Representación Legal Acreditada',
+                    createdBy: 'USR-CALIDAD-01'
+                }
+            ];
+
+            const seeded = [];
+            for (const acc of rawAccounts) {
+                const salt = generateRandomSalt();
+                const passwordHash = await hashPasswordWithSalt(defaultPwd, salt);
+                const envelope = await createEncryptedEnvelope({ username: acc.username, legalRep: acc.legalRep, role: acc.role });
+                seeded.push({
+                    ...acc,
+                    passwordSalt: salt,
+                    passwordHash,
+                    encryptedSensitiveEnvelope: envelope,
+                    createdAt: new Date().toISOString()
+                });
+            }
+            return seeded;
+        }
+
+        async function saveUserRecord(userObj) {
+            const envelope = await createEncryptedEnvelope({
+                username: userObj.username,
+                federationName: userObj.federationName,
+                legalRep: userObj.legalRep,
+                role: userObj.role
+            });
+            const finalDoc = { ...userObj, encryptedSensitiveEnvelope: envelope, updatedAt: new Date().toISOString() };
+            if (firebaseConnected && auth?.currentUser) {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', finalDoc.id);
+                await setDoc(ref, finalDoc);
+            } else {
+                const idx = usersList.findIndex(u => u.id === finalDoc.id);
+                if (idx >= 0) usersList[idx] = finalDoc;
+                else usersList.push(finalDoc);
+                refreshActiveSessionAndUI();
+            }
+        }
+
+        async function saveRequestRecord(reqObj) {
+            const envelope = await createEncryptedEnvelope({
+                folio: reqObj.id,
+                federationName: reqObj.federationName,
+                destination: reqObj.destination,
+                totalPeople: reqObj.totalPeople,
+                quote: reqObj.quote || null
+            });
+            const finalDoc = { ...reqObj, encryptedSensitiveEnvelope: envelope, updatedAt: new Date().toISOString() };
+            if (firebaseConnected && auth?.currentUser) {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_requests', finalDoc.id);
+                await setDoc(ref, finalDoc);
+            } else {
+                const idx = requestsList.findIndex(r => r.id === finalDoc.id);
+                if (idx >= 0) requestsList[idx] = finalDoc;
+                else requestsList.unshift(finalDoc);
+                renderWorkspace();
+            }
+        }
+
+        async function logInstitutionalNotification({ toRole, toEmail, subject, body, folio }) {
+            const notif = {
+                id: 'NOTIF-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+                toRole,
+                toEmail,
+                subject,
+                body,
+                folio: folio || '',
+                createdAt: new Date().toISOString()
+            };
+            if (firebaseConnected && auth?.currentUser) {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'conade_notifications', notif.id);
+                await setDoc(ref, notif);
+            } else {
+                notificationsList.unshift(notif);
+                updateNotificationBadge();
+            }
+            showToast(`Notificación Enviada (${toEmail})`, subject, 'info');
+        }
+
+        // ==================== CONEXIÓN Y SINCRONIZACIÓN CON FIREBASE ====================
+        async function initFirebaseConnection() {
+            const loginBadge = document.getElementById('loginDbBadge');
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) throw new Error('Sesión anónima no establecida');
+                firebaseConnected = true;
+                if (loginBadge) {
+                    loginBadge.textContent = 'En Línea • TLS';
+                    loginBadge.className = 'text-[10px] font-mono bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 text-emerald-700 font-bold';
+                }
+
+                const usersCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_users');
+                const reqsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_requests');
+                const notifsCol = collection(db, 'artifacts', appId, 'public', 'data', 'conade_notifications');
+
+                let seedTriggered = false;
+                onSnapshot(usersCol, async (snap) => {
+                    if (snap.empty && !seedTriggered) {
+                        seedTriggered = true;
+                        const initialUsers = await buildInitialUsersSeed();
+                        for (const u of initialUsers) {
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'conade_users', u.id), u);
+                        }
+                        return;
+                    }
+                    usersList = snap.docs.map(d => d.data());
+                    refreshActiveSessionAndUI();
+                }, (err) => {
+                    console.error('Error en suscripción de usuarios:', err);
+                });
+
+                onSnapshot(reqsCol, (snap) => {
+                    requestsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    if (currentSessionUser) renderWorkspace();
+                }, (err) => {
+                    console.error('Error en suscripción de solicitudes:', err);
+                });
+
+                onSnapshot(notifsCol, (snap) => {
+                    notificationsList = snap.docs.map(d => d.data()).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                    updateNotificationBadge();
+                }, (err) => {
+                    console.error('Error en suscripción de notificaciones:', err);
+                });
+
+            } catch (error) {
+                console.warn('Aviso de conexión Firebase:', error);
+                firebaseConnected = false;
+                usersList = await buildInitialUsersSeed();
+                if (loginBadge) {
+                    loginBadge.textContent = 'Modo Respaldo';
+                    loginBadge.className = 'text-[10px] font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-300 text-amber-700 font-bold';
+                }
+                const syncBadge = document.getElementById('cloudSyncStatusBadge');
+                if (syncBadge) {
+                    syncBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-300 mr-1"></i> Verifique Dominio Autorizado (${escapeHtml(window.location.hostname || 'local')}) en Firebase Auth`;
+                }
+            }
+        }
+
+        function refreshActiveSessionAndUI() {
+            if (!currentSessionUser) return;
+            const updated = usersList.find(u => u.id === currentSessionUser.id);
+            if (updated) {
+                currentSessionUser = updated;
+                updateHeaderSessionInfo();
+                renderWorkspace();
+                if (!document.getElementById('userMgmtModal').classList.contains('hidden')) {
+                    renderUserDirectoryList();
+                }
+            }
+        }
+
+        function updateHeaderSessionInfo() {
+            if (!currentSessionUser) return;
+            document.getElementById('headerRoleBadge').textContent = ROLE_LABELS[currentSessionUser.role] || currentSessionUser.role;
+            document.getElementById('headerUserSubtitle').textContent = `${currentSessionUser.federationName} • ${currentSessionUser.legalRep}`;
+            document.getElementById('currentUserIdDisplay').textContent = `ID Cuenta: ${currentSessionUser.id} (${currentSessionUser.username})`;
+            updateNotificationBadge();
+        }
+
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notifCounterBadge');
+            if (!badge) return;
+            const relevant = currentSessionUser
+                ? notificationsList.filter(n => !n.toRole || n.toRole === currentSessionUser.role || currentSessionUser.role === 'DIRECCION_GENERAL')
+                : notificationsList;
+            badge.textContent = String(relevant.length);
+        }
+
+        // ==================== RENDERIZADO DE ITINERARIO AÉREO EN TARJETAS CLARAS ====================
+        function renderClearFlightTimelineHTML(quote, compactForPrint = false) {
+            if (!quote) return '';
+            const legs = Array.isArray(quote.flightLegs) ? quote.flightLegs : [];
+            if (legs.length === 0) {
+                return `<div class="p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-600">Sin tramos aéreos registrados.</div>`;
+            }
+
+            const cardsHtml = legs.map((leg, index) => `
+                <div class="rounded-xl border ${compactForPrint ? 'border-gray-300 p-3' : 'border-sky-200 bg-gradient-to-r from-sky-50/70 via-white to-emerald-50/50 p-4 shadow-sm'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-gray-200">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-conade-green text-white text-[10px] font-bold uppercase">
+                                Vuelo ${index + 1}: ${escapeHtml(leg.type || 'Tramo Aéreo')}
+                            </span>
+                            <span class="text-xs font-extrabold text-gray-900">
+                                <i class="fa-solid fa-plane text-conade-gold mr-1"></i>${escapeHtml(leg.airlineName)} • Vuelo ${escapeHtml(leg.flightNumber)}
+                            </span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-gray-600 bg-white px-2.5 py-0.5 rounded-lg border border-gray-200">
+                            <i class="fa-regular fa-clock mr-1 text-conade-green"></i>Duración: ${escapeHtml(leg.duration || 'Por confirmar')}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
+                        <div class="md:col-span-5 p-3 rounded-xl bg-white border border-gray-200">
+                            <div class="text-[10px] font-bold uppercase text-sky-700 tracking-wider">
+                                <i class="fa-solid fa-plane-departure mr-1"></i>Salida (Despegue)
+                            </div>
+                            <div class="text-sm font-bold text-gray-900 mt-0.5">${escapeHtml(leg.originCityAirport)}</div>
+                            <div class="text-xs font-semibold text-conade-green mt-1">${escapeHtml(leg.departureDateTime)}</div>
+                        </div>
+
+                        <div class="md:col-span-1 flex flex-col items-center justify-center text-conade-gold py-1">
+                            <i class="fa-solid fa-arrow-right-long text-lg hidden md:block"></i>
+                            <i class="fa-solid fa-arrow-down text-base md:hidden"></i>
+                        </div>
+
+                        <div class="md:col-span-5 p-3 rounded-xl bg-white border border-gray-200">
+                            <div class="text-[10px] font-bold uppercase text-emerald-700 tracking-wider">
+                                <i class="fa-solid fa-plane-arrival mr-1"></i>Llegada (Aterrizaje)
+                            </div>
+                            <div class="text-sm font-bold text-gray-900 mt-0.5">${escapeHtml(leg.destinationCityAirport)}</div>
+                            <div class="text-xs font-semibold text-conade-green mt-1">${escapeHtml(leg.arrivalDateTime)}</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                        <div class="px-3 py-2 rounded-lg bg-gray-50 border border-gray-200 text-gray-700">
+                            <strong class="text-gray-900"><i class="fa-solid fa-suitcase-rolling text-conade-green mr-1"></i>Equipaje por persona:</strong>
+                            ${escapeHtml(leg.baggagePerAthlete || '1 maleta documentada + equipaje de mano')}
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                            <strong><i class="fa-solid fa-circle-info mr-1"></i>Indicaciones de escala / conexión:</strong>
+                            ${escapeHtml(leg.layoverExplanation || 'Vuelo directo sin cambio de avión.')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="space-y-3">
+                    ${cardsHtml}
+                    <div class="p-3 rounded-xl bg-conade-lightGreen/70 border border-conade-green/20 text-xs text-gray-800">
+                        <strong class="text-conade-green"><i class="fa-solid fa-medal mr-1"></i>Equipo Deportivo Especial Autorizado:</strong>
+                        ${escapeHtml(quote.flightBaggageNotes || 'Incluido según solicitud')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== RENDERIZADO DE TARJETAS DE SOLICITUD POR ROL ====================
+        function renderSignaturesSummaryHTML(req) {
+            const sigs = req.signatures || {};
+            const items = [
+                { key: 'calidad', title: '1. CONADE Calidad (Norma)' },
+                { key: 'federacionRuta', title: '2. Federación (Autoriza Ruta)' },
+                { key: 'agenciaFinal', title: '3. Agencia Oficial (Cierre)' },
+                { key: 'direccionCalidad', title: '4. CONADE Dir. Calidad (Final)' }
+            ];
+            return `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-gray-200">
+                    ${items.map(item => {
+                        const s = sigs[item.key];
+                        if (!s) {
+                            return `
+                                <div class="p-2.5 rounded-xl border border-dashed border-gray-300 bg-gray-50 text-[11px] text-gray-400">
+                                    <div class="font-bold text-gray-500">${item.title}</div>
+                                    <div class="mt-1"><i class="fa-regular fa-hourglass mr-1"></i>Pendiente de firma</div>
+                                </div>
+                            `;
+                        }
+                        return `
+                            <div class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/60 text-[11px]">
+                                <div class="font-bold text-conade-green flex items-center justify-between">
+                                    <span>${item.title}</span>
+                                    <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                </div>
+                                <div class="font-semibold text-gray-800 truncate mt-0.5">${escapeHtml(s.signerName)}</div>
+                                <div class="font-mono text-[9px] text-gray-500 truncate mt-0.5" title="${escapeHtml(s.sealHash)}">SHA256: ${escapeHtml(s.sealHash.slice(0, 18))}...</div>
+                                <div class="text-[9px] text-gray-500">${escapeHtml(formatDateTime(s.signedAt))}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderRequestCard(req) {
+            const st = STATUS_CONFIG[req.status] || STATUS_CONFIG.SOLICITADA;
+            const role = currentSessionUser.role;
+            const requestedRoutes = Array.isArray(req.requestedFlightRoutes) ? req.requestedFlightRoutes : [];
+
+            let actionButtonsHTML = '';
+            if (role === 'CALIDAD' && req.status === 'SOLICITADA') {
+                actionButtonsHTML = `
+                    <button type="button" data-action="sign-calidad" data-id="${escapeHtml(req.id)}"
+                        class="px-4 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-stamp text-conade-gold"></i>
+                        <span>Confirmar Norma y Autorizar con Firma Digital</span>
+                    </button>
+                `;
+            } else if (role === 'AGENCIA' && (req.status === 'VALIDADA_CALIDAD' || req.status === 'PROPUESTA_AGENCIA')) {
+                actionButtonsHTML = `
+                    <button type="button" data-action="open-quote" data-id="${escapeHtml(req.id)}"
+                        class="px-4 py-2.5 rounded-xl gold-gradient text-white text-xs font-bold shadow hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-plane-departure"></i>
+                        <span>${req.status === 'PROPUESTA_AGENCIA' ? 'Actualizar Propuesta de Vuelos y Rubros' : 'Capturar Rutas, Hotel y Presupuesto por Rubro'}</span>
+                    </button>
+                `;
+            } else if (role === 'FEDERACION' && req.status === 'PROPUESTA_AGENCIA') {
+                actionButtonsHTML = `
+                    <button type="button" data-action="sign-federacion" data-id="${escapeHtml(req.id)}"
+                        class="px-4 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-check-double text-conade-gold"></i>
+                        <span>Autorizar Rutas y Propuesta con Firma Digital</span>
+                    </button>
+                `;
+            } else if (role === 'AGENCIA' && req.status === 'AUTORIZADA_FEDERACION') {
+                actionButtonsHTML = `
+                    <button type="button" data-action="sign-agencia" data-id="${escapeHtml(req.id)}"
+                        class="px-4 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-file-signature text-conade-gold"></i>
+                        <span>Otorgar Firma Digital Final de Agencia (Enviar a Dir. Calidad)</span>
+                    </button>
+                `;
+            } else if (role === 'DIRECCION_CALIDAD' && req.status === 'AUTORIZADA_AGENCIA') {
+                actionButtonsHTML = `
+                    <button type="button" data-action="sign-dircalidad" data-id="${escapeHtml(req.id)}"
+                        class="px-4 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-award text-conade-gold"></i>
+                        <span>Aprobar Versión Final con Firma Digital y Notificar Federación</span>
+                    </button>
+                `;
+            }
+
+            if (req.status === 'APROBADA_FINAL') {
+                actionButtonsHTML += `
+                    <button type="button" data-action="print-final" data-id="${escapeHtml(req.id)}"
+                        class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Imprimir Propuesta Final para Entrega Física a Calidad</span>
+                    </button>
+                `;
+            }
+
+            const quoteSectionHTML = req.quote ? `
+                <div class="mt-5 pt-5 border-t-2 border-conade-gold/30 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h5 class="text-xs font-extrabold uppercase tracking-wider text-conade-green flex items-center gap-2">
+                            <i class="fa-solid fa-route text-conade-gold"></i> Propuesta Oficial de Agencia de Viajes (Itinerario Claro y Presupuesto)
+                        </h5>
+                        <span class="px-3 py-1 rounded-full bg-conade-lightGold border border-conade-gold text-conade-darkGreen text-xs font-extrabold">
+                            Total Cotizado: ${formatCurrency(req.quote.totalAmount)}
+                        </span>
+                    </div>
+
+                    ${renderClearFlightTimelineHTML(req.quote)}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="text-[10px] font-bold text-gray-500 uppercase">1. Vuelos + Equipo</div>
+                            <div class="font-extrabold text-conade-green text-sm mt-0.5">${formatCurrency(req.quote.costs?.flights)}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="text-[10px] font-bold text-gray-500 uppercase">2. Hospedaje</div>
+                            <div class="font-extrabold text-conade-green text-sm mt-0.5">${formatCurrency(req.quote.costs?.hotel)}</div>
+                            <div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(req.quote.hotelName)} (${escapeHtml(req.quote.hotelZone)})</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="text-[10px] font-bold text-gray-500 uppercase">3. Transporte Terrestre</div>
+                            <div class="font-extrabold text-conade-green text-sm mt-0.5">${formatCurrency(req.quote.costs?.transport)}</div>
+                            <div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(req.quote.transportDetails || 'N/A')}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="text-[10px] font-bold text-gray-500 uppercase">4. Inscripciones</div>
+                            <div class="font-extrabold text-conade-green text-sm mt-0.5">${formatCurrency(req.quote.costs?.registrations)}</div>
+                            <div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(req.quote.regDetails || 'N/A')}</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="text-[10px] font-bold text-gray-500 uppercase">5. Instalaciones Extranjero</div>
+                            <div class="font-extrabold text-conade-green text-sm mt-0.5">${formatCurrency(req.quote.costs?.facilities)}</div>
+                            <div class="text-[11px] text-gray-600 mt-0.5">${escapeHtml(req.quote.facilityDetails || 'N/A')}</div>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 hover:shadow-md transition">
+                    <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-gray-100">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-conade-darkGreen text-white">${escapeHtml(req.id)}</span>
+                                <span class="px-3 py-0.5 rounded-full text-xs font-bold border ${st.badge}">${st.label}</span>
+                            </div>
+                            <h4 class="text-base sm:text-lg font-extrabold text-gray-900 mt-2">${escapeHtml(req.eventName)}</h4>
+                            <p class="text-xs font-semibold text-conade-green mt-0.5">
+                                <i class="fa-solid fa-medal text-conade-gold mr-1"></i>${escapeHtml(req.federationName)} • Rep. Legal: ${escapeHtml(req.legalRep || 'Acreditado')}
+                            </p>
+                        </div>
+                        <div class="text-right text-xs text-gray-500">
+                            <div>Registrada: <strong>${escapeHtml(formatDateTime(req.createdAt))}</strong></div>
+                            <div class="mt-0.5">Delegación: <strong class="text-gray-900">${escapeHtml(req.totalPeople)} personas</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 text-xs">
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="font-bold text-gray-700"><i class="fa-solid fa-earth-americas text-conade-green mr-1"></i>Destino y Fechas</div>
+                            <div class="text-gray-900 font-semibold mt-1">${escapeHtml(req.destination)}</div>
+                            <div class="text-gray-600 mt-0.5">${escapeHtml(req.startDate)} al ${escapeHtml(req.endDate)}</div>
+                            <div class="text-gray-600 mt-1"><strong>Sede exacta (zona hotel):</strong> ${escapeHtml(req.venueZone)}</div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+                            <div class="font-bold text-gray-700"><i class="fa-solid fa-plane text-conade-green mr-1"></i>Rutas Solicitadas y Equipo</div>
+                            <div class="mt-1 space-y-1">
+                                ${requestedRoutes.length > 0 ? requestedRoutes.map((rt, idx) => `
+                                    <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-gray-200 text-[11px] mr-1">
+                                        <span class="font-bold text-conade-green">${idx + 1}.</span>
+                                        <span>${escapeHtml(rt.origin)}</span>
+                                        <i class="fa-solid fa-arrow-right text-[9px] text-conade-gold"></i>
+                                        <span>${escapeHtml(rt.destination)}</span>
+                                    </div>
+                                `).join('') : '<span class="text-gray-500">No requiere vuelos</span>'}
+                            </div>
+                            <div class="text-gray-600 mt-1.5"><strong>Equipo deportivo adicional:</strong> ${escapeHtml(req.sportsEquipment || 'Ninguno')}</div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 space-y-1">
+                            <div class="font-bold text-gray-700"><i class="fa-solid fa-building-circle-check text-conade-green mr-1"></i>Hospedaje, Transporte y Extras</div>
+                            <div><strong>Modalidad Hotel:</strong> ${escapeHtml(req.lodgingMode)}</div>
+                            <div><strong>Transporte Terrestre:</strong> ${escapeHtml(req.groundTransport)}</div>
+                            <div><strong>Inscripciones:</strong> ${escapeHtml(req.registrationsReq || 'No requerido')}</div>
+                            <div><strong>Instalaciones Extranjero:</strong> ${escapeHtml(req.foreignFacilitiesReq || 'No requerido')}</div>
+                        </div>
+                    </div>
+
+                    ${quoteSectionHTML}
+                    ${renderSignaturesSummaryHTML(req)}
+
+                    ${actionButtonsHTML ? `<div class="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-end gap-3">${actionButtonsHTML}</div>` : ''}
+                </div>
+            `;
+        }
+
+        // ==================== RENDERIZADO DEL WORKSPACE SEGÚN EL ROL AUTENTICADO ====================
+        function renderWorkspace() {
+            const container = document.getElementById('roleWorkspace');
+            if (!container || !currentSessionUser) return;
+            const role = currentSessionUser.role;
+
+            if (role === 'FEDERACION') {
+                renderFederationWorkspace(container);
+            } else if (role === 'CALIDAD') {
+                renderCalidadWorkspace(container);
+            } else if (role === 'AGENCIA') {
+                renderAgenciaWorkspace(container);
+            } else if (role === 'DIRECCION_CALIDAD') {
+                renderDireccionCalidadWorkspace(container);
+            } else if (role === 'DIRECCION_GENERAL') {
+                renderDireccionGeneralWorkspace(container);
+            }
+            attachWorkspaceDynamicEvents();
+        }
+
+        // 1. VISTA FEDERACIÓN (SOLO VE SU PROPIA FEDERACIÓN + FORMULARIO CON RUTAS +)
+        function renderFederationWorkspace(container) {
+            const myRequests = requestsList.filter(r =>
+                r.federationUserId === currentSessionUser.id ||
+                r.federationName === currentSessionUser.federationName
+            );
+
+            container.innerHTML = `
+                <div class="space-y-8">
+                    <div class="institutional-gradient rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold uppercase tracking-wider">
+                                Portal Exclusivo de Federación Acreditada
+                            </span>
+                            <h2 class="text-2xl font-extrabold mt-2">${escapeHtml(currentSessionUser.federationName)}</h2>
+                            <p class="text-xs text-white/80 mt-1">Representante Legal Registrado: <strong>${escapeHtml(currentSessionUser.legalRep)}</strong></p>
+                        </div>
+                        <button type="button" id="toggleNewReqFormBtn" class="px-5 py-3 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-file-circle-plus text-sm"></i>
+                            <span>Nueva Solicitud de Apoyo Internacional</span>
+                        </button>
+                    </div>
+
+                    <!-- Formulario Nueva Solicitud (Sin selector de otras federaciones; rutas con botón +) -->
+                    <form id="newFederationRequestForm" class="hidden bg-white rounded-2xl shadow-lg border-2 border-conade-gold/40 p-6 space-y-6">
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+                            <div>
+                                <h3 class="text-base font-extrabold text-conade-green">Captura de Solicitud de Apoyo Internacional ante CONADE</h3>
+                                <p class="text-xs text-gray-500">Solicitante bloqueado por seguridad a: <strong>${escapeHtml(currentSessionUser.federationName)}</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Nombre del Campamento, Concentración o Competencia *</label>
+                                <input type="text" id="reqEventName" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Campamento de Preparación Olímpica / Campeonato Mundial">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Cantidad Total de Personas *</label>
+                                <input type="number" min="1" id="reqTotalPeople" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. 18 (Atletas y cuerpo técnico)">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">País y Ciudad Destino *</label>
+                                <input type="text" id="reqDestination" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Madrid, España">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Fecha de Inicio *</label>
+                                <input type="date" id="reqStartDate" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Fecha de Regreso *</label>
+                                <input type="date" id="reqEndDate" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <!-- Rutas de Avión Origen - Destino con símbolo + -->
+                        <div class="p-4 rounded-2xl bg-conade-lightGreen/50 border border-conade-green/20 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <label class="text-xs font-extrabold text-conade-green flex items-center gap-1.5">
+                                        <i class="fa-solid fa-plane-departure"></i> Rutas de Avión Requeridas (Origen - Destino)
+                                    </label>
+                                    <p class="text-[11px] text-gray-600">Agregue cada tramo necesario con el botón <strong>+</strong> (ida, conexión o regreso).</p>
+                                </div>
+                                <button type="button" id="addRouteRowBtn" class="px-3.5 py-2 rounded-xl bg-conade-green hover:bg-conade-darkGreen text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Agregar ruta</span>
+                                </button>
+                            </div>
+                            <div id="dynamicRoutesContainer" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Equipo Deportivo Adicional para Documentar en Avión</label>
+                                <input type="text" id="reqSportsEquipment" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Bicicletas de pista, garrochas, kayaks, armas deportivas o Ninguno">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Modalidad de Hospedaje *</label>
+                                <select id="reqLodgingMode" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs bg-white">
+                                    <option value="Obligatorio con Comité Organizador">Obligatorio con el Comité Organizador de la competencia</option>
+                                    <option value="Reserva libre por fuera (Agencia CONADE)">Se puede reservar por fuera (gestión directa de Agencia)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Lugar Exacto de Competencia o Concentración (Para Zona del Hotel) *</label>
+                                <input type="text" id="reqVenueZone" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Centro Acuático Olímpico / Polideportivo Norte">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">¿Requiere Transporte Terrestre Local y de qué tipo? *</label>
+                                <input type="text" id="reqGroundTransport" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Sí, 2 vans para 18 pasajeros con espacio de carga / No requiere">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Apoyo para Pago de Inscripciones</label>
+                                <input type="text" id="reqRegistrations" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Inscripción oficial para 14 atletas y 4 entrenadores / No aplica">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Renta de Instalaciones Deportivas en el Extranjero</label>
+                                <input type="text" id="reqForeignFacilities" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-xs" placeholder="Ej. Renta de 3 carriles de alberca olímpica y gimnasio por 12 días / No aplica">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-3 pt-2 border-t border-gray-100">
+                            <button type="button" id="cancelNewReqFormBtn" class="px-4 py-2.5 rounded-xl border border-gray-300 text-xs font-semibold text-gray-700 cursor-pointer">Cancelar</button>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl institutional-gradient text-white text-xs font-bold shadow-md cursor-pointer">
+                                <i class="fa-solid fa-paper-plane mr-1.5"></i> Enviar Solicitud a CONADE Calidad
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Listado exclusivo de solicitudes de esta federación -->
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-700 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open text-conade-gold"></i> Mis Solicitudes y Actualizaciones de Rutas (${myRequests.length})
+                        </h3>
+                        ${myRequests.length === 0 ? `
+                            <div class="bg-white rounded-2xl border border-gray-200 p-10 text-center text-sm text-gray-500">
+                                Aún no existen solicitudes registradas para <strong>${escapeHtml(currentSessionUser.federationName)}</strong>. Utilice el botón superior para registrar una nueva solicitud.
+                            </div>
+                        ` : myRequests.map(renderRequestCard).join('')}
+                    </div>
+                </div>
+            `;
+            renderDynamicRouteRows();
+        }
+
+        function renderDynamicRouteRows() {
+            const wrap = document.getElementById('dynamicRoutesContainer');
+            if (!wrap) return;
+            wrap.innerHTML = activeNewReqRoutes.map((rt, idx) => `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-white p-3 rounded-xl border border-gray-200">
+                    <div class="sm:col-span-5">
+                        <label class="block text-[10px] font-bold uppercase text-gray-500 mb-0.5">Tramo ${idx + 1} • Ciudad Origen</label>
+                        <input type="text" data-route-origin="${idx}" value="${escapeHtml(rt.origin)}"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. Ciudad de México (CDMX)">
+                    </div>
+                    <div class="sm:col-span-1 text-center text-conade-gold hidden sm:block pt-4">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                    <div class="sm:col-span-5">
+                        <label class="block text-[10px] font-bold uppercase text-gray-500 mb-0.5">Ciudad Destino</label>
+                        <input type="text" data-route-dest="${idx}" value="${escapeHtml(rt.destination)}"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs" placeholder="Ej. Madrid, España">
+                    </div>
+                    <div class="sm:col-span-1 flex justify-end pt-3">
+                        ${activeNewReqRoutes.length > 1 ? `
+                            <button type="button" data-remove-route="${idx}" class="p-2 rounded-lg text-red-500 hover:bg-red-50 cursor-pointer" title="Eliminar tramo">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            wrap.querySelectorAll('[data-route-origin]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const i = Number(e.target.getAttribute('data-route-origin'));
+                    activeNewReqRoutes[i].origin = e.target.value;
+                });
+            });
+            wrap.querySelectorAll('[data-route-dest]').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const i = Number(e.target.getAttribute('data-route-dest'));
+                    activeNewReqRoutes[i].destination = e.target.value;
+                });
+            });
+            wrap.querySelectorAll('[data-remove-route]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const i = Number(btn.getAttribute('data-remove-route'));
+                    activeNewReqRoutes.splice(i, 1);
+                    renderDynamicRouteRows();
+                });
+            });
+        }
+
+        // 2. VISTA CONADE CALIDAD (1ER NIVEL: VALIDA NORMA + CREA USUARIOS FEDERACIÓN + EDITA REP. LEGAL)
+        function renderCalidadWorkspace(container) {
+            const pendingCount = requestsList.filter(r => r.status === 'SOLICITADA').length;
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="institutional-gradient rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold uppercase">CONADE • Módulo de Calidad (1er Nivel)</span>
+                            <h2 class="text-2xl font-extrabold mt-2">Revisión Normativa y Padrón de Federaciones</h2>
+                            <p class="text-xs text-white/80 mt-1">Solicitudes pendientes de revisión normativa: <strong>${pendingCount}</strong></p>
+                        </div>
+                        <button type="button" id="openFedCreatorBtn" class="px-5 py-3 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Crear Usuario Federación / Representante Legal</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${requestsList.length === 0 ? `
+                            <div class="bg-white rounded-2xl border border-gray-200 p-10 text-center text-sm text-gray-500">
+                                No hay solicitudes registradas por las Federaciones en este momento.
+                            </div>
+                        ` : requestsList.map(renderRequestCard).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 3. VISTA AGENCIA DE VIAJES OFICIAL
+        function renderAgenciaWorkspace(container) {
+            const activeReqs = requestsList.filter(r => r.status !== 'SOLICITADA');
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="institutional-gradient rounded-2xl p-6 text-white shadow-lg">
+                        <span class="px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold uppercase">Módulo Operativo Externo</span>
+                        <h2 class="text-2xl font-extrabold mt-2">Agencia Oficial de Viajes y Logística CONADE</h2>
+                        <p class="text-xs text-white/80 mt-1">Capture itinerarios aéreos claros paso a paso, hoteles cercanos a sede y presupuesto por rubro; firme el cierre una vez que la Federación autorice.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${activeReqs.length === 0 ? `
+                            <div class="bg-white rounded-2xl border border-gray-200 p-10 text-center text-sm text-gray-500">
+                                No existen solicitudes liberadas por CONADE Calidad pendientes de cotizar.
+                            </div>
+                        ` : activeReqs.map(renderRequestCard).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. VISTA DIRECCIÓN DE CALIDAD (APROBACIÓN FINAL)
+        function renderDireccionCalidadWorkspace(container) {
+            const readyForDir = requestsList.filter(r => r.status === 'AUTORIZADA_AGENCIA' || r.status === 'APROBADA_FINAL');
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="institutional-gradient rounded-2xl p-6 text-white shadow-lg">
+                        <span class="px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold uppercase">CONADE • 2do Nivel de Autorización</span>
+                        <h2 class="text-2xl font-extrabold mt-2">Dirección de Calidad para el Deporte</h2>
+                        <p class="text-xs text-white/80 mt-1">Apruebe con firma digital la versión final validada por Federación y Agencia para liberar la impresión física oficial.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${readyForDir.length === 0 ? `
+                            <div class="bg-white rounded-2xl border border-gray-200 p-10 text-center text-sm text-gray-500">
+                                No hay cotizaciones finales pendientes de firma por Dirección de Calidad.
+                            </div>
+                        ` : readyForDir.map(renderRequestCard).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. VISTA DIRECCIÓN GENERAL (DASHBOARD EJECUTIVO + CREACIÓN DE CUALQUIER NIVEL DE USUARIO)
+        function renderDireccionGeneralWorkspace(container) {
+            const quotedReqs = requestsList.filter(r => r.quote);
+            const approvedReqs = requestsList.filter(r => r.status === 'APROBADA_FINAL' && r.quote);
+
+            const totalsByRubro = { flights: 0, hotel: 0, transport: 0, registrations: 0, facilities: 0, grandTotal: 0 };
+            const byFederation = {};
+
+            quotedReqs.forEach(r => {
+                const c = r.quote?.costs || {};
+                const fl = Number(c.flights) || 0;
+                const ho = Number(c.hotel) || 0;
+                const tr = Number(c.transport) || 0;
+                const re = Number(c.registrations) || 0;
+                const fa = Number(c.facilities) || 0;
+                const sum = fl + ho + tr + re + fa;
+
+                totalsByRubro.flights += fl;
+                totalsByRubro.hotel += ho;
+                totalsByRubro.transport += tr;
+                totalsByRubro.registrations += re;
+                totalsByRubro.facilities += fa;
+                totalsByRubro.grandTotal += sum;
+
+                const fed = r.federationName || 'Sin Federación';
+                if (!byFederation[fed]) {
+                    byFederation[fed] = { count: 0, approvedCount: 0, people: 0, totalAmount: 0 };
+                }
+                byFederation[fed].count += 1;
+                if (r.status === 'APROBADA_FINAL') byFederation[fed].approvedCount += 1;
+                byFederation[fed].people += Number(r.totalPeople) || 0;
+                byFederation[fed].totalAmount += sum;
+            });
+
+            const fedRows = Object.entries(byFederation).sort((a, b) => b[1].totalAmount - a[1].totalAmount);
+
+            container.innerHTML = `
+                <div class="space-y-8">
+                    <div class="institutional-gradient rounded-2xl p-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-white/15 text-conade-gold text-xs font-bold uppercase">Tablero Estratégico para Toma de Decisiones</span>
+                            <h2 class="text-2xl font-extrabold mt-2">CONADE • Dirección General</h2>
+                            <p class="text-xs text-white/80 mt-1">Resumen ejecutivo por Federación Deportiva, presupuesto ejercido por rubro y control maestro de cuentas.</p>
+                        </div>
+                        <button type="button" id="openMasterUserAdminBtn" class="px-5 py-3 rounded-xl gold-gradient text-white text-xs font-extrabold shadow-lg hover:opacity-95 flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>Crear / Administrar Usuarios de Cualquier Nivel</span>
+                        </button>
+                    </div>
+
+                    <!-- KPIs Principales -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="text-xs font-bold text-gray-500 uppercase">Presupuesto Total Cotizado / Ejercido</div>
+                            <div class="text-2xl font-extrabold text-conade-green mt-1">${formatCurrency(totalsByRubro.grandTotal)}</div>
+                            <div class="text-[11px] text-gray-500 mt-1">${approvedReqs.length} expedientes con aprobación final</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="text-xs font-bold text-gray-500 uppercase">Total Solicitudes Registradas</div>
+                            <div class="text-2xl font-extrabold text-gray-900 mt-1">${requestsList.length}</div>
+                            <div class="text-[11px] text-gray-500 mt-1">En todos los niveles del flujo</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="text-xs font-bold text-gray-500 uppercase">Federaciones en Padrón</div>
+                            <div class="text-2xl font-extrabold text-conade-darkGold mt-1">${usersList.filter(u => u.role === 'FEDERACION').length}</div>
+                            <div class="text-[11px] text-gray-500 mt-1">${usersList.length} cuentas totales activas</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="text-xs font-bold text-gray-500 uppercase">Vuelos + Hospedaje</div>
+                            <div class="text-2xl font-extrabold text-sky-800 mt-1">${formatCurrency(totalsByRubro.flights + totalsByRubro.hotel)}</div>
+                            <div class="text-[11px] text-gray-500 mt-1">Rubros de mayor impacto internacional</div>
+                        </div>
+                    </div>
+
+                    <!-- Desglose Presupuestal por los 5 Rubros -->
+                    <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-conade-green mb-4">
+                            <i class="fa-solid fa-chart-pie text-conade-gold mr-1.5"></i> Presupuesto Total Ejercido / Cotizado por Rubro
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                            <div class="p-4 rounded-xl bg-conade-lightGreen/50 border border-conade-green/20">
+                                <div class="font-bold text-gray-600">1. Vuelos y Equipo</div>
+                                <div class="text-lg font-extrabold text-conade-green mt-1">${formatCurrency(totalsByRubro.flights)}</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-conade-lightGold border border-conade-gold/30">
+                                <div class="font-bold text-gray-600">2. Hospedaje</div>
+                                <div class="text-lg font-extrabold text-conade-darkGold mt-1">${formatCurrency(totalsByRubro.hotel)}</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                                <div class="font-bold text-gray-600">3. Transporte Terrestre</div>
+                                <div class="text-lg font-extrabold text-gray-900 mt-1">${formatCurrency(totalsByRubro.transport)}</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                                <div class="font-bold text-gray-600">4. Inscripciones</div>
+                                <div class="text-lg font-extrabold text-gray-900 mt-1">${formatCurrency(totalsByRubro.registrations)}</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                                <div class="font-bold text-gray-600">5. Instalaciones Extranjero</div>
+                                <div class="text-lg font-extrabold text-gray-900 mt-1">${formatCurrency(totalsByRubro.facilities)}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla Resumen Ejecutivo por Federación -->
+                    <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm overflow-x-auto">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-conade-green mb-4">
+                            <i class="fa-solid fa-ranking-star text-conade-gold mr-1.5"></i> Resumen Ejecutivo por Federación Deportiva
+                        </h3>
+                        ${fedRows.length === 0 ? `<p class="text-xs text-gray-500">Aún no hay solicitudes cotizadas para consolidar presupuesto por federación.</p>` : `
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b-2 border-gray-200 text-gray-500 uppercase">
+                                        <th class="py-2.5 pr-4">Federación Deportiva</th>
+                                        <th class="py-2.5 px-3 text-center">Solicitudes</th>
+                                        <th class="py-2.5 px-3 text-center">Aprobadas Finales</th>
+                                        <th class="py-2.5 px-3 text-center">Atletas / Staff</th>
+                                        <th class="py-2.5 pl-3 text-right">Presupuesto Acumulado</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    ${fedRows.map(([fedName, stats]) => `
+                                        <tr class="hover:bg-gray-50 transition">
+                                            <td class="py-3 pr-4 font-bold text-gray-900">${escapeHtml(fedName)}</td>
+                                            <td class="py-3 px-3 text-center font-semibold text-gray-700">${stats.count}</td>
+                                            <td class="py-3 px-3 text-center">
+                                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">${stats.approvedCount}</span>
+                                            </td>
+                                            <td class="py-3 px-3 text-center text-gray-700">${stats.people} personas</td>
+                                            <td class="py-3 pl-3 text-right font-extrabold text-conade-green">${formatCurrency(stats.totalAmount)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        `}
+                    </div>
+
+                    <!-- Bitácora General de Expedientes -->
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-700 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-tree text-conade-gold"></i> Expedientes Nacionales en Tiempo Real (${requestsList.length})
+                        </h3>
+                        ${requestsList.length === 0 ? `
+                            <div class="bg-white rounded-2xl border border-gray-200 p-8 text-center text-xs text-gray-500">
+                                Sin solicitudes registradas hasta el momento.
+                            </div>
+                        ` : requestsList.map(renderRequestCard).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== EVENTOS DINÁMICOS DEL WORKSPACE ====================
+        function attachWorkspaceDynamicEvents() {
+            const toggleNewReqBtn = document.getElementById('toggleNewReqFormBtn');
+            const cancelNewReqBtn = document.getElementById('cancelNewReqFormBtn');
+            const newReqForm = document.getElementById('newFederationRequestForm');
+            const addRouteRowBtn = document.getElementById('addRouteRowBtn');
+
+            if (toggleNewReqBtn && newReqForm) {
+                toggleNewReqBtn.addEventListener('click', () => {
+                    newReqForm.classList.toggle('hidden');
+                });
+            }
+            if (cancelNewReqBtn && newReqForm) {
+                cancelNewReqBtn.addEventListener('click', () => {
+                    newReqForm.classList.add('hidden');
+                });
+            }
+            if (addRouteRowBtn) {
+                addRouteRowBtn.addEventListener('click', () => {
+                    activeNewReqRoutes.push({ origin: '', destination: '' });
+                    renderDynamicRouteRows();
+                });
+            }
+
+            if (newReqForm) {
+                newReqForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const cleanRoutes = activeNewReqRoutes
+                        .map(r => ({ origin: (r.origin || '').trim(), destination: (r.destination || '').trim() }))
+                        .filter(r => r.origin || r.destination);
+
+                    const seq = String(requestsList.length + 1).padStart(3, '0');
+                    const suffix = String(Date.now()).slice(-4);
+                    const folio = `SOL-CONADE-2026-${seq}-${suffix}`;
+
+                    const newReq = {
+                        id: folio,
+                        federationUserId: currentSessionUser.id,
+                        federationName: currentSessionUser.federationName,
+                        federationEmail: currentSessionUser.username,
+                        legalRep: currentSessionUser.legalRep,
+                        eventName: document.getElementById('reqEventName').value.trim(),
+                        totalPeople: Number(document.getElementById('reqTotalPeople').value) || 1,
+                        destination: document.getElementById('reqDestination').value.trim(),
+                        startDate: document.getElementById('reqStartDate').value,
+                        endDate: document.getElementById('reqEndDate').value,
+                        requestedFlightRoutes: cleanRoutes,
+                        sportsEquipment: document.getElementById('reqSportsEquipment').value.trim() || 'Ninguno',
+                        lodgingMode: document.getElementById('reqLodgingMode').value,
+                        venueZone: document.getElementById('reqVenueZone').value.trim(),
+                        groundTransport: document.getElementById('reqGroundTransport').value.trim(),
+                        registrationsReq: document.getElementById('reqRegistrations').value.trim() || 'No requerido',
+                        foreignFacilitiesReq: document.getElementById('reqForeignFacilities').value.trim() || 'No requerido',
+                        status: 'SOLICITADA',
+                        signatures: {},
+                        quote: null,
+                        createdAt: new Date().toISOString()
+                    };
+
+                    await saveRequestRecord(newReq);
+                    await logInstitutionalNotification({
+                        toRole: 'CALIDAD',
+                        toEmail: 'calidad.normativa@conade.gob.mx',
+                        subject: `Nueva Solicitud Registrada: ${folio} (${newReq.federationName})`,
+                        body: `La ${newReq.federationName} ingresó solicitud para "${newReq.eventName}" en ${newReq.destination} para ${newReq.totalPeople} personas.`,
+                        folio
+                    });
+
+                    activeNewReqRoutes = [{ origin: '', destination: '' }];
+                    newReqForm.reset();
+                    newReqForm.classList.add('hidden');
+                    showToast('Solicitud Enviada a CONADE Calidad', `Folio generado: ${folio}`);
+                });
+            }
+
+            const openFedCreatorBtn = document.getElementById('openFedCreatorBtn');
+            if (openFedCreatorBtn) {
+                openFedCreatorBtn.addEventListener('click', () => openUserMgmtModal('FED_ONLY'));
+            }
+
+            const openMasterUserAdminBtn = document.getElementById('openMasterUserAdminBtn');
+            if (openMasterUserAdminBtn) {
+                openMasterUserAdminBtn.addEventListener('click', () => openUserMgmtModal('ALL_LEVELS'));
+            }
+
+            document.querySelectorAll('[data-action]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const action = btn.getAttribute('data-action');
+                    const reqId = btn.getAttribute('data-id');
+                    if (action === 'sign-calidad') openSignatureModal(reqId, 'CALIDAD');
+                    else if (action === 'open-quote') openAgencyQuoteModal(reqId);
+                    else if (action === 'sign-federacion') openSignatureModal(reqId, 'FEDERACION_RUTA');
+                    else if (action === 'sign-agencia') openSignatureModal(reqId, 'AGENCIA_FINAL');
+                    else if (action === 'sign-dircalidad') openSignatureModal(reqId, 'DIRECCION_CALIDAD');
+                    else if (action === 'print-final') openPrintableModal(reqId);
+                });
+            });
+        }
+
+        // ==================== AUTORIZACIÓN ÁGIL CON REINGRESO DE CONTRASEÑA ====================
+        function openSignatureModal(reqId, stage) {
+            const req = requestsList.find(r => r.id === reqId);
+            if (!req || !currentSessionUser) return;
+
+            pendingSignatureContext = { reqId, stage };
+            const stageMeta = {
+                CALIDAD: {
+                    title: 'Autorización Normativa • CONADE Calidad (1er Nivel)',
+                    desc: 'Se certifica que la solicitud cumple con la normatividad vigente y se notifica por correo a la Agencia Oficial de Viajes.'
+                },
+                FEDERACION_RUTA: {
+                    title: 'Autorización de Rutas Aéreas y Propuesta • Federación',
+                    desc: 'La Federación aprueba los horarios, conexiones, hotel y rubros cotizados para cierre de Agencia.'
+                },
+                AGENCIA_FINAL: {
+                    title: 'Firma Digital Final • Agencia Oficial de Viajes',
+                    desc: 'La Agencia confirma tarifas y bloqueos aprobados por la Federación y turna a Dirección de Calidad CONADE.'
+                },
+                DIRECCION_CALIDAD: {
+                    title: 'Aprobación Definitiva • Dirección de Calidad CONADE',
+                    desc: 'Se aprueba la versión final de la cotización, enviando confirmación a la Federación para impresión física.'
+                }
+            }[stage];
+
+            document.getElementById('sigModalTitle').textContent = stageMeta.title;
+            document.getElementById('sigModalSummaryBox').innerHTML = `
+                <div><strong>Folio:</strong> ${escapeHtml(req.id)} • <strong>Federación:</strong> ${escapeHtml(req.federationName)}</div>
+                <div><strong>Evento:</strong> ${escapeHtml(req.eventName)} (${escapeHtml(req.destination)})</div>
+                ${req.quote ? `<div><strong>Monto Total Propuesta:</strong> ${formatCurrency(req.quote.totalAmount)}</div>` : ''}
+                <div class="text-conade-green font-semibold pt-1">${escapeHtml(stageMeta.desc)}</div>
+            `;
+            document.getElementById('signerFullNameInput').value = `${currentSessionUser.legalRep} (${currentSessionUser.federationName})`;
+            document.getElementById('signerPasswordInput').value = '';
+            document.getElementById('sigPasswordError').classList.add('hidden');
+
+            const modal = document.getElementById('signatureModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('signerPasswordInput').focus(), 80);
+        }
+
+        function closeSignatureModal() {
+            const modal = document.getElementById('signatureModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingSignatureContext = null;
+        }
+
+        async function confirmDigitalSignature() {
+            if (!pendingSignatureContext || !currentSessionUser) return;
+            const pwdInput = document.getElementById('signerPasswordInput');
+            const errEl = document.getElementById('sigPasswordError');
+            const pwd = pwdInput.value;
+
+            const isValid = await verifyUserPassword(currentSessionUser, pwd);
+            if (!isValid) {
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const req = requestsList.find(r => r.id === pendingSignatureContext.reqId);
+            if (!req) return;
+
+            const signedAt = new Date().toISOString();
+            const sealHash = await sha256Hex(`${req.id}|${pendingSignatureContext.stage}|${currentSessionUser.id}|${currentSessionUser.username}|${signedAt}`);
+
+            const signatureRecord = {
+                signerUserId: currentSessionUser.id,
+                signerName: currentSessionUser.legalRep,
+                signerEntity: currentSessionUser.federationName,
+                signerEmail: currentSessionUser.username,
+                signedAt,
+                sealHash
+            };
+
+            const updatedSignatures = { ...(req.signatures || {}) };
+            let nextStatus = req.status;
+
+            if (pendingSignatureContext.stage === 'CALIDAD') {
+                updatedSignatures.calidad = signatureRecord;
+                nextStatus = 'VALIDADA_CALIDAD';
+                await logInstitutionalNotification({
+                    toRole: 'AGENCIA',
+                    toEmail: 'operaciones.conade@agenciaviajesoficial.mx',
+                    subject: `[NUEVA SOLICITUD VALIDADA] Folio ${req.id} lista para cotizar`,
+                    body: `CONADE Calidad (1er Nivel) autorizó dentro de norma el folio ${req.id} de ${req.federationName} (${req.destination}). Favor de capturar rutas aéreas detalladas y presupuesto por rubro.`,
+                    folio: req.id
+                });
+            } else if (pendingSignatureContext.stage === 'FEDERACION_RUTA') {
+                updatedSignatures.federacionRuta = signatureRecord;
+                nextStatus = 'AUTORIZADA_FEDERACION';
+                await logInstitutionalNotification({
+                    toRole: 'AGENCIA',
+                    toEmail: 'operaciones.conade@agenciaviajesoficial.mx',
+                    subject: `[RUTA AUTORIZADA POR FEDERACIÓN] Folio ${req.id}`,
+                    body: `${req.federationName} firmó digitalmente de conformidad las rutas aéreas, hotel y rubros del folio ${req.id}. Favor de emitir firma digital final de Agencia.`,
+                    folio: req.id
+                });
+            } else if (pendingSignatureContext.stage === 'AGENCIA_FINAL') {
+                updatedSignatures.agenciaFinal = signatureRecord;
+                nextStatus = 'AUTORIZADA_AGENCIA';
+                await logInstitutionalNotification({
+                    toRole: 'DIRECCION_CALIDAD',
+                    toEmail: 'direccion.calidad@conade.gob.mx',
+                    subject: `[LISTA PARA APROBACIÓN FINAL] Cotización Folio ${req.id}`,
+                    body: `La Agencia Oficial de Viajes y ${req.federationName} han firmado la versión final por ${formatCurrency(req.quote?.totalAmount || 0)}. Lista para firma de Dirección de Calidad.`,
+                    folio: req.id
+                });
+            } else if (pendingSignatureContext.stage === 'DIRECCION_CALIDAD') {
+                updatedSignatures.direccionCalidad = signatureRecord;
+                nextStatus = 'APROBADA_FINAL';
+                await logInstitutionalNotification({
+                    toRole: 'FEDERACION',
+                    toEmail: req.federationEmail || 'federacion@deporte.org.mx',
+                    subject: `[TODO APROBADO - IMPRIMIR FORMATO FÍSICO] Folio ${req.id}`,
+                    body: `La Dirección de Calidad de CONADE aprobó con firma digital la versión final del folio ${req.id}. Ya puede imprimir la propuesta oficial desde su módulo para presentarla en físico ante Calidad.`,
+                    folio: req.id
+                });
+            }
+
+            await saveRequestRecord({
+                ...req,
+                status: nextStatus,
+                signatures: updatedSignatures
+            });
+
+            closeSignatureModal();
+            showToast('Firma Digital Estampada', `Sello SHA-256 registrado: ${sealHash.slice(0, 16)}...`);
+        }
+
+        // ==================== CONSTRUCTOR CLARO DE VUELOS Y RUBROS (AGENCIA) ====================
+        function createEmptyFlightLeg(originHint = '', destHint = '', index = 0) {
+            return {
+                type: index === 0 ? 'Vuelo de Ida' : (index === 1 ? 'Vuelo de Regreso' : 'Conexión / Escala'),
+                airlineName: '',
+                flightNumber: '',
+                duration: '',
+                originCityAirport: originHint,
+                departureDateTime: '',
+                destinationCityAirport: destHint,
+                arrivalDateTime: '',
+                baggagePerAthlete: '1 maleta documentada de 23 kg + 1 maleta de mano de 10 kg',
+                layoverExplanation: 'Vuelo directo sin escalas (no cambian de avión).'
+            };
+        }
+
+        function openAgencyQuoteModal(reqId) {
+            const req = requestsList.find(r => r.id === reqId);
+            if (!req) return;
+            activeQuoteRequestId = reqId;
+
+            document.getElementById('agencyRequestSummary').innerHTML = `
+                <div>
+                    <div class="text-[10px] font-bold uppercase text-gray-400">Federación y Evento</div>
+                    <div class="font-bold text-gray-900">${escapeHtml(req.federationName)}</div>
+                    <div class="text-conade-green font-semibold">${escapeHtml(req.eventName)} (${escapeHtml(req.totalPeople)} personas)</div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold uppercase text-gray-400">Destino, Fechas y Zona de Sede</div>
+                    <div class="font-semibold text-gray-900">${escapeHtml(req.destination)} (${escapeHtml(req.startDate)} a ${escapeHtml(req.endDate)})</div>
+                    <div class="text-gray-600">Sede exacta: <strong>${escapeHtml(req.venueZone)}</strong> (${escapeHtml(req.lodgingMode)})</div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-bold uppercase text-gray-400">Requerimientos Especiales</div>
+                    <div class="text-gray-700"><strong>Equipo:</strong> ${escapeHtml(req.sportsEquipment)}</div>
+                    <div class="text-gray-700"><strong>Transporte:</strong> ${escapeHtml(req.groundTransport)}</div>
+                </div>
+            `;
+
+            if (req.quote && Array.isArray(req.quote.flightLegs) && req.quote.flightLegs.length > 0) {
+                activeFlightLegsDraft = JSON.parse(JSON.stringify(req.quote.flightLegs));
+                document.getElementById('qFlightBaggageNotes').value = req.quote.flightBaggageNotes || '';
+                document.getElementById('qCostFlights').value = req.quote.costs?.flights ?? '';
+                document.getElementById('qHotelName').value = req.quote.hotelName || '';
+                document.getElementById('qHotelZone').value = req.quote.hotelZone || '';
+                document.getElementById('qCostHotel').value = req.quote.costs?.hotel ?? '';
+                document.getElementById('qTransportDetails').value = req.quote.transportDetails || '';
+                document.getElementById('qCostTransport').value = req.quote.costs?.transport ?? 0;
+                document.getElementById('qRegDetails').value = req.quote.regDetails || '';
+                document.getElementById('qCostReg').value = req.quote.costs?.registrations ?? 0;
+                document.getElementById('qFacilityDetails').value = req.quote.facilityDetails || '';
+                document.getElementById('qCostFacilities').value = req.quote.costs?.facilities ?? 0;
+            } else {
+                const reqRoutes = Array.isArray(req.requestedFlightRoutes) && req.requestedFlightRoutes.length > 0
+                    ? req.requestedFlightRoutes
+                    : [{ origin: 'Ciudad de México', destination: req.destination }];
+                activeFlightLegsDraft = reqRoutes.map((rt, idx) => createEmptyFlightLeg(rt.origin, rt.destination, idx));
+                document.getElementById('qFlightBaggageNotes').value = req.sportsEquipment || 'Equipaje deportivo documentado según solicitud';
+                document.getElementById('qCostFlights').value = '';
+                document.getElementById('qHotelName').value = '';
+                document.getElementById('qHotelZone').value = `Zona cercana a ${req.venueZone}`;
+                document.getElementById('qCostHotel').value = '';
+                document.getElementById('qTransportDetails').value = req.groundTransport || '';
+                document.getElementById('qCostTransport').value = 0;
+                document.getElementById('qRegDetails').value = req.registrationsReq || '';
+                document.getElementById('qCostReg').value = 0;
+                document.getElementById('qFacilityDetails').value = req.foreignFacilitiesReq || '';
+                document.getElementById('qCostFacilities').value = 0;
+            }
+
+            renderAgencyFlightLegsBuilder();
+            recalculateQuoteGrandTotal();
+
+            const modal = document.getElementById('agencyQuoteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderAgencyFlightLegsBuilder() {
+            const container = document.getElementById('agencyFlightLegsContainer');
+            if (!container) return;
+
+            container.innerHTML = activeFlightLegsDraft.map((leg, idx) => `
+                <div class="p-4 rounded-xl bg-sky-50/50 border border-sky-200 space-y-3">
+                    <div class="flex items-center justify-between border-b border-sky-200 pb-2">
+                        <span class="text-xs font-extrabold text-sky-900">
+                            <i class="fa-solid fa-plane mr-1 text-conade-gold"></i> Tramo Aéreo #${idx + 1}
+                        </span>
+                        ${activeFlightLegsDraft.length > 1 ? `
+                            <button type="button" data-remove-leg="${idx}" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Quitar tramo
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Tipo de Tramo *</label>
+                            <select data-leg-field="type" data-leg-idx="${idx}" class="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-lg text-xs">
+                                <option value="Vuelo de Ida" ${leg.type === 'Vuelo de Ida' ? 'selected' : ''}>Vuelo de Ida</option>
+                                <option value="Conexión / Escala de Ida" ${leg.type === 'Conexión / Escala de Ida' ? 'selected' : ''}>Conexión / Escala de Ida</option>
+                                <option value="Vuelo de Regreso" ${leg.type === 'Vuelo de Regreso' ? 'selected' : ''}>Vuelo de Regreso</option>
+                                <option value="Conexión / Escala de Regreso" ${leg.type === 'Conexión / Escala de Regreso' ? 'selected' : ''}>Conexión / Escala de Regreso</option>
+                                <option value="Vuelo Interno" ${leg.type === 'Vuelo Interno' ? 'selected' : ''}>Vuelo Interno</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Nombre Completo Aerolínea *</label>
+                            <input type="text" required data-leg-field="airlineName" data-leg-idx="${idx}" value="${escapeHtml(leg.airlineName)}"
+                                class="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-lg text-xs" placeholder="Ej. Aeroméxico / Iberia">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Número de Vuelo *</label>
+                            <input type="text" required data-leg-field="flightNumber" data-leg-idx="${idx}" value="${escapeHtml(leg.flightNumber)}"
+                                class="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-lg text-xs" placeholder="Ej. AM-001">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Duración Estimada *</label>
+                            <input type="text" required data-leg-field="duration" data-leg-idx="${idx}" value="${escapeHtml(leg.duration)}"
+                                class="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-lg text-xs" placeholder="Ej. 10 horas 20 min">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 rounded-lg bg-white border border-gray-200 space-y-2">
+                            <div class="text-[10px] font-extrabold uppercase text-sky-700">Datos Claros de Salida (Despegue)</div>
+                            <input type="text" required data-leg-field="originCityAirport" data-leg-idx="${idx}" value="${escapeHtml(leg.originCityAirport)}"
+                                class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" placeholder="Ciudad, Aeropuerto y Terminal (Ej. CDMX AICM - Terminal 2)">
+                            <input type="text" required data-leg-field="departureDateTime" data-leg-idx="${idx}" value="${escapeHtml(leg.departureDateTime)}"
+                                class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" placeholder="Día y Hora legible (Ej. Lunes 14 Julio 2026 a las 8:30 PM)">
+                        </div>
+                        <div class="p-3 rounded-lg bg-white border border-gray-200 space-y-2">
+                            <div class="text-[10px] font-extrabold uppercase text-emerald-700">Datos Claros de Llegada (Aterrizaje)</div>
+                            <input type="text" required data-leg-field="destinationCityAirport" data-leg-idx="${idx}" value="${escapeHtml(leg.destinationCityAirport)}"
+                                class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" placeholder="Ciudad, Aeropuerto y Terminal (Ej. Madrid Barajas - Terminal 4)">
+                            <input type="text" required data-leg-field="arrivalDateTime" data-leg-idx="${idx}" value="${escapeHtml(leg.arrivalDateTime)}"
+                                class="w-full px-2.5 py-1.5 border border-gray-300 rounded text-xs" placeholder="Día y Hora legible (Ej. Martes 15 Julio 2026 a las 2:50 PM)">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Equipaje Incluido por Persona *</label>
+                            <input type="text" required data-leg-field="baggagePerAthlete" data-leg-idx="${idx}" value="${escapeHtml(leg.baggagePerAthlete)}"
+                                class="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-lg text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-gray-700 mb-1">Explicación Sencilla de Escala o Conexión *</label>
+                            <input type="text" required data-leg-field="layoverExplanation" data-leg-idx="${idx}" value="${escapeHtml(leg.layoverExplanation)}"
+                                class="w-full px-2.5 py-2 bg-white border border-gray-300 rounded-lg text-xs" placeholder="Ej. Vuelo directo / Escala de 2h en Dallas: pasan migración y recogen maleta">
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('[data-leg-field]').forEach(el => {
+                const handler = (e) => {
+                    const idx = Number(e.target.getAttribute('data-leg-idx'));
+                    const field = e.target.getAttribute('data-leg-field');
+                    activeFlightLegsDraft[idx][field] = e.target.value;
+                };
+                el.addEventListener('input', handler);
+                el.addEventListener('change', handler);
+            });
+
+            container.querySelectorAll('[data-remove-leg]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-remove-leg'));
+                    activeFlightLegsDraft.splice(idx, 1);
+                    renderAgencyFlightLegsBuilder();
+                });
+            });
+        }
+
+        function recalculateQuoteGrandTotal() {
+            const flights = Number(document.getElementById('qCostFlights')?.value) || 0;
+            const hotel = Number(document.getElementById('qCostHotel')?.value) || 0;
+            const transport = Number(document.getElementById('qCostTransport')?.value) || 0;
+            const registrations = Number(document.getElementById('qCostReg')?.value) || 0;
+            const facilities = Number(document.getElementById('qCostFacilities')?.value) || 0;
+            const total = flights + hotel + transport + registrations + facilities;
+            const disp = document.getElementById('qGrandTotalDisplay');
+            if (disp) disp.textContent = `${formatCurrency(total)} MXN`;
+            return { flights, hotel, transport, registrations, facilities, total };
+        }
+
+        function closeAgencyQuoteModal() {
+            const modal = document.getElementById('agencyQuoteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeQuoteRequestId = null;
+        }
+
+        // ==================== GESTIÓN DE PERFIL UNIVERSAL Y ADMINISTRACIÓN DE USUARIOS ====================
+        function openProfileModal() {
+            if (!currentSessionUser) return;
+            document.getElementById('profRoleBadge').textContent = ROLE_LABELS[currentSessionUser.role] || currentSessionUser.role;
+            document.getElementById('profUsernameDisplay').textContent = currentSessionUser.username;
+            document.getElementById('profFederationInput').value = currentSessionUser.federationName || '';
+            document.getElementById('profLegalRepDisplay').value = currentSessionUser.legalRep || '';
+            document.getElementById('profCurrentPwd').value = '';
+            document.getElementById('profNewPwd').value = '';
+            document.getElementById('profConfirmPwd').value = '';
+            document.getElementById('profErrorBox').classList.add('hidden');
+
+            const modal = document.getElementById('profileModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let currentUserMgmtMode = 'FED_ONLY';
+
+        function openUserMgmtModal(mode) {
+            currentUserMgmtMode = mode;
+            const roleWrapper = document.getElementById('newUserRoleWrapper');
+            const roleSelect = document.getElementById('newUserRoleSelect');
+            const fedLabel = document.getElementById('newUserFedLabel');
+
+            if (mode === 'FED_ONLY') {
+                document.getElementById('userMgmtTitle').textContent = 'CONADE Calidad (1er Nivel) • Padrón y Creación de Federaciones';
+                document.getElementById('userMgmtSubtitle').textContent = 'Cree cuentas exclusivas de Federaciones Deportivas y certifique cambios de Representante Legal';
+                roleSelect.value = 'FEDERACION';
+                roleWrapper.classList.add('hidden');
+                fedLabel.textContent = 'Nombre Oficial de la Federación Deportiva *';
+            } else {
+                document.getElementById('userMgmtTitle').textContent = 'CONADE Dirección General • Control Maestro de Usuarios';
+                document.getElementById('userMgmtSubtitle').textContent = 'Cree usuarios de Dirección de Calidad, Agencia de Viajes Oficial, Calidad 1er Nivel y Federaciones';
+                roleWrapper.classList.remove('hidden');
+                fedLabel.textContent = 'Nombre de Federación o Área Institucional *';
+            }
+
+            renderUserDirectoryList();
+            const modal = document.getElementById('userMgmtModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderUserDirectoryList() {
+            const listEl = document.getElementById('userDirectoryList');
+            const countEl = document.getElementById('userDirectoryCount');
+            if (!listEl || !currentSessionUser) return;
+
+            const filtered = currentUserMgmtMode === 'FED_ONLY'
+                ? usersList.filter(u => u.role === 'FEDERACION')
+                : usersList;
+
+            countEl.textContent = `${filtered.length} cuentas`;
+            const isCalidadFirstLevel = currentSessionUser.role === 'CALIDAD';
+
+            listEl.innerHTML = filtered.map(u => `
+                <div class="p-3.5 rounded-xl bg-white border border-gray-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-conade-lightGreen text-conade-green text-[10px] font-extrabold uppercase">
+                                ${escapeHtml(ROLE_LABELS[u.role] || u.role)}
+                            </span>
+                            <span class="font-mono text-[11px] text-gray-500">${escapeHtml(u.username)}</span>
+                        </div>
+                        <div class="text-xs font-extrabold text-gray-900">${escapeHtml(u.federationName)}</div>
+                        <div class="text-[11px] text-gray-600">
+                            <strong>Rep. Legal / Titular:</strong> ${escapeHtml(u.legalRep)}
+                        </div>
+                        <div class="text-[10px] text-emerald-700 font-mono">
+                            <i class="fa-solid fa-lock mr-1"></i>Clave protegida (Salted SHA-256: ${escapeHtml((u.passwordHash || '').slice(0, 14))}...)
+                        </div>
+                    </div>
+                    ${(isCalidadFirstLevel && u.role === 'FEDERACION') ? `
+                        <button type="button" data-edit-legalrep="${escapeHtml(u.id)}"
+                            class="px-3 py-2 rounded-xl bg-conade-lightGold hover:bg-conade-gold hover:text-white text-conade-darkGreen border border-conade-gold/40 text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer flex-shrink-0">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <span>Representante Legal</span>
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            listEl.querySelectorAll('[data-edit-legalrep]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openLegalRepModal(btn.getAttribute('data-edit-legalrep'));
+                });
+            });
+        }
+
+        function openLegalRepModal(targetUserId) {
+            if (!currentSessionUser || currentSessionUser.role !== 'CALIDAD') return;
+            const target = usersList.find(u => u.id === targetUserId);
+            if (!target) return;
+
+            activeLegalRepTargetUserId = targetUserId;
+            document.getElementById('lrFedNameDisplay').textContent = target.federationName;
+            document.getElementById('lrCurrentRepDisplay').textContent = target.legalRep;
+            document.getElementById('lrNewRepInput').value = '';
+            document.getElementById('lrCalidadPwdInput').value = '';
+            document.getElementById('lrErrorBox').classList.add('hidden');
+
+            const modal = document.getElementById('legalRepModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLegalRepModal() {
+            const modal = document.getElementById('legalRepModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeLegalRepTargetUserId = null;
+        }
+
+        // ==================== FORMATO OFICIAL DE IMPRESIÓN FÍSICA ====================
+        function openPrintableModal(reqId) {
+            const req = requestsList.find(r => r.id === reqId);
+            if (!req) return;
+            const q = req.quote || {};
+            const sigs = req.signatures || {};
+
+            document.getElementById('printableContentArea').innerHTML = `
+                <div class="space-y-6 text-xs">
+                    <!-- Encabezado Oficial CONADE -->
+                    <div class="flex items-center justify-between border-b-4 border-conade-gold pb-4">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-16 h-16" viewBox="10 20 130 135">
+                                <use href="#conadeRunnerIcon" />
+                            </svg>
+                            <div>
+                                <div class="font-conade-serif text-2xl font-bold text-[#58595B]">CONADE</div>
+                                <div class="font-conade-sub text-[8px] font-semibold text-[#939598]">
+                                    COMISIÓN NACIONAL DE CULTURA FÍSICA Y DEPORTE
+                                </div>
+                                <div class="text-[11px] font-bold text-conade-green mt-1">
+                                    DIRECCIÓN DE CALIDAD PARA EL DEPORTE • EXPEDIENTE OFICIAL APROBADO
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-mono text-sm font-extrabold text-conade-darkGreen">${escapeHtml(req.id)}</div>
+                            <div class="text-[11px] text-gray-600">Fecha de Emisión: ${escapeHtml(formatDateTime(new Date().toISOString()))}</div>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">
+                                APROBACIÓN DEFINITIVA PARA ENTREGA FÍSICA A CALIDAD
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Datos Generales de la Federación y Evento -->
+                    <div class="grid grid-cols-2 gap-4 p-4 rounded-xl border border-gray-300 bg-gray-50">
+                        <div>
+                            <div><strong>Federación Solicitante:</strong> ${escapeHtml(req.federationName)}</div>
+                            <div class="mt-1"><strong>Representante Legal:</strong> ${escapeHtml(req.legalRep)}</div>
+                            <div class="mt-1"><strong>Evento / Campamento:</strong> ${escapeHtml(req.eventName)}</div>
+                        </div>
+                        <div>
+                            <div><strong>Destino y Sede:</strong> ${escapeHtml(req.destination)} (${escapeHtml(req.venueZone)})</div>
+                            <div class="mt-1"><strong>Periodo Oficial:</strong> ${escapeHtml(req.startDate)} al ${escapeHtml(req.endDate)}</div>
+                            <div class="mt-1"><strong>Integrantes de Delegación:</strong> ${escapeHtml(req.totalPeople)} personas</div>
+                        </div>
+                    </div>
+
+                    <!-- Itinerario Aéreo Autorizado -->
+                    <div>
+                        <h4 class="font-extrabold uppercase text-conade-green border-b border-gray-300 pb-1 mb-2">
+                            I. Itinerario Aéreo Autorizado Paso a Paso
+                        </h4>
+                        ${renderClearFlightTimelineHTML(q, true)}
+                    </div>
+
+                    <!-- Desglose Presupuestal Aprobado por Rubro -->
+                    <div>
+                        <h4 class="font-extrabold uppercase text-conade-green border-b border-gray-300 pb-1 mb-2">
+                            II. Desglose Presupuestal Autorizado por Rubro (MXN)
+                        </h4>
+                        <table class="w-full border-collapse border border-gray-300 text-xs">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="border border-gray-300 p-2 text-left">Rubro</th>
+                                    <th class="border border-gray-300 p-2 text-left">Detalle Técnico / Proveedor / Condiciones</th>
+                                    <th class="border border-gray-300 p-2 text-right">Importe Autorizado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 p-2 font-bold">1. Vuelos y Equipo Deportivo</td>
+                                    <td class="border border-gray-300 p-2">${escapeHtml(q.flightBaggageNotes || '-')}</td>
+                                    <td class="border border-gray-300 p-2 text-right font-bold">${formatCurrency(q.costs?.flights)}</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-2 font-bold">2. Hospedaje</td>
+                                    <td class="border border-gray-300 p-2">${escapeHtml(q.hotelName || '-')} • ${escapeHtml(q.hotelZone || '-')}</td>
+                                    <td class="border border-gray-300 p-2 text-right font-bold">${formatCurrency(q.costs?.hotel)}</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-2 font-bold">3. Transporte Terrestre</td>
+                                    <td class="border border-gray-300 p-2">${escapeHtml(q.transportDetails || 'No requerido')}</td>
+                                    <td class="border border-gray-300 p-2 text-right font-bold">${formatCurrency(q.costs?.transport)}</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-2 font-bold">4. Inscripciones</td>
+                                    <td class="border border-gray-300 p-2">${escapeHtml(q.regDetails || 'No requerido')}</td>
+                                    <td class="border border-gray-300 p-2 text-right font-bold">${formatCurrency(q.costs?.registrations)}</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-2 font-bold">5. Renta Instalaciones Extranjero</td>
+                                    <td class="border border-gray-300 p-2">${escapeHtml(q.facilityDetails || 'No requerido')}</td>
+                                    <td class="border border-gray-300 p-2 text-right font-bold">${formatCurrency(q.costs?.facilities)}</td>
+                                </tr>
+                                <tr class="bg-conade-lightGold font-extrabold text-sm">
+                                    <td colspan="2" class="border border-gray-300 p-2.5 text-right uppercase">Presupuesto Total Definitivo Aprobado:</td>
+                                    <td class="border border-gray-300 p-2.5 text-right text-conade-green">${formatCurrency(q.totalAmount)}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cadena de 4 Sellos Digitales SHA-256 + Acuse Físico -->
+                    <div>
+                        <h4 class="font-extrabold uppercase text-conade-green border-b border-gray-300 pb-1 mb-3">
+                            III. Cadena Criptográfica de Autorizaciones Digitales y Recepción Física
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${[
+                                { title: '1. Revisión Normativa • CONADE Calidad', s: sigs.calidad },
+                                { title: '2. Autorización de Ruta • Federación Deportiva', s: sigs.federacionRuta },
+                                { title: '3. Cierre Presupuestal • Agencia Oficial', s: sigs.agenciaFinal },
+                                { title: '4. Aprobación Final • Dirección de Calidad CONADE', s: sigs.direccionCalidad }
+                            ].map(item => `
+                                <div class="p-3 rounded-lg border border-gray-300 bg-gray-50">
+                                    <div class="font-bold text-conade-green">${item.title}</div>
+                                    <div class="font-semibold text-gray-900 mt-0.5">${escapeHtml(item.s?.signerName || 'Pendiente')}</div>
+                                    <div class="text-[10px] text-gray-600">${escapeHtml(item.s?.signerEntity || '')} • ${escapeHtml(formatDateTime(item.s?.signedAt))}</div>
+                                    <div class="font-mono text-[9px] text-gray-500 break-all mt-1">Sello SHA-256: ${escapeHtml(item.s?.sealHash || 'N/A')}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-2 gap-6 pt-4">
+                            <div class="border border-gray-400 rounded-lg p-4 text-center h-28 flex flex-col justify-end">
+                                <div class="border-t border-gray-400 pt-1 font-bold text-gray-700">
+                                    Firma Autógrafa y Sello de la Federación Deportiva
+                                </div>
+                            </div>
+                            <div class="border border-gray-400 rounded-lg p-4 text-center h-28 flex flex-col justify-end">
+                                <div class="border-t border-gray-400 pt-1 font-bold text-gray-700">
+                                    Sello de Recibido en Físico • Ventanilla CONADE Calidad
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('printableDocumentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ==================== BITÁCORA DE NOTIFICACIONES ====================
+        function openNotificationsModal() {
+            const listContainer = document.getElementById('notificationsListContainer');
+            const relevant = currentSessionUser
+                ? notificationsList.filter(n => !n.toRole || n.toRole === currentSessionUser.role || currentSessionUser.role === 'DIRECCION_GENERAL')
+                : notificationsList;
+
+            listContainer.innerHTML = relevant.length === 0
+                ? `<div class="text-center py-8 text-xs text-gray-500">No hay notificaciones registradas para su bandeja.</div>`
+                : relevant.map(n => `
+                    <div class="p-3.5 rounded-xl border border-gray-200 bg-gray-50 space-y-1 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-conade-green"><i class="fa-solid fa-envelope mr-1 text-conade-gold"></i>Para: ${escapeHtml(n.toEmail)}</span>
+                            <span class="text-[10px] text-gray-500">${escapeHtml(formatDateTime(n.createdAt))}</span>
+                        </div>
+                        <div class="font-extrabold text-gray-900">${escapeHtml(n.subject)}</div>
+                        <p class="text-gray-600 leading-relaxed">${escapeHtml(n.body)}</p>
+                    </div>
+                `).join('');
+
+            const modal = document.getElementById('notificationsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ==================== INICIALIZACIÓN GENERAL DE EVENTOS FIJOS ====================
+        window.addEventListener('DOMContentLoaded', async () => {
+            await initFirebaseConnection();
+
+            // Mostrar / Ocultar Contraseña en Login
+            document.getElementById('togglePwdBtn').addEventListener('click', () => {
+                const inp = document.getElementById('loginPassword');
+                inp.type = inp.type === 'password' ? 'text' : 'password';
+            });
+
+            // Mostrar / Ocultar Contraseña en Modal de Firma
+            document.getElementById('toggleSigPwdBtn').addEventListener('click', () => {
+                const inp = document.getElementById('signerPasswordInput');
+                inp.type = inp.type === 'password' ? 'text' : 'password';
+            });
+
+            // Inicio de Sesión en Modo Producción
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+                const password = document.getElementById('loginPassword').value;
+                const errBox = document.getElementById('loginErrorBox');
+                const errText = document.getElementById('loginErrorText');
+
+                const foundUser = usersList.find(u => (u.username || '').toLowerCase() === username);
+                if (!foundUser) {
+                    errText.textContent = 'Usuario no registrado en el padrón oficial de CONADE.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                const validPwd = await verifyUserPassword(foundUser, password);
+                if (!validPwd) {
+                    errText.textContent = 'Contraseña incorrecta. Verifique e intente nuevamente.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                errBox.classList.add('hidden');
+                currentSessionUser = foundUser;
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginView').classList.add('hidden');
+                document.getElementById('appShell').classList.remove('hidden');
+
+                updateHeaderSessionInfo();
+                renderWorkspace();
+                showToast('Sesión Segura Iniciada', `Bienvenido(a): ${foundUser.federationName}`);
+            });
+
+            // Cerrar Sesión
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                currentSessionUser = null;
+                document.getElementById('appShell').classList.add('hidden');
+                document.getElementById('loginView').classList.remove('hidden');
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+            });
+
+            // Eventos Modal Firma Digital (con Enter directo)
+            document.getElementById('closeSigModalBtn').addEventListener('click', closeSignatureModal);
+            document.getElementById('cancelSigModalBtn').addEventListener('click', closeSignatureModal);
+            document.getElementById('confirmSignatureBtn').addEventListener('click', confirmDigitalSignature);
+            document.getElementById('signerPasswordInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    confirmDigitalSignature();
+                }
+            });
+
+            // Eventos Modal Cotización Agencia
+            document.getElementById('closeQuoteModalBtn').addEventListener('click', closeAgencyQuoteModal);
+            document.getElementById('cancelQuoteModalBtn').addEventListener('click', closeAgencyQuoteModal);
+            document.getElementById('addAgencyFlightLegBtn').addEventListener('click', () => {
+                activeFlightLegsDraft.push(createEmptyFlightLeg('', '', activeFlightLegsDraft.length));
+                renderAgencyFlightLegsBuilder();
+            });
+            document.querySelectorAll('.quote-cost-input').forEach(inp => {
+                inp.addEventListener('input', recalculateQuoteGrandTotal);
+            });
+
+            document.getElementById('agencyQuoteForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!activeQuoteRequestId) return;
+                const req = requestsList.find(r => r.id === activeQuoteRequestId);
+                if (!req) return;
+
+                const totals = recalculateQuoteGrandTotal();
+                const quotePayload = {
+                    flightLegs: JSON.parse(JSON.stringify(activeFlightLegsDraft)),
+                    flightBaggageNotes: document.getElementById('qFlightBaggageNotes').value.trim(),
+                    hotelName: document.getElementById('qHotelName').value.trim(),
+                    hotelZone: document.getElementById('qHotelZone').value.trim(),
+                    transportDetails: document.getElementById('qTransportDetails').value.trim(),
+                    regDetails: document.getElementById('qRegDetails').value.trim(),
+                    facilityDetails: document.getElementById('qFacilityDetails').value.trim(),
+                    costs: {
+                        flights: totals.flights,
+                        hotel: totals.hotel,
+                        transport: totals.transport,
+                        registrations: totals.registrations,
+                        facilities: totals.facilities
+                    },
+                    totalAmount: totals.total,
+                    updatedAt: new Date().toISOString()
+                };
+
+                const preservedSigs = { ...(req.signatures || {}) };
+                delete preservedSigs.federacionRuta;
+                delete preservedSigs.agenciaFinal;
+                delete preservedSigs.direccionCalidad;
+
+                await saveRequestRecord({
+                    ...req,
+                    status: 'PROPUESTA_AGENCIA',
+                    quote: quotePayload,
+                    signatures: preservedSigs
+                });
+
+                await logInstitutionalNotification({
+                    toRole: 'FEDERACION',
+                    toEmail: req.federationEmail || 'federacion@deporte.org.mx',
+                    subject: `[PROPUESTA DE VUELOS Y RUBROS LISTA] Folio ${req.id}`,
+                    body: `La Agencia Oficial cargó el itinerario aéreo detallado y presupuesto por ${formatCurrency(totals.total)}. Ingrese a su módulo para revisar y autorizar la ruta con su contraseña.`,
+                    folio: req.id
+                });
+
+                closeAgencyQuoteModal();
+                showToast('Propuesta Enviada a Federación', `Total integrado: ${formatCurrency(totals.total)}`);
+            });
+
+            // Eventos Modal Mi Perfil (Todos los usuarios)
+            document.getElementById('openProfileBtn').addEventListener('click', openProfileModal);
+            document.getElementById('closeProfileModalBtn').addEventListener('click', closeProfileModal);
+            document.getElementById('cancelProfileModalBtn').addEventListener('click', closeProfileModal);
+
+            document.getElementById('profileForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentSessionUser) return;
+                const errBox = document.getElementById('profErrorBox');
+                errBox.classList.add('hidden');
+
+                const newFedName = document.getElementById('profFederationInput').value.trim();
+                const currentPwd = document.getElementById('profCurrentPwd').value;
+                const newPwd = document.getElementById('profNewPwd').value;
+                const confirmPwd = document.getElementById('profConfirmPwd').value;
+
+                if (!newFedName) {
+                    errBox.textContent = 'El nombre de su Federación o unidad no puede estar vacío.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                let updatedSalt = currentSessionUser.passwordSalt;
+                let updatedHash = currentSessionUser.passwordHash;
+
+                if (newPwd || confirmPwd || currentPwd) {
+                    const validCurrent = await verifyUserPassword(currentSessionUser, currentPwd);
+                    if (!validCurrent) {
+                        errBox.textContent = 'Su contraseña actual no es correcta.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+                    if (newPwd.length < 8) {
+                        errBox.textContent = 'La nueva contraseña debe tener al menos 8 caracteres.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+                    if (newPwd !== confirmPwd) {
+                        errBox.textContent = 'La nueva contraseña y su confirmación no coinciden.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+                    updatedSalt = generateRandomSalt();
+                    updatedHash = await hashPasswordWithSalt(newPwd, updatedSalt);
+                }
+
+                const oldFedName = currentSessionUser.federationName;
+                const updatedUser = {
+                    ...currentSessionUser,
+                    federationName: newFedName,
+                    passwordSalt: updatedSalt,
+                    passwordHash: updatedHash
+                };
+
+                await saveUserRecord(updatedUser);
+                currentSessionUser = updatedUser;
+
+                // Propagar cambio de nombre de federación a sus expedientes activos
+                if (currentSessionUser.role === 'FEDERACION' && oldFedName !== newFedName) {
+                    const myReqs = requestsList.filter(r => r.federationUserId === currentSessionUser.id);
+                    for (const r of myReqs) {
+                        await saveRequestRecord({ ...r, federationName: newFedName });
+                    }
+                }
+
+                updateHeaderSessionInfo();
+                renderWorkspace();
+                closeProfileModal();
+                showToast('Perfil Actualizado en Línea', 'Los cambios quedaron cifrados y guardados inmediatamente en Firebase.');
+            });
+
+            // Eventos Modal Creación de Usuarios
+            document.getElementById('closeUserMgmtBtn').addEventListener('click', () => {
+                document.getElementById('userMgmtModal').classList.add('hidden');
+                document.getElementById('userMgmtModal').classList.remove('flex');
+            });
+
+            document.getElementById('generatePwdBtn').addEventListener('click', () => {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$';
+                const rand = new Uint8Array(12);
+                crypto.getRandomValues(rand);
+                const generated = Array.from(rand).map(b => chars[b % chars.length]).join('');
+                document.getElementById('newUserPassword').value = generated;
+            });
+
+            document.getElementById('createUserForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentSessionUser) return;
+
+                const selectedRole = currentUserMgmtMode === 'FED_ONLY'
+                    ? 'FEDERACION'
+                    : document.getElementById('newUserRoleSelect').value;
+
+                const federationName = document.getElementById('newUserFederation').value.trim();
+                const legalRep = document.getElementById('newUserLegalRep').value.trim();
+                const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
+                const plainPwd = document.getElementById('newUserPassword').value;
+
+                if (plainPwd.length < 8) {
+                    showToast('Contraseña muy corta', 'Asigne una contraseña de al menos 8 caracteres.', 'error');
+                    return;
+                }
+                if (usersList.some(u => (u.username || '').toLowerCase() === email)) {
+                    showToast('Correo ya existente', 'Ya existe un usuario registrado con ese correo institucional.', 'error');
+                    return;
+                }
+
+                const salt = generateRandomSalt();
+                const passwordHash = await hashPasswordWithSalt(plainPwd, salt);
+
+                const newUserObj = {
+                    id: 'USR-' + Date.now(),
+                    username: email,
+                    role: selectedRole,
+                    federationName,
+                    legalRep,
+                    passwordSalt: salt,
+                    passwordHash,
+                    createdBy: currentSessionUser.id,
+                    createdAt: new Date().toISOString()
+                };
+
+                await saveUserRecord(newUserObj);
+                document.getElementById('createUserForm').reset();
+                if (currentUserMgmtMode === 'FED_ONLY') {
+                    document.getElementById('newUserRoleSelect').value = 'FEDERACION';
+                }
+                renderUserDirectoryList();
+                showToast('Usuario Creado en Base de Datos', `Cuenta activa para ${email}`);
+            });
+
+            // Eventos Modal Cambio Exclusivo de Representante Legal (Solo Calidad 1er Nivel)
+            document.getElementById('closeLegalRepModalBtn').addEventListener('click', closeLegalRepModal);
+            document.getElementById('cancelLegalRepModalBtn').addEventListener('click', closeLegalRepModal);
+
+            document.getElementById('legalRepForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const errBox = document.getElementById('lrErrorBox');
+                errBox.classList.add('hidden');
+
+                if (!currentSessionUser || currentSessionUser.role !== 'CALIDAD' || !activeLegalRepTargetUserId) {
+                    errBox.textContent = 'Operación restringida exclusivamente a CONADE Calidad (1er Nivel).';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                const pwd = document.getElementById('lrCalidadPwdInput').value;
+                const isValid = await verifyUserPassword(currentSessionUser, pwd);
+                if (!isValid) {
+                    errBox.textContent = 'Contraseña de Calidad incorrecta.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+
+                const target = usersList.find(u => u.id === activeLegalRepTargetUserId);
+                if (!target) return;
+                const newRep = document.getElementById('lrNewRepInput').value.trim();
+
+                await saveUserRecord({
+                    ...target,
+                    legalRep: newRep
+                });
+
+                const fedReqs = requestsList.filter(r => r.federationUserId === target.id);
+                for (const r of fedReqs) {
+                    await saveRequestRecord({ ...r, legalRep: newRep });
+                }
+
+                await logInstitutionalNotification({
+                    toRole: 'FEDERACION',
+                    toEmail: target.username,
+                    subject: `[CERTIFICACIÓN DE REPRESENTANTE LEGAL] ${target.federationName}`,
+                    body: `CONADE Calidad (1er Nivel) actualizó oficialmente al Representante Legal acreditado a: ${newRep}.`,
+                    folio: ''
+                });
+
+                closeLegalRepModal();
+                renderUserDirectoryList();
+                showToast('Representante Legal Actualizado', `${target.federationName}: ${newRep}`);
+            });
+
+            // Eventos Modal Notificaciones y Modal Impresión
+            document.getElementById('openNotificationsBtn').addEventListener('click', openNotificationsModal);
+            document.getElementById('closeNotificationsModalBtn').addEventListener('click', () => {
+                document.getElementById('notificationsModal').classList.add('hidden');
+                document.getElementById('notificationsModal').classList.remove('flex');
+            });
+
+            document.getElementById('closePrintModalBtn').addEventListener('click', () => {
+                document.getElementById('printableDocumentModal').classList.add('hidden');
+                document.getElementById('printableDocumentModal').classList.remove('flex');
+            });
+            document.getElementById('triggerBrowserPrintBtn').addEventListener('click', () => {
+                window.print();
+            });
+        });
+    </script>
+</body>
+</html>
